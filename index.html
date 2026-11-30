@@ -7,21 +7,29 @@
 <meta name="description" content="Marketingbieb.nl: gratis en freemium campagnes, klanttools, nieuwsbrieven, social posts en een hypotheekkennisbank voor financieel adviseurs. In je eigen huisstijl.">
 <link rel="canonical" href="https://marketingbieb.nl/">
 <meta property="og:url" content="https://marketingbieb.nl/">
-<meta property="og:image" content="https://marketingbieb.nl/assets/og.png">
+<meta property="og:image" content="https://marketingbieb.nl/assets/og.jpg">
+<meta property="og:image:secure_url" content="https://marketingbieb.nl/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketingbieb.nl: campagnes, social posts, klanttools en nieuwsbrieven voor de financieel adviseur">
 <meta property="og:locale" content="nl_NL">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marketingbieb.nl: gratis marketing voor de financieel adviseur">
+<meta name="twitter:description" content="Kant-en-klare campagnes, social posts voor elke maand, klanttools, nieuwsbrieven en een hypotheekkennisbank. Gratis en freemium, direct te gebruiken in je eigen huisstijl.">
+<meta name="twitter:image" content="https://marketingbieb.nl/assets/og.jpg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://marketingbieb.nl/#blinqx","name":"Blinqx Verzekering & Hypotheek","url":"https://verzekeringhypotheek.blinqx.tech/","logo":"https://marketingbieb.nl/assets/logo.png","telephone":"+31207582111","address":{"@type":"PostalAddress","streetAddress":"Hullenbergweg 109","postalCode":"1101 CL","addressLocality":"Amsterdam","addressCountry":"NL"}},{"@type":"WebSite","@id":"https://marketingbieb.nl/#website","name":"Marketingbieb.nl","url":"https://marketingbieb.nl/","inLanguage":"nl-NL","description":"De marketingbibliotheek voor de financieel adviseur: gratis en freemium campagnes, klanttools, nieuwsbrieven en een hypotheekkennisbank.","publisher":{"@id":"https://marketingbieb.nl/#blinqx"}}]}</script>
 <meta name="theme-color" content="#FFCD00">
 <script>document.documentElement.classList.add("js")</script>
 <style>.js .seo-fb{display:none}</style>
 <meta property="og:site_name" content="Marketingbieb.nl">
-<meta property="og:title" content="Marketingbieb.nl: de marketingbibliotheek voor de financieel adviseur">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:description" content="Nieuwsbrieven, campagnes, klanttools en rekentools voor adviseurs. Gratis te gebruiken, in je eigen huisstijl.">
+<meta property="og:title" content="Marketingbieb.nl: gratis marketing voor de financieel adviseur">
+<meta property="og:description" content="Kant-en-klare campagnes, social posts voor elke maand, klanttools, nieuwsbrieven en een hypotheekkennisbank. Gratis en freemium, direct te gebruiken in je eigen huisstijl.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 0l16 9v18l-16 9L0 27V9z' fill='%23FFCD00'/%3E%3Cpath d='M16 7l9 5v12l-9 5-9-5V12z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>
   /* ============================================================
      Marketingbieb.nl — de marketingbibliotheek voor de financieel adviseur
@@ -206,6 +214,14 @@
   .partners-band{padding:8px 0 30px}
   .partners-band .partners{margin-bottom:10px}
   body.embed .partners-band{display:none!important}
+  .crumb-rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-bottom:22px}
+  .crumb-rij .crumb{margin-bottom:0}
+  .deelbalk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem}
+  .deelbalk span{font-weight:800}
+  .deelbalk a,.deelbalk button{background:rgba(255,255,255,.75);border:0;padding:4px 9px;font:inherit;font-weight:700;text-decoration:none;color:var(--k);cursor:pointer}
+  .deelbalk a:hover,.deelbalk button:hover{background:#fff}
+  body.embed .deelbalk{display:none}
+  @media (max-width:560px){ .deelbalk{gap:4px;font-size:.72rem} .deelbalk a,.deelbalk button{padding:3px 7px} }
   .partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:44px}
   @media (max-width:1000px){ .partners{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .partners .pc{background:#fff;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -3394,9 +3410,28 @@ const badge = m => `<span class="badge ${m}">${MODELS[m]}</span>`;
 const catOf = id => CATS.find(c=>c.id===id);
 const DISC_SHORT = ""; // staat alleen nog in de footer
 
+/* Deel-link: de statische pagina (met eigen titel, tekst en plaatje voor WhatsApp, Facebook en LinkedIn) */
+function deelInfo(){
+  const h = location.hash, base = "https://marketingbieb.nl/";
+  let m, url = base, titel = document.title;
+  if ((m = h.match(/^#\/item\/([\w-]+)/))) { url = base + "item/" + m[1] + "/"; const it = ITEMS.find(i=>i.id===m[1]); if (it) titel = it.title; }
+  else if ((m = h.match(/^#\/kennisbank\?(?:.*&)?a=([\w-]+)/))) { url = base + "kennisbank/" + m[1] + "/"; const a = KB.find(x=>x.u.replace(/\/+$/,"").split("/").pop()===m[1]); if (a) titel = a.t; }
+  else if (/^#\/kennisbank/.test(h)) { url = base + "kennisbank/"; titel = "Hypotheek kennisbank"; }
+  else if ((m = h.match(/[?&]cat=([\w-]+)/))) { url = base + "categorie/" + m[1] + "/"; const c = CATS.find(x=>x.id===m[1]); if (c) titel = c.title; }
+  return { url, titel };
+}
+function deelKnoppen(){
+  const { url, titel } = deelInfo(), u = encodeURIComponent(url), t = encodeURIComponent(titel + " | Marketingbieb.nl");
+  return `<div class="deelbalk" aria-label="Deel deze pagina"><span>Delen:</span>
+    <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp">WhatsApp</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener" aria-label="Deel op LinkedIn">LinkedIn</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Deel op Facebook">Facebook</a>
+    <button type="button" data-deel-kopie="${url}" aria-label="Kopieer de link">Link kopiëren</button></div>`;
+}
+document.addEventListener("click", async e => { const b = e.target.closest("[data-deel-kopie]"); if (!b) return; toast(await copyText(b.dataset.deelKopie) ? "Link gekopieerd" : "Kopiëren lukte niet"); });
 function smallHero(crumbs, inner){
   hero.innerHTML = `<section class="hero small"><div class="wrap">
-    <div class="crumb"><a href="#/">Home</a>${crumbs.map(c=>` / ${c}`).join("")}</div>${inner}</div></section>`;
+    <div class="crumb-rij"><div class="crumb"><a href="#/">Home</a>${crumbs.map(c=>` / ${c}`).join("")}</div>${deelKnoppen()}</div>${inner}</div></section>`;
 }
 
 /* ---------- Home: zoeken + indeling ---------- */

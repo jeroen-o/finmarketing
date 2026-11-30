@@ -1,0 +1,22 @@
+{
+ "name": "Marketingbieb.nl",
+ "short_name": "Marketingbieb",
+ "description": "De marketingbibliotheek voor de financieel adviseur",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#E4EAF1",
+ "theme_color": "#FFCD00",
+ "lang": "nl",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

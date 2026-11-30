@@ -1,7 +1,8 @@
 /* SEO/GEO-bouwstap: maakt statische, crawlbare pagina's naast de app.
    Gebruik: node bouw/seo.js   (na python3 bouw/build.py; vereist Playwright)
    Maakt: item/<id>/index.html, kennisbank/<slug>/index.html, kennisbank/index.html,
-          categorie/<id>/index.html, sitemap.xml, robots.txt, llms.txt, assets/og.png, assets/logo.png, favicon.svg */
+          categorie/<id>/index.html, sitemap.xml, robots.txt, llms.txt, assets/logo.png,
+          deelplaatjes assets/og.jpg en assets/og/*.jpg, favicon.svg/.ico, apple-touch-icon.png, site.webmanifest */
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const R = path.resolve(__dirname, ".."), SITE = "https://marketingbieb.nl/";
@@ -28,30 +29,64 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
   const logoB64 = (D.LOGO.match(/base64,([^")]+)/) || [])[1];
   if (logoB64) schrijf("assets/logo.png", Buffer.from(logoB64, "base64"));
   schrijf("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFCD00"/><path d="M16 7l9 5v12l-9 5-9-5V12z" fill="#000"/></svg>`);
-  await p.setViewportSize({ width: 1200, height: 630 });
-  await p.setContent(`<html><body style="margin:0;width:1200px;height:630px;background:#FFCD00;font-family:Inter,'Segoe UI',Arial,sans-serif;position:relative;overflow:hidden">
-    <svg style="position:absolute;right:-60px;top:-40px" width="520" height="580" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFE066"/></svg>
-    <svg style="position:absolute;right:120px;top:150px" width="300" height="340" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#000"/><path d="M16 7l9 5v12l-9 5-9-5V12z" fill="#FFCD00"/></svg>
-    <div style="position:absolute;left:80px;top:90px;width:640px">
-      <img src="data:image/png;base64,${logoB64}" style="height:70px">
-      <div style="font-size:74px;font-weight:800;line-height:1.05;margin-top:46px;color:#000">Marketingbieb.nl</div>
-      <div style="font-size:36px;font-weight:700;line-height:1.25;margin-top:18px;color:#000">De marketingbibliotheek voor de financieel adviseur</div>
-      <div style="font-size:24px;margin-top:26px;color:#26364a">Campagnes · klanttools · nieuwsbrieven · kennisbank</div></div></body></html>`);
-  await p.waitForTimeout(300); schrijf("assets/og.png", await p.screenshot());
-  await b.close();
+  /* ---------- favicons ---------- */
+  const HEX = (k, bin) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="${k}"/><path d="M16 7l9 5v12l-9 5-9-5V12z" fill="${bin}"/></svg>`;
+  const icoon = async (maat, achter) => {
+    await p.setViewportSize({ width: maat, height: maat });
+    await p.setContent(`<html><body style="margin:0;width:${maat}px;height:${maat}px;display:grid;place-items:center;background:${achter || "transparent"}"><div style="width:${achter ? 66 : 100}%;height:${achter ? 66 : 100}%;display:grid;place-items:center">${HEX("#FFCD00", "#000").replace("<svg ", `<svg style="height:100%;width:auto" `)}</div></body></html>`);
+    return p.screenshot({ omitBackground: !achter });
+  };
+  const fav32 = await icoon(32);
+  schrijf("favicon-32.png", fav32);
+  schrijf("apple-touch-icon.png", await icoon(180, "#000"));
+  schrijf("assets/icon-192.png", await icoon(192, "#000"));
+  schrijf("assets/icon-512.png", await icoon(512, "#000"));
+  { const kop = Buffer.alloc(22); kop.writeUInt16LE(0, 0); kop.writeUInt16LE(1, 2); kop.writeUInt16LE(1, 4);
+    kop.writeUInt8(32, 6); kop.writeUInt8(32, 7); kop.writeUInt16LE(1, 10); kop.writeUInt16LE(32, 12); kop.writeUInt32LE(fav32.length, 14); kop.writeUInt32LE(22, 18);
+    schrijf("favicon.ico", Buffer.concat([kop, fav32])); }
+  schrijf("site.webmanifest", JSON.stringify({ name: "Marketingbieb.nl", short_name: "Marketingbieb", description: "De marketingbibliotheek voor de financieel adviseur", start_url: "/", display: "standalone", background_color: "#E4EAF1", theme_color: "#FFCD00", lang: "nl",
+    icons: [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 1));
+
+  /* ---------- deelplaatjes (WhatsApp, Facebook, LinkedIn): 1200 x 630, jpg ---------- */
+  const LOGO_IMG = `<img src="data:image/png;base64,${logoB64}" style="height:56px;display:block">`;
+  const plaatje = async (rel, html) => { await p.setViewportSize({ width: 1200, height: 630 }); await p.setContent(html); await p.waitForTimeout(60); schrijf(rel, await p.screenshot({ type: "jpeg", quality: 84 })); };
+  const BASIS = `margin:0;width:1200px;height:630px;background:#FFCD00;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;color:#000;position:relative;overflow:hidden`;
+  const VOET = `<div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-size:23px"><b style="color:#FFCD00">marketingbieb.nl</b><span>de marketingbibliotheek voor de financieel adviseur</span></div>`;
+  const kaart = (x, y, r, kop, tekst, w = 400) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);background:#fff;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.18);clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)"><div style="font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7a6000">${kop}</div><div style="font-size:24px;font-weight:800;line-height:1.2;margin-top:8px">${tekst}</div></div>`;
+  await plaatje("assets/og.jpg", `<html><body style="${BASIS}">
+    <svg style="position:absolute;right:-90px;top:-70px" width="560" height="630" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFE066"/></svg>
+    <div style="position:absolute;left:80px;top:62px;width:600px">${LOGO_IMG}
+      <div style="font-size:72px;font-weight:800;line-height:1.02;margin-top:38px;letter-spacing:-.02em">Marketingbieb.nl</div>
+      <div style="font-size:36px;font-weight:800;line-height:1.2;margin-top:16px">Gratis marketing voor je adviespraktijk</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">${["Campagnes", "Social posts", "Klanttools", "Nieuwsbrieven", "Kennisbank"].map(t => `<span style="background:#000;color:#fff;font-size:21px;font-weight:700;padding:8px 14px">${t}</span>`).join("")}</div>
+      <div style="font-size:23px;margin-top:22px;color:#26364a">${D.ITEMS.length}+ items, direct te gebruiken in je eigen huisstijl</div></div>
+    ${kaart(770, 70, 4, "Social post · maart", "Klopt je WOZ-waarde wel?", 360)}
+    ${kaart(720, 230, -3, "Klantcheck", "Woontoekomst: blijven of gaan?", 380)}
+    ${kaart(790, 392, 2, "Nieuwsbrief", "Hypotheekbeleid 2027", 340)}
+    ${VOET}</body></html>`);
+  const fsz = t => t.length > 90 ? 40 : t.length > 64 ? 48 : t.length > 40 ? 56 : 64;
+  const ogPagina = (rel, kicker, titel, sub, badge) => plaatje(rel, `<html><body style="${BASIS}">
+    <svg style="position:absolute;right:-120px;top:-80px" width="520" height="590" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#FFE066"/></svg>
+    <svg style="position:absolute;right:70px;top:70px" width="150" height="170" viewBox="0 0 32 36"><path d="M16 0l16 9v18l-16 9L0 27V9z" fill="#000"/><path d="M16 7l9 5v12l-9 5-9-5V12z" fill="#FFCD00"/></svg>
+    <div style="position:absolute;left:80px;top:58px;width:860px">${LOGO_IMG}
+      <div style="display:flex;gap:10px;margin-top:40px">${[kicker, badge].filter(Boolean).map((t, k) => `<span style="background:${k ? "#fff" : "#000"};color:${k ? "#000" : "#fff"};font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:7px 12px">${esc(t)}</span>`).join("")}</div>
+      <div style="font-size:${fsz(titel)}px;font-weight:800;line-height:1.08;margin-top:22px;letter-spacing:-.01em">${esc(titel)}</div>
+      ${sub ? `<div style="font-size:25px;line-height:1.4;margin-top:18px;color:#26364a;max-width:820px">${esc(kort(sub, 150))}</div>` : ""}</div>
+    ${VOET}</body></html>`);
+
 
   /* ---------- sjabloon ---------- */
   const CSS = `:root{--y:#FFCD00;--k:#000;--ink:#001023;--muted:#56677c;--bg:#E4EAF1;--line:#dbe3ec}*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}a{color:inherit}header{background:var(--y)}header .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px}header img{height:40px}header b{font-size:.95rem}header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}header nav a{text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 8px}.w{max-width:960px;margin:0 auto;padding:0 16px}.hero{background:var(--y);padding:10px 0 34px}.crumb{font-size:.82rem;margin-bottom:10px}.crumb a{text-decoration:none}h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:6px 0 10px}h2{font-size:1.25rem;margin:0 0 10px}.lead{font-size:1.08rem;max-width:760px}.badge{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;background:#fff;margin-right:4px}.cta{display:inline-block;background:var(--k);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;margin-top:8px}.card{background:#fff;padding:20px 22px;margin:18px 0;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}ul{padding-left:20px}li{margin:4px 0}.links a{display:block;padding:8px 10px;background:#F4F7F9;margin:6px 0;text-decoration:none;font-weight:700}.note{background:#FFF0B3;border-left:6px solid var(--y);padding:12px 14px;font-size:.9rem}.tpl{background:#F4F7F9;padding:12px 14px;white-space:pre-wrap;font-size:.92rem}footer{background:#000;color:#fff;padding:28px 0;margin-top:30px;font-size:.88rem}footer a{color:var(--y)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.grid a{background:#fff;padding:14px;text-decoration:none;display:block}.grid small{display:block;color:var(--muted);font-weight:400}main,h1,.crumb,.lead,li,p,.links a{overflow-wrap:break-word;word-break:break-word}header nav a{padding:6px 5px}@media(max-width:420px){header b{font-size:.85rem}header img{height:32px}}`;
   const ORG = { "@type": "Organization", "@id": SITE + "#blinqx", name: "Blinqx Verzekering & Hypotheek", url: "https://verzekeringhypotheek.blinqx.tech/", logo: SITE + "assets/logo.png", address: { "@type": "PostalAddress", streetAddress: "Hullenbergweg 109", postalCode: "1101 CL", addressLocality: "Amsterdam", addressCountry: "NL" }, telephone: "+31207582111" };
   const WEBSITE = { "@type": "WebSite", "@id": SITE + "#website", name: "Marketingbieb.nl", alternateName: "Marketingbieb", url: SITE, inLanguage: "nl-NL", description: "De marketingbibliotheek voor de financieel adviseur: gratis en freemium campagnes, klanttools, nieuwsbrieven en een hypotheekkennisbank.", publisher: { "@id": SITE + "#blinqx" } };
-  const pagina = ({ rel, titel, desc, h1, crumbs, badges = "", lead = "", body, cta, jsonld = [], noindex = false, canonical, modified = VANDAAG }) => {
+  const pagina = ({ rel, titel, desc, h1, crumbs, badges = "", lead = "", body, cta, jsonld = [], noindex = false, canonical, modified = VANDAAG, img = "assets/og.jpg" }) => {
     const url = SITE + rel.replace(/index\.html$/, "");
     const ld = { "@context": "https://schema.org", "@graph": [ORG, WEBSITE, { "@type": "BreadcrumbList", itemListElement: [{ name: "Home", item: SITE }, ...crumbs].map((c, k) => ({ "@type": "ListItem", position: k + 1, name: c.name, item: c.item })) }, ...jsonld] };
     return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titel)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical || url)}">${noindex ? `<meta name="robots" content="noindex,follow">` : ""}
-<meta property="og:type" content="article"><meta property="og:site_name" content="Marketingbieb.nl"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${SITE}assets/og.png"><meta property="og:locale" content="nl_NL"><meta name="twitter:card" content="summary_large_image">
-<meta property="article:modified_time" content="${modified}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#FFCD00">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Marketingbieb.nl"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${SITE}${img}"><meta property="og:image:secure_url" content="${SITE}${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(h1)}"><meta name="twitter:title" content="${esc(h1)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${img}"><meta property="og:locale" content="nl_NL"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:modified_time" content="${modified}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#FFCD00">
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}</style></head><body>
 <header><div class="w"><a href="/" aria-label="Marketingbieb.nl home"><img src="/assets/logo.png" alt="Blinqx Verzekering &amp; Hypotheek"></a><b>Marketingbieb.nl<br><span style="font-weight:600;font-size:.8rem">de marketingbibliotheek voor de financieel adviseur</span></b>
 <nav><a href="/">Home</a><a href="/categorie/content/">Content</a><a href="/categorie/campagnes/">Campagnes</a><a href="/categorie/klanttools/">Klanttools</a><a href="/kennisbank/">Kennisbank</a></nav></div></header>
@@ -67,7 +102,8 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
   for (const c of D.CATS) {
     const items = D.ITEMS.filter(i => i.cat === c.id);
     const rel = `categorie/${c.id}/index.html`;
-    schrijf(rel, pagina({ rel, titel: `${c.title} voor financieel adviseurs | Marketingbieb.nl`, desc: kort(c.desc + " " + items.length + " items, gratis of freemium."), h1: c.title, lead: c.desc, crumbs: [{ name: c.title, item: SITE + `categorie/${c.id}/` }],
+    await ogPagina(`assets/og/categorie-${c.id}.jpg`, "Categorie", c.title, c.desc, `${items.length} items`);
+    schrijf(rel, pagina({ rel, img: `assets/og/categorie-${c.id}.jpg`, titel: `${c.title} voor financieel adviseurs | Marketingbieb.nl`, desc: kort(c.desc + " " + items.length + " items, gratis of freemium."), h1: c.title, lead: c.desc, crumbs: [{ name: c.title, item: SITE + `categorie/${c.id}/` }],
       cta: { href: `/#/?cat=${c.id}`, label: "Open deze categorie in de bibliotheek" },
       body: `<div class="grid" style="margin-top:18px">${items.map(i => `<a href="/item/${i.id}/"><b>${esc(i.title)}</b><small>${esc(MODEL[i.model] || "")} · ${esc(kort(i.summary, 120))}</small></a>`).join("")}</div>`,
       jsonld: [{ "@type": "CollectionPage", name: c.title, description: c.desc, url: SITE + `categorie/${c.id}/`, isPartOf: { "@id": SITE + "#website" }, hasPart: items.map(i => ({ "@type": "WebPage", name: i.title, url: SITE + `item/${i.id}/` })) }] }));
@@ -94,7 +130,8 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
       + `<div class="card"><h2>Inzetbaar via</h2><p>${esc((i.channels || []).join(" · "))}</p><p><small>Aanbieder: ${esc(i.by)}</small></p></div>`
       + `<div class="card"><h2>Meer in ${esc(c.title)}</h2><div class="grid">${D.ITEMS.filter(x => x.cat === i.cat && x.id !== i.id).slice(0, 6).map(x => `<a href="/item/${x.id}/"><b>${esc(x.title)}</b></a>`).join("")}</div></div>`;
     const rel = `item/${i.id}/index.html`, url = SITE + `item/${i.id}/`;
-    schrijf(rel, pagina({ rel, titel: `${i.title} | Marketingbieb.nl`, desc: kort(i.summary), h1: i.title, lead: i.summary,
+    await ogPagina(`assets/og/${i.id}.jpg`, c.title, i.title, i.summary, MODEL[i.model] || "");
+    schrijf(rel, pagina({ rel, img: `assets/og/${i.id}.jpg`, titel: `${i.title} | Marketingbieb.nl`, desc: kort(i.summary), h1: i.title, lead: i.summary,
       badges: `<span class="badge">${esc(MODEL[i.model] || "")}</span><span class="badge">${esc(c.title)}</span>`,
       crumbs: [{ name: c.title, item: SITE + `categorie/${c.id}/` }, { name: i.title, item: url }],
       cta: { href: `/#/item/${i.id}`, label: ["check", "verzekeringscheck", "woontoekomst", "aflossingsvrij", "vhr", "form", "lijfrente", "box3", "woningwaarde", "kansen", "insluiten"].includes(i.kind) ? "Open de tool" : "Open in de bibliotheek" },
@@ -110,7 +147,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     const eigen = a.s === "bijgewerkt" || a.s === "historisch", noindex = a.s === "controleren";
     const html = a.b.split("\n").map(l => l.startsWith("• ") ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join("").replace(/(<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
     const label = a.s === "bijgewerkt" ? "Bijgewerkt november 2026" : a.s === "historisch" ? "Historisch" : a.s === "controleren" ? "Nog te controleren" : "";
-    schrijf(rel, pagina({ rel, titel: `${a.t} | Kennisbank Marketingbieb.nl`, desc: kort(a.b), h1: a.t, crumbs: [{ name: "Kennisbank", item: SITE + "kennisbank/" }, { name: a.t, item: url }],
+    schrijf(rel, pagina({ rel, img: "assets/og/kennisbank.jpg", titel: `${a.t} | Kennisbank Marketingbieb.nl`, desc: kort(a.b), h1: a.t, crumbs: [{ name: "Kennisbank", item: SITE + "kennisbank/" }, { name: a.t, item: url }],
       badges: `<span class="badge">${esc(a.th)}</span>${label ? `<span class="badge">${label}</span>` : ""}`,
       canonical: eigen ? url : a.u, noindex,
       cta: { href: `/#/kennisbank?a=${slug}`, label: "Bekijk in de kennisbank" },
@@ -120,7 +157,8 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     if (!noindex && eigen) sitemap.push({ loc: url, pri: "0.5" });
   }
   const themas = [...new Set(kbIdx.map(x => x.a.th))];
-  schrijf("kennisbank/index.html", pagina({ rel: "kennisbank/index.html", titel: "Hypotheek kennisbank voor adviseurs en klanten | Marketingbieb.nl", desc: `${kbIdx.length} korte uitlegartikelen over hypotheken, NHG, fiscaliteit, rente en kopen, gecontroleerd op de regels van 2027.`, h1: "Hypotheek kennisbank", lead: `${kbIdx.length} korte uitlegartikelen over hypotheken, wonen en fiscaliteit. Gecontroleerd in november 2026 op de regels voor 2027.`,
+  await ogPagina("assets/og/kennisbank.jpg", "Kennisbank", "Hypotheek kennisbank", `${kbIdx.length} korte uitlegartikelen over hypotheken, NHG, fiscaliteit, rente en kopen. Gecontroleerd en met bronnen.`, "Gratis");
+  schrijf("kennisbank/index.html", pagina({ rel: "kennisbank/index.html", img: "assets/og/kennisbank.jpg", titel: "Hypotheek kennisbank voor adviseurs en klanten | Marketingbieb.nl", desc: `${kbIdx.length} korte uitlegartikelen over hypotheken, NHG, fiscaliteit, rente en kopen, gecontroleerd op de regels van 2027.`, h1: "Hypotheek kennisbank", lead: `${kbIdx.length} korte uitlegartikelen over hypotheken, wonen en fiscaliteit. Gecontroleerd in november 2026 op de regels voor 2027.`,
     crumbs: [{ name: "Kennisbank", item: SITE + "kennisbank/" }], cta: { href: "/#/kennisbank", label: "Zoeken in de kennisbank" },
     body: themas.map(th => `<div class="card"><h2>${esc(th)}</h2><ul>${kbIdx.filter(x => x.a.th === th).map(x => `<li><a href="/kennisbank/${x.slug}/">${esc(x.a.t)}</a>${x.label ? ` <small>(${x.label})</small>` : ""}</li>`).join("")}</ul></div>`).join(""),
     jsonld: [{ "@type": "CollectionPage", name: "Hypotheek kennisbank", url: SITE + "kennisbank/" }] }));
@@ -139,5 +177,6 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
   schrijf("llms.txt", `# Marketingbieb.nl\n\n> De marketingbibliotheek voor de financieel adviseur, een activiteit van Blinqx Verzekering & Hypotheek (Amsterdam). Gratis en freemium marketingmateriaal voor hypotheek- en verzekeringsadviseurs: campagnes met mailsjablonen, klanttools en klantchecks, nieuwsbrieven, social posts, selecties voor PortefeuilleSignalen en een hypotheekkennisbank (gecontroleerd op de regels van 2027). Alle materialen zijn te gebruiken in de eigen huisstijl van het advieskantoor.\n\nGebruik is voor eigen rekening en risico; de inhoud is algemene informatie en geen financieel advies. Contact: Jeroen Oversteegen, jeroen.oversteegen@blinqx.tech.\n\n`
     + D.CATS.map(c => `## ${c.title}\n\n${c.desc}\n\n${cl(c.id).map(i => `- [${i.title}](${SITE}item/${i.id}/): ${kort(i.summary, 180)}`).join("\n")}`).join("\n\n")
     + `\n\n## Kennisbank\n\n- [Hypotheek kennisbank](${SITE}kennisbank/): ${kbIdx.length} uitlegartikelen over hypotheken, NHG, fiscaliteit, rente en kopen.\n\n## Bronnen leennormen 2027\n\n- [Leennormen en NHG 2027](${SITE}item/leennormen-2027/): Nibud-advies, Staatscourant 2026, 38415 en NHG Voorwaarden en normen 2027.\n`);
+  await b.close();
   console.log(`seo: ${D.ITEMS.length} items, ${kbIdx.length} kennisbank, ${D.CATS.length} categorieën, sitemap ${sitemap.length} url's`);
 })();
