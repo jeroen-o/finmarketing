@@ -206,7 +206,8 @@
   .partners-band{padding:8px 0 30px}
   .partners-band .partners{margin-bottom:10px}
   body.embed .partners-band{display:none!important}
-  .partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:44px}
+  .partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:44px}
+  @media (max-width:1000px){ .partners{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .partners .pc{background:#fff;padding:22px;display:flex;flex-direction:column;gap:10px}
   .partners .pc img{height:70px;width:auto;max-width:100%;object-fit:contain;align-self:flex-start}
   .partners .pc .links{margin-top:auto}
@@ -373,6 +374,7 @@
   @media (max-width:600px){ .feat-grid,.kal{grid-template-columns:1fr} }
 
   /* Footer */
+  footer.site .flogo{display:block;margin-bottom:14px}footer.site .flogo img{display:block;width:220px;max-width:100%;height:auto}
   footer.site{background:var(--k);color:#fff;padding:56px 0 28px;margin-top:20px;clip-path:polygon(0 36px,100% 0,100% 100%,0 100%)}
   .fgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
   footer h2{color:var(--y);font-size:1.9rem;margin-bottom:10px}
@@ -499,7 +501,7 @@
         <p><a class="btn btn-y" href="#/vraag">Vraag of wens indienen →</a></p>
       </div>
       <div>
-        <i class="logo inv" aria-hidden="true" style="margin-bottom:12px"></i>
+        <a href="https://verzekeringhypotheek.blinqx.tech/" target="_blank" rel="noopener" class="flogo"><img src="assets/blinqx-vh-wit.png" width="900" height="155" alt="Blinqx Verzekering &amp; Hypotheek"></a>
         <p><b>Blinqx Verzekering &amp; Hypotheek</b><br>Hullenbergweg 109<br>1101 CL Amsterdam, NL<br>T: <a href="tel:+31207582111">020 - 758 21 11</a><br><a href="https://verzekeringhypotheek.blinqx.tech/" target="_blank" rel="noopener">verzekeringhypotheek.blinqx.tech</a></p>
       </div>
     </div>
@@ -3159,12 +3161,14 @@ ITEMS.push(
 function vulFooterPartners(){
   const el = document.getElementById("partners-band"); if (!el) return;
   el.innerHTML = `<div class="wrap">
-    <h2 class="sec-title">Partners voor <u>kennis en compliance</u></h2><p class="sec-sub">Voor opleidingen, compliance, documenten, masterclasses en promotiematerialen verwijzen we je graag door.</p>
+    <h2 class="sec-title">Partners voor <u>kennis, compliance en nazorg</u></h2><p class="sec-sub">Voor opleidingen, compliance, documenten, masterclasses, promotiematerialen en actief klantbeheer verwijzen we je graag door.</p>
     <div class="partners">
       <div class="pc cut"><img src="${PARTNER_LOGO.dfo}" alt="DFO, dienstverlening voor financiële ondernemers"><h3>Opleidingen, compliance en documenten</h3><p>Bureau DFO helpt bij permanente educatie, compliance, modeldocumenten en contracten, en bij webinars en contentproductie.</p>
         <div class="links"><a href="#/item/dfo"><span>Over DFO</span><small>→</small></a><a href="https://www.dfo-opleidingen.nl/" target="_blank" rel="noopener"><span>DFO-Opleidingen: opleidingsportaal</span><small>↗</small></a><a href="#/item/dfo-nazorgportal"><span>Portal Nazorg &amp; Onderhoud</span><small>→</small></a><a href="#/item/dfo-wft-nieuwsbrief"><span>Wft-nieuwsbrief</span><small>→</small></a><a href="#/item/dfo-zelfaudit"><span>Gratis compliance-checklist (zelf audit)</span><small>→</small></a><a href="#/item/dfo-nazorgcalculator"><span>Gratis calculator nazorgabonnement</span><small>→</small></a></div></div>
       <div class="pc cut"><img src="${PARTNER_LOGO.nvhp}" alt="NVHP, Nederlandse Vereniging van Hypothecair Planners"><h3>Masterclasses, brochures en promotie</h3><p>De NVHP (Hypothecairplanner.nl) biedt masterclasses, thema's, brochures voor je klanten, promotiematerialen en voor leden de Marketing Generator.</p>
         <div class="links"><a href="#/item/nvhp-masterclasses"><span>Masterclasses</span><small>→</small></a><a href="#/item/nvhp-themas"><span>Thema's voor het hypotheekadvies</span><small>→</small></a><a href="#/item/nvhp-brochures"><span>Brochures voor je klanten</span><small>→</small></a><a href="#/item/nvhp-promotiematerialen"><span>Promotiematerialen</span><small>→</small></a><a href="#/item/nvhp-marketing-generator"><span>NVHP Marketing Generator</span><small>→</small></a></div></div>
+      <div class="pc cut"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 70'%3E%3Crect x='3' y='3' width='64' height='64' rx='14' fill='%231D2632'/%3E%3Cpath d='M35 9 58 22v26L35 61 12 48V22z' fill='%23FFCD00'/%3E%3Cpath d='M35 21.5 46.5 28v14L35 48.5 23.5 42V28z' fill='%231D2632'/%3E%3Cpath d='M35 29.2 39.8 32v6L35 40.8 30.2 38v-6z' fill='%23FFCD00'/%3E%3Ctext x='80' y='38' font-family='Arial,Helvetica,sans-serif' font-size='27' font-weight='800' fill='%231D2632'%3EActiefbeheer%3Ctspan fill='%23B38F00'%3E.nl%3C/tspan%3E%3C/text%3E%3Ctext x='81' y='58' font-family='Arial,Helvetica,sans-serif' font-size='13' fill='%235B6675'%3Eeen activiteit van Blinqx%3C/text%3E%3C/svg%3E" alt="Actiefbeheer.nl, een activiteit van Blinqx"><h3>Actief klantbeheer en nazorg</h3><p>Actiefbeheer.nl bundelt alles om nazorg en actief beheer van je portefeuille in te richten: wat de AFM verwacht, scans, signalering, uitbesteding en modeldocumenten.</p>
+        <div class="links"><a href="#/item/actiefbeheer"><span>Over Actiefbeheer.nl</span><small>→</small></a><a href="https://actiefbeheer.nl/wat-zegt-de-afm-over-nazorg-en-actiefbeheer.html" target="_blank" rel="noopener"><span>Wat zegt de AFM over nazorg?</span><small>↗</small></a><a href="#/item/actiefbeheerscan"><span>Actiefbeheerscan</span><small>→</small></a><a href="https://demo-hypotheek-kantoor.nl/nazorg.html" target="_blank" rel="noopener"><span>Voorbeeld van een nazorgpagina</span><small>↗</small></a><a href="https://actiefbeheer.nl/index.html" target="_blank" rel="noopener"><span>Naar Actiefbeheer.nl</span><small>↗</small></a></div></div>
     </div></div>`;
 }
 
