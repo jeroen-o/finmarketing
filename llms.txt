@@ -81,7 +81,7 @@ Gratis cijfers en checks voor je klanten: hypotheek, woning, fundering, klimaat,
 
 - [Hypotheekcijfer.nl](https://marketingbieb.nl/item/hypotheekcijfer/): Hypotheekcheck met een cijfer van 1 tot 10, per belangrijk moment en per life event, getoetst aan de leennormen 2027. Rapport op jouw naam, zonder verwijzing naar Blinqx.
 - [Funderingscijfer.nl](https://marketingbieb.nl/item/funderingscijfer/): Indicatief funderingsrisico van een woning als cijfer van 1 tot 10, op basis van BAG, BRO, AHN4 en de RVO Funderingsviewer. Met adviseursmodus: kantoornaam op het rapport.
-- [PandWise.nl](https://marketingbieb.nl/item/pandwise/): Gratis feitencheck van elke woning: fundering, klimaat, geluid en een herleidbare waarde-indicatie op basis van open data. Adres invullen of Funda-link plakken.
+- [PandWise.nl: gratis woningdossier en woningwaarderapport](https://marketingbieb.nl/item/pandwise/): Gratis feitencheck van elke woning op open data: indicatieve waarde met bandbreedte, pand en perceel, fundering, klimaat, buurt, vergunningen in de omgeving en energielabel. Met…
 - [Duurzaamheidsprofiel.nl](https://marketingbieb.nl/item/duurzaamheidsprofiel/): Gratis duurzaamheidsrapport van een (toekomstige) woning op postcode en huisnummer: hoe de woning scoort in energieverbruik, welke maatregelen mogelijk zijn, wat ze kosten en…
 - [Woningcijfer.nl](https://marketingbieb.nl/item/woningcijfer/): Bepaal welk cijfer een woning scoort: is de woning toekomstbestendig en solide? Verbindt de cijfers voor woning, klimaat en fundering.
 - [Klimaatcijfer.nl](https://marketingbieb.nl/item/klimaatcijfer/): Bepaal welk cijfer een woning scoort op klimaatrisico. Opstap naar een gesprek over verzekeren, verduurzamen en financieren.
