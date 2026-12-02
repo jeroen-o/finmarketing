@@ -114,7 +114,8 @@ Rekentools en vergelijkers voor je eigen adviespraktijk.
 
 - [Hypotheekrente API en hypotheek-webservices](https://marketingbieb.nl/item/hypotheekrente-api/): Actuele hypotheekrentetarieven van banken, verzekeraars en regiepartijen in één API, plus webservices voor maximale hypotheek, NHG, LTV, LTI, inkomen en meer. Voor ontwikkelaars…
 - [Adviseurstools.nl](https://marketingbieb.nl/item/adviseurstools/): Het tool-lab: ruim 100 rekentools voor hypotheek, krediet, assurantie en pensioen, met normjaar 2026 of 2027. Van maximale hypotheek en pensioenklif tot stresstest renteschok.
-- [Acception.nl](https://marketingbieb.nl/item/acception/): Acceptatievoorwaarden, hypotheekvoorwaarden en rentes van 37 geldverstrekkers naast elkaar. Elk antwoord met bron: document, versie, pagina en letterlijk citaat.
+- [Acception.nl: acceptatievoorwaarden van geldverstrekkers vergelijken](https://marketingbieb.nl/item/acception/): Acceptatievoorwaarden, hypotheekvoorwaarden en rentes van 37 geldverstrekkers naast elkaar. Elk antwoord met bron: document, versie, pagina en letterlijk citaat. Met keuzehulp…
+- [Opnemengesprek.nl: klantgesprek opnemen, uitschrijven en vastleggen (concept)](https://marketingbieb.nl/item/opnemengesprek/): Neem klantgesprekken op, schrijf ze uit en leg ze vast met een checklist op basis van de AFM Leidraad Hypotheekadvisering 2026. Met verslag, afspraken en rapport in je eigen…
 - [Calculator onderhoud- en nazorgabonnement](https://marketingbieb.nl/item/dfo-nazorgcalculator/): Bereken hoeveel fte er nodig is voor het onderhouds- en nazorgabonnement dat je aanbiedt, en welk maandbedrag de gewenste winst oplevert. Werkt alleen op een groot scherm.
 
 ## Leads & vindbaarheid
