@@ -87,8 +87,9 @@ function startVertaalTool(src){
   if (window.VertaalStart) return klaar();
   drop.classList.add("laden"); $("#fileName").textContent = "Tool wordt geladen…";
   VT_MOTOR = VT_MOTOR || new Promise((ok, nee) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = nee; document.head.appendChild(sc); });
-  VT_MOTOR.then(() => { drop.classList.remove("laden"); $("#fileName").textContent = "Het bestand verlaat je computer niet"; klaar(); })
-    .catch(() => { VT_MOTOR = null; $("#fileName").textContent = "Laden mislukt. Herlaad de pagina en probeer het opnieuw."; });
+  const fn = $("#fileName");
+  VT_MOTOR.then(() => { drop.classList.remove("laden"); fn.textContent = "Het bestand verlaat je computer niet"; klaar(); })
+    .catch(() => { VT_MOTOR = null; fn.textContent = "Laden mislukt. Herlaad de pagina en probeer het opnieuw."; });
 }''')
 
 rep('''  .toolframe{margin:0 0 26px}
