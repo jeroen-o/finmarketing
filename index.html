@@ -205,6 +205,11 @@
   .leeg-kop b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
   .leeg-ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:1.5rem}
   .leeg h3{margin:2px 0 0;font-size:1.35rem;line-height:1.25;overflow-wrap:anywhere}
+  .toolframe{margin-top:22px}
+  .toolframe .tf-kop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .toolframe .tf-kop h2{margin:0}
+  .toolframe iframe{display:block;width:100%;height:1500px;border:1px solid var(--line);background:#fff}
+  @media (max-width:700px){.toolframe iframe{height:1900px}}
   .leeg p{margin:0 0 8px}
   .leeg ul{margin:0 0 6px;padding-left:20px;line-height:1.6}
   .leeg .zoek-sug{justify-content:flex-start;margin:16px 0 0}
@@ -3073,7 +3078,7 @@ IDEEEN.push(
 
 /* ---------- Insluitcodes voor de eigen website ---------- */
 ITEMS.push({ id:"dossier-vertalen", cat:"adviseurstools", kind:"item", model:"gratis",
-  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
+  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", toolFrame:"tools/dossier-vertalen/", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
   summary:"Upload je Nederlandse hypotheekadviesrapport (PDF) en download direct een Engelse versie met dezelfde opmaak. Bedragen, data en namen blijven ongewijzigd. Alles gebeurt lokaal in je browser: er wordt niets geüpload. Afgestemd op Blinqx-adviesrapporten.",
   links:[{label:"Open Dossier vertalen", url:"https://marketingbieb.nl/tools/dossier-vertalen/"},{label:"Insluitcode voor je website of intranet", url:"#/item/insluitcodes?tool=dossier-vertalen"}],
   free:["Nederlands → Engels met behoud van opmaak: dezelfde PDF, Engelse tekst","Bedragen, data en namen blijven ongewijzigd; namen die niet vertaald mogen worden stel je zelf in","Pagina's overslaan, bijvoorbeeld bijlagen van derden","Voorvertoning origineel en vertaling naast elkaar","Overzicht van zinnen die niet automatisch vertaald zijn, om zelf aan te vullen","Eigen vertalingen exporteren en importeren (JSON)","Vermelding op pagina 1: de Nederlandse versie is juridisch bindend","100% lokaal in je browser, zonder upload en zonder API","Naar verwachting kan dit in het eerste kwartaal van 2027 ook in de hypotheekadviessoftware van Blinqx"],
@@ -3762,7 +3767,7 @@ function viewItem(item){
   smallHero([`<a href="#/?cat=${c.id}">${esc(c.title)}</a>`, `<b>${esc(item.title)}</b>`], `
     <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">${esc(c.title)}</span>
       <h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p></div>
-      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?(/^https:\/\/marketingbieb\.nl\/tools\//.test(mainUrl)?`<a class="btn btn-k" href="${esc(mainUrl)}">Openen →</a>`:`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`):""}</div></div>`);
+      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?(item.toolFrame?`<button type="button" class="btn btn-k" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start de tool ↓</button>`:/^https:\/\/marketingbieb\.nl\/tools\//.test(mainUrl)?`<a class="btn btn-k" href="${esc(mainUrl)}">Openen →</a>`:`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`):""}</div></div>`);
 
   const priceBlock = (item.free||item.premium) ? `<div class="panel cut"><h2>${item.premium?"Wat is gratis, wat niet?":"Wat is gratis?"}</h2>
     <div class="pricing" ${item.premium?"":'style="grid-template-columns:1fr"'}>
@@ -3796,7 +3801,10 @@ function viewItem(item){
         ${["pandwise","duurzaamheidsprofiel","hypotheekcijfer","woningcijfer"].includes(item.id)?`<p class="hint">Zet deze tool met één stukje code op je eigen website of in Google Sites${item.id==="pandwise"?", met je naam, kantoor en logo vooraf ingevuld":""}.</p><a class="btn btn-y btn-sm" href="#/item/insluitcodes?tool=${item.id}">Maak je insluitcode →</a>`:""}</div>`:""}
       ${uitnodigingPanel(item.id)}
       ${item.compliance?`<div class="note"><strong>Let op, AFM/compliance:</strong> ${esc(item.compliance)} Communiceer uitkomsten als indicatie, niet als advies of toezegging.</div>`:""}
-    </section></div></div>`;
+    </section></div>
+    ${item.toolFrame?`<div class="panel cut toolframe" id="tool"><div class="tf-kop"><h2>Start de tool</h2><a class="btn btn-o btn-sm" href="${esc(item.toolFrame)}">Open op volledig scherm</a></div>
+      <iframe src="${esc(item.toolFrame)}" title="${esc(item.title)}" loading="lazy"></iframe></div>`:""}
+    </div>`;
   bindUitnodiging(item.id, () => item.consumerUrl || item.url || "");
   $("#cp-promo")?.addEventListener("click", async()=>toast(await copyText(promoTxt)?"Tekst gekopieerd":"Kopiëren lukte niet"));
   $("#cp-btn")?.addEventListener("click", async()=>toast(await copyText(btnCode)?"HTML-code gekopieerd":"Kopiëren lukte niet"));
