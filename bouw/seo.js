@@ -96,7 +96,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
 <p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
   };
   const lijst = (titel, a) => a && a.length ? `<div class="card"><h2>${esc(titel)}</h2><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
-  const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }];
+  const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }, { loc: SITE + "tools/dossier-vertalen/", pri: "0.6" }];
 
   /* ---------- categorie-pagina's ---------- */
   for (const c of D.CATS) {

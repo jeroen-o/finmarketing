@@ -1452,7 +1452,7 @@ function viewItem(item){
   smallHero([`<a href="#/?cat=${c.id}">${esc(c.title)}</a>`, `<b>${esc(item.title)}</b>`], `
     <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">${esc(c.title)}</span>
       <h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p></div>
-      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`:""}</div></div>`);
+      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?(/^https:\/\/marketingbieb\.nl\/tools\//.test(mainUrl)?`<a class="btn btn-k" href="${esc(mainUrl)}">Openen →</a>`:`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`):""}</div></div>`);
 
   const priceBlock = (item.free||item.premium) ? `<div class="panel cut"><h2>${item.premium?"Wat is gratis, wat niet?":"Wat is gratis?"}</h2>
     <div class="pricing" ${item.premium?"":'style="grid-template-columns:1fr"'}>
@@ -1468,7 +1468,7 @@ function viewItem(item){
   app.innerHTML = `<div class="wrap">${DISC_SHORT}<div class="layout">
     <aside class="sticky">
       ${priceBlock}
-      ${item.links?`<div class="panel cut"><h2>Links</h2><div class="links">${item.links.map(l=>`<a href="${esc(l.url)}" ${/^(mailto:|#)/.test(l.url)?"":'target="_blank" rel="noopener"'}><span>${esc(l.label)}</span><small>${l.url.startsWith("mailto:")?"✉":"↗"}</small></a>`).join("")}</div></div>`:""}
+      ${item.links?`<div class="panel cut"><h2>Links</h2><div class="links">${item.links.map(l=>`<a href="${esc(l.url)}" ${/^(mailto:|#|https:\/\/marketingbieb\.nl\/tools\/)/.test(l.url)?"":'target="_blank" rel="noopener"'}><span>${esc(l.label)}</span><small>${l.url.startsWith("mailto:")?"✉":"↗"}</small></a>`).join("")}</div></div>`:""}
       <div class="panel cut"><h2>Inzetbaar via</h2><div class="chan">${item.channels.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
         <p class="hint">Aanbieder: ${esc(item.by)}</p></div>
     </aside>

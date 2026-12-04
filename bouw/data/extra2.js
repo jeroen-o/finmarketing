@@ -192,9 +192,9 @@ IDEEEN.push(
 
 /* ---------- Insluitcodes voor de eigen website ---------- */
 ITEMS.push({ id:"dossier-vertalen", cat:"adviseurstools", kind:"item", model:"gratis",
-  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", url:"https://jeroen-o.github.io/vertalen/",
+  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
   summary:"Upload je Nederlandse hypotheekadviesrapport (PDF) en download direct een Engelse versie met dezelfde opmaak. Bedragen, data en namen blijven ongewijzigd. Alles gebeurt lokaal in je browser: er wordt niets geüpload. Afgestemd op Blinqx-adviesrapporten.",
-  links:[{label:"Open Dossier vertalen", url:"https://jeroen-o.github.io/vertalen/"}],
+  links:[{label:"Open Dossier vertalen", url:"https://marketingbieb.nl/tools/dossier-vertalen/"},{label:"Insluitcode voor je website of intranet", url:"#/item/insluitcodes?tool=dossier-vertalen"}],
   free:["Nederlands → Engels met behoud van opmaak: dezelfde PDF, Engelse tekst","Bedragen, data en namen blijven ongewijzigd; namen die niet vertaald mogen worden stel je zelf in","Pagina's overslaan, bijvoorbeeld bijlagen van derden","Voorvertoning origineel en vertaling naast elkaar","Overzicht van zinnen die niet automatisch vertaald zijn, om zelf aan te vullen","Eigen vertalingen exporteren en importeren (JSON)","Vermelding op pagina 1: de Nederlandse versie is juridisch bindend","100% lokaal in je browser, zonder upload en zonder API"],
   useCases:["Expats en internationale klanten het adviesrapport in het Engels geven","Partner of familie die beter Engels leest laten meelezen","Toelichting bij een adviesgesprek in het Engels"],
   channels:["Eigen gebruik","Klantgesprek","E-mail aan klant"], tags:["vertalen","vertaling","dossier vertalen","engels","english","translation","translate","adviesrapport","rapport","pdf","expat","expats","internationale klant","anderstalig","blinqx","eblinqx"],
@@ -225,4 +225,4 @@ ITEMS.push({ id:"werkgeversverklaring", cat:"klanttools", kind:"item", model:"gr
 ITEMS.push({ id:"insluitcodes", cat:"klanttools", kind:"insluiten", model:"gratis",
   title:"Insluitcodes: tools op je eigen website", by:"Blinqx V&H",
   summary:"Zet PandWise, Duurzaamheidsprofiel of een klanttool uit deze bibliotheek met één stukje code op je eigen website, in Google Sites, WordPress of Wix. Met je kantoornaam, logo en kleuren vooraf ingevuld.",
-  channels:["Eigen website (embed)","Google Sites","WordPress","Wix"], tags:["insluitcode","embed","iframe","website","google sites","wordpress","wix","pandwise","duurzaamheidsprofiel","woningwaarde","code","woningverzilveraar","verzilveren"] });
+  channels:["Eigen website (embed)","Google Sites","WordPress","Wix"], tags:["insluitcode","embed","iframe","website","google sites","wordpress","wix","pandwise","duurzaamheidsprofiel","woningwaarde","code","woningverzilveraar","verzilveren","dossier vertalen","vertalen"] });

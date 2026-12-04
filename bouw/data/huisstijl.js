@@ -354,6 +354,9 @@ const INSLUIT_EXTERN = {
   werkgeversverklaring:{ naam:"Werkgeversverklaring: online invullen (NHG 2027)", titel:"Werkgeversverklaring", hoogte:2200,
     url:() => "https://werkgeversverklaring.nl/",
     info:"Klanten of hun werkgever vullen het model werkgeversverklaring NHG 2027 online in en downloaden hem als pdf. Wil je je eigen logo en kantoorgegevens erop? Stel die in op werkgeversverklaring.nl/adviseurs.html en zet het gedownloade HTML-bestand op je eigen website." },
+  "dossier-vertalen":{ naam:"Dossier vertalen: adviesrapport naar het Engels", titel:"Adviesrapport vertalen", hoogte:1400,
+    url:() => "https://marketingbieb.nl/tools/dossier-vertalen/",
+    info:"Een Nederlands adviesrapport (PDF) uploaden en een Engelse versie met dezelfde opmaak downloaden. Alles gebeurt lokaal in de browser van de gebruiker; er wordt niets geüpload. Handig op een intranet of een eigen pagina voor collega's. Het Nederlandse rapport blijft juridisch bindend; controleer de vertaling voordat je hem aan een klant geeft." },
   duurzaamheidsprofiel:{ naam:"Duurzaamheidsprofiel", titel:"Duurzaamheidsprofiel", hoogte:1200,
     url:() => "https://duurzaamheidsprofiel.hypotheekbond.nl/",
     info:"Klanten zien op postcode en huisnummer hoe hun woning scoort en welke maatregelen mogelijk zijn, met kosten en besparing." }
