@@ -191,6 +191,14 @@ IDEEEN.push(
 );
 
 /* ---------- Insluitcodes voor de eigen website ---------- */
+ITEMS.push({ id:"dossier-vertalen", cat:"adviseurstools", kind:"item", model:"gratis",
+  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", url:"https://jeroen-o.github.io/vertalen/",
+  summary:"Upload je Nederlandse hypotheekadviesrapport (PDF) en download direct een Engelse versie met dezelfde opmaak. Bedragen, data en namen blijven ongewijzigd. Alles gebeurt lokaal in je browser: er wordt niets geüpload. Afgestemd op Blinqx-adviesrapporten.",
+  links:[{label:"Open Dossier vertalen", url:"https://jeroen-o.github.io/vertalen/"}],
+  free:["Nederlands → Engels met behoud van opmaak: dezelfde PDF, Engelse tekst","Bedragen, data en namen blijven ongewijzigd; namen die niet vertaald mogen worden stel je zelf in","Pagina's overslaan, bijvoorbeeld bijlagen van derden","Voorvertoning origineel en vertaling naast elkaar","Overzicht van zinnen die niet automatisch vertaald zijn, om zelf aan te vullen","Eigen vertalingen exporteren en importeren (JSON)","Vermelding op pagina 1: de Nederlandse versie is juridisch bindend","100% lokaal in je browser, zonder upload en zonder API"],
+  useCases:["Expats en internationale klanten het adviesrapport in het Engels geven","Partner of familie die beter Engels leest laten meelezen","Toelichting bij een adviesgesprek in het Engels"],
+  channels:["Eigen gebruik","Klantgesprek","E-mail aan klant"], tags:["vertalen","vertaling","dossier vertalen","engels","english","translation","translate","adviesrapport","rapport","pdf","expat","expats","internationale klant","anderstalig","blinqx","eblinqx"],
+  compliance:"De vertaling is een hulpmiddel. Het Nederlandstalige adviesrapport blijft het juridisch geldende document; die vermelding komt op pagina 1. Controleer de Engelse versie voordat je hem aan een klant geeft, vooral bedragen, voorwaarden en risico's. Zorg dat de klant het advies begrijpt (zorgplicht) en leg vast welke versie hij heeft ontvangen." });
 ITEMS.push({ id:"opnemengesprek", cat:"adviseurstools", kind:"item", model:"gratis",
   title:"Opnemengesprek.nl: klantgesprek opnemen, uitschrijven en vastleggen (concept)", by:"Blinqx V&H", url:"https://opnemengesprek.nl/",
   summary:"Neem klantgesprekken op, schrijf ze uit en leg ze vast met een checklist op basis van de AFM Leidraad Hypotheekadvisering 2026. Met verslag, afspraken en rapport in je eigen huisstijl. Gratis, zonder account en lokaal in je browser. Let op: conceptversie in ontwikkeling.",
