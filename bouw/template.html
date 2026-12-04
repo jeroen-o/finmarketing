@@ -205,11 +205,46 @@
   .leeg-kop b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
   .leeg-ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:1.5rem}
   .leeg h3{margin:2px 0 0;font-size:1.35rem;line-height:1.25;overflow-wrap:anywhere}
-  .toolframe{margin:0 0 26px}
-  .toolframe .tf-kop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:.88rem;color:var(--ink-2);font-weight:600}
-  .toolframe .tf-kop span{display:inline-flex;align-items:center;gap:6px}
-  .toolframe .tf-kop a{font-weight:800;color:var(--k)}
-  .toolframe iframe{display:block;width:100%;height:900px;border:0;background:transparent}
+  .vt{margin:0 0 30px}
+  .vt-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .vt-top>.panel{margin-bottom:18px}
+  .vt-nr{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--k);color:var(--y);font-size:.85rem;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .vt-drop{border:2px dashed var(--k);background:var(--bg-2);padding:38px 16px;text-align:center;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .vt-drop:hover,.vt-drop.over,.vt-drop:focus{background:var(--y-soft);outline:none}
+  .vt-drop.laden{opacity:.6;cursor:progress}
+  .vt-drop-ic{display:grid;place-items:center;width:58px;height:64px;background:var(--y);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:8px}
+  .vt-drop strong{font-size:1.05rem}
+  .vt-drop small{color:var(--muted);font-size:.85rem}
+  .vt-privacy{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:.8rem;font-weight:700;color:var(--ink-2)}
+  .vt-progress{margin-top:14px}
+  .vt-bar{height:10px;background:var(--line-2);overflow:hidden}
+  .vt-bar #bar{height:100%;width:0;background:var(--y);transition:width .2s}
+  .vt-err{border-left:6px solid var(--red);background:#fbe9ec;padding:10px 14px;margin-top:14px;font-size:.9rem}
+  .vt-ok{background:var(--ok-soft);border-left:6px solid var(--ok);padding:10px 14px;font-weight:700}
+  .vt-ta{min-height:96px}
+  .vt-chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin-top:14px}
+  .vt-chk input{accent-color:var(--k);margin-top:4px}
+  .vt-kop{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .vt-kop h2{margin:0}
+  .vt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .vt-stats>div{background:var(--bg-2);padding:14px}
+  .vt-stats b{display:block;font-size:1.6rem;line-height:1.1}
+  .vt-stats span{font-size:.8rem;color:var(--muted);font-weight:700}
+  .vt-nav{display:flex;gap:8px;align-items:center}
+  .vt-nav span{min-width:120px;text-align:center;font-size:.85rem;font-weight:700}
+  .vt-pv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vt-pv figure{margin:0}
+  .vt-pv figcaption{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .vt-cw{border:1px solid var(--line);background:#fff}
+  .vt-cw canvas{width:100%;height:auto;display:block}
+  #missingList{max-height:520px;overflow:auto;margin:8px 0 14px}
+  #missingList .mrow{border-top:1px solid var(--line-2);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #missingList .msrc{font-size:.88rem}
+  #missingList .mpg{display:inline-block;background:var(--y-soft);color:var(--y-ink);padding:1px 7px;font-size:.72rem;font-weight:800;margin-right:6px;cursor:pointer}
+  #missingList textarea{width:100%;padding:8px 10px;border:1px solid var(--line);font:inherit;font-size:.88rem}
+  #missingList textarea:focus{outline:2px solid var(--k)}
+  .vt-acties{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  @media (max-width:860px){.vt-top,.vt-pv,#missingList .mrow{grid-template-columns:1fr}.vt-stats{grid-template-columns:1fr 1fr}}
   .leeg p{margin:0 0 8px}
   .leeg ul{margin:0 0 6px;padding-left:20px;line-height:1.6}
   .leeg .zoek-sug{justify-content:flex-start;margin:16px 0 0}
@@ -1120,7 +1155,80 @@ const app=$("#app"), hero=$("#hero");
 const setNav = k => $$(".nav a").forEach(a=>a.classList.toggle("active", a.dataset.nav===k));
 const badge = m => `<span class="badge ${m}">${MODELS[m]}</span>`;
 const catOf = id => CATS.find(c=>c.id===id);
-const DISC_SHORT = ""; // staat alleen nog in de footer
+const DISC_SHORT = "";
+/* ---------- Dossier vertalen: tool als onderdeel van de pagina ---------- */
+function vertaalTool(){
+  return `<div class="vt" id="tool">
+  <div class="vt-top">
+    <div class="panel cut">
+      <h2><span class="vt-nr">1</span>Upload het adviesrapport</h2>
+      <div class="vt-drop" id="drop" tabindex="0" role="button" aria-label="Kies een PDF-bestand">
+        <span class="vt-drop-ic">${icon("document",28)}</span>
+        <strong>Sleep de PDF hierheen of klik om te kiezen</strong>
+        <small id="fileName">Het bestand verlaat je computer niet</small>
+      </div>
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+      <div id="progress" class="vt-progress" hidden><div class="vt-bar"><div id="bar"></div></div><div id="progressText" class="hint"></div></div>
+      <div id="error" class="vt-err" hidden></div>
+      <p class="vt-privacy">${icon("check",14)} 100% lokaal in je browser · geen upload, geen API · afgestemd op Blinqx-adviesrapporten</p>
+    </div>
+    <div class="panel cut">
+      <h2>Instellingen</h2>
+      <label class="f" for="entities">Namen die niet vertaald worden</label>
+      <textarea class="i vt-ta" id="entities" rows="4" placeholder="Wordt automatisch gevuld na upload (klanten en adviseur)"></textarea>
+      <div class="hint">Eén volledige naam per regel. Varianten zoals “Case, J.” worden automatisch herkend.</div>
+      <label class="f" for="skipPages">Pagina’s niet vertalen (optioneel)</label>
+      <input class="i" type="text" id="skipPages" placeholder="bijv. 72-79 (renteblad en voorwaarden)">
+      <div class="hint">Handig voor bijlagen van derden. Komma’s en streepjes: 3, 10-12.</div>
+      <label class="vt-chk"><input type="checkbox" id="addNote" checked> <span>Vermelding op pagina 1: <em>“English translation for information purposes only. The Dutch original is legally binding.”</em></span></label>
+      <button type="button" class="btn btn-o btn-sm" id="btnRebuild" style="margin-top:12px">Opnieuw vertalen</button>
+    </div>
+  </div>
+  <div id="results" hidden>
+    <div class="panel cut">
+      <div class="vt-kop"><h2><span class="vt-nr">2</span>Resultaat</h2><button type="button" class="btn btn-y" id="btnDownload">${icon("download",16)} Download Engelse PDF</button></div>
+      <div class="vt-stats">
+        <div><b id="statPages">–</b><span>pagina’s</span></div>
+        <div><b id="statBlocks">–</b><span>tekstblokken</span></div>
+        <div><b id="statDone">–</b><span>automatisch vertaald</span></div>
+        <div><b id="statMissing">–</b><span>zinnen te controleren</span></div>
+      </div>
+    </div>
+    <div class="panel cut" id="previewCard">
+      <div class="vt-kop"><h2>Voorvertoning</h2>
+        <div class="vt-nav"><button type="button" class="btn btn-o btn-sm" id="prev">‹ Vorige</button><span id="pageNo"></span><button type="button" class="btn btn-o btn-sm" id="next">Volgende ›</button></div></div>
+      <div class="vt-pv">
+        <figure><figcaption>Origineel (NL)</figcaption><div class="vt-cw"><canvas id="cvSrc"></canvas></div></figure>
+        <figure><figcaption>Vertaling (EN)</figcaption><div class="vt-cw"><canvas id="cvOut"></canvas></div></figure>
+      </div>
+    </div>
+    <div class="panel cut">
+      <h2><span class="vt-nr">3</span>Niet automatisch vertaalde zinnen</h2>
+      <p class="hint" style="margin-top:0">Deze zinnen staan (nog) niet in het vertaalgeheugen en blijven Nederlands. Vul een vertaling in en klik op <b>Toepassen</b>. Variaties met andere bedragen of namen worden daarna ook herkend.</p>
+      <p id="missingEmpty" class="vt-ok" hidden>Alles is vertaald.</p>
+      <div id="missingList"></div>
+      <div class="vt-acties">
+        <button type="button" class="btn btn-k btn-sm" id="btnApply">Toepassen</button>
+        <button type="button" class="btn btn-o btn-sm" id="btnCopy">Kopieer als prompt</button>
+        <button type="button" class="btn btn-o btn-sm" id="btnImport">Importeer JSON</button>
+        <button type="button" class="btn btn-o btn-sm" id="btnExport">Exporteer eigen vertalingen</button>
+        <span id="importMsg" class="hint" style="margin:0"></span>
+      </div>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</div>`;
+}
+let VT_MOTOR = null;
+function startVertaalTool(src){
+  const drop = $("#drop"); if (!drop) return;
+  const klaar = () => { if ($("#drop") === drop && window.VertaalStart) window.VertaalStart(); };
+  if (window.VertaalStart) return klaar();
+  drop.classList.add("laden"); $("#fileName").textContent = "Tool wordt geladen…";
+  VT_MOTOR = VT_MOTOR || new Promise((ok, nee) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = nee; document.head.appendChild(sc); });
+  VT_MOTOR.then(() => { drop.classList.remove("laden"); $("#fileName").textContent = "Het bestand verlaat je computer niet"; klaar(); })
+    .catch(() => { VT_MOTOR = null; $("#fileName").textContent = "Laden mislukt. Herlaad de pagina en probeer het opnieuw."; });
+} // staat alleen nog in de footer
 
 /* Deel-link: de statische pagina (met eigen titel, tekst en plaatje voor WhatsApp, Facebook en LinkedIn) */
 function deelInfo(){
@@ -1457,7 +1565,7 @@ function viewItem(item){
   smallHero([`<a href="#/?cat=${c.id}">${esc(c.title)}</a>`, `<b>${esc(item.title)}</b>`], `
     <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">${esc(c.title)}</span>
       <h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p></div>
-      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?(item.toolFrame?`<button type="button" class="btn btn-k" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start de tool ↓</button>`:/^https:\/\/marketingbieb\.nl\/tools\//.test(mainUrl)?`<a class="btn btn-k" href="${esc(mainUrl)}">Openen →</a>`:`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`):""}</div></div>`);
+      <div class="btns">${item.logo&&PARTNER_LOGO[item.logo]?`<img src="${PARTNER_LOGO[item.logo]}" alt="${esc(item.by)}" class="plogo">`:""}${mainUrl?(item.toolMotor?`<button type="button" class="btn btn-k" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start de tool ↓</button>`:/^https:\/\/marketingbieb\.nl\/tools\//.test(mainUrl)?`<a class="btn btn-k" href="${esc(mainUrl)}">Openen →</a>`:`<a class="btn btn-k" href="${esc(mainUrl)}" target="_blank" rel="noopener">Openen ↗</a>`):""}</div></div>`);
 
   const priceBlock = (item.free||item.premium) ? `<div class="panel cut"><h2>${item.premium?"Wat is gratis, wat niet?":"Wat is gratis?"}</h2>
     <div class="pricing" ${item.premium?"":'style="grid-template-columns:1fr"'}>
@@ -1470,9 +1578,7 @@ function viewItem(item){
   const btnCode = shareUrl && item.cat==="klanttools" ? `<a href="${shareUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#FFCD00;color:#000000;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:15px;padding:12px 22px;text-decoration:none;">${esc(item.title.replace(/^Gesprekshulp /,""))} →</a>` : "";
   const promoTxt = item.promo ? `${item.promo}\n\n${shareUrl}` : "";
 
-  app.innerHTML = `<div class="wrap">${DISC_SHORT}${item.toolFrame?`<div class="toolframe" id="tool">
-      <div class="tf-kop"><span>Werkt volledig in je browser: het rapport wordt nergens naartoe gestuurd.</span><a href="${esc(item.toolFrame)}">Open op volledig scherm ↗</a></div>
-      <iframe src="${esc(item.toolFrame)}" title="${esc(item.title)}"></iframe></div>`:""}<div class="layout">
+  app.innerHTML = `<div class="wrap">${DISC_SHORT}${item.toolMotor?vertaalTool():""}<div class="layout">
     <aside class="sticky">
       ${priceBlock}
       ${item.links?`<div class="panel cut"><h2>Links</h2><div class="links">${item.links.map(l=>`<a href="${esc(l.url)}" ${/^(mailto:|#|https:\/\/marketingbieb\.nl\/tools\/)/.test(l.url)?"":'target="_blank" rel="noopener"'}><span>${esc(l.label)}</span><small>${l.url.startsWith("mailto:")?"✉":"↗"}</small></a>`).join("")}</div></div>`:""}
@@ -1494,11 +1600,7 @@ function viewItem(item){
       ${uitnodigingPanel(item.id)}
       ${item.compliance?`<div class="note"><strong>Let op, AFM/compliance:</strong> ${esc(item.compliance)} Communiceer uitkomsten als indicatie, niet als advies of toezegging.</div>`:""}
     </section></div></div>`;
-  if (item.toolFrame){
-    const f = $("#tool iframe"); let ro = null;
-    const pas = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.max(400, Math.ceil(d.body.getBoundingClientRect().height)) + "px"; } catch(e){} };
-    f.addEventListener("load", () => { pas(); try { ro = new ResizeObserver(pas); ro.observe(f.contentDocument.body); } catch(e){} });
-  }
+  if (item.toolMotor) startVertaalTool(item.toolMotor);
   bindUitnodiging(item.id, () => item.consumerUrl || item.url || "");
   $("#cp-promo")?.addEventListener("click", async()=>toast(await copyText(promoTxt)?"Tekst gekopieerd":"Kopiëren lukte niet"));
   $("#cp-btn")?.addEventListener("click", async()=>toast(await copyText(btnCode)?"HTML-code gekopieerd":"Kopiëren lukte niet"));

@@ -65,11 +65,31 @@ s = s.replace('<body>', '<body>\n' + BALK, 1)
 open(os.path.join(uit, 'index.html'), 'w', encoding='utf-8').write(s)
 print('tools/dossier-vertalen gebouwd,', len(s), 'tekens')
 
-# Versie in het iframe-adres, zodat browsers na een update niet de oude (gecachte) tool tonen
 import hashlib, re
-v = hashlib.sha1(s.encode('utf-8')).hexdigest()[:8]
-p = os.path.join(B, 'bouw', 'data', 'extra2.js'); d = open(p, encoding='utf-8').read()
-d2 = re.sub(r'toolFrame:"tools/dossier-vertalen/(\?v=[0-9a-f]+)?"', 'toolFrame:"tools/dossier-vertalen/?v=' + v + '"', d)
-assert d2.count('toolFrame:"tools/dossier-vertalen/?v=') == 1
+p = os.path.join(B, 'bouw', 'data', 'extra2.js')
+
+# ---------- motor.js: de rekenkern voor de ingebouwde versie op de itempagina (#/item/dossier-vertalen) ----------
+import json
+nm = os.path.join(V, 'node_modules')
+lees = lambda f: open(f, encoding='utf-8').read().replace('//# sourceMappingURL=', '// ')
+app = lees(os.path.join(V, 'src', 'app.js'))
+a1 = "const workerSrc = document.getElementById('pdfjs-worker').textContent;"
+a2 = "window.addEventListener('resize', () => { if (state.outDoc)"
+assert app.count(a1) == 1 and app.count(a2) == 1
+app = app.replace(a1, "const workerSrc = window.VERTAAL_WORKER;")
+app = app.replace(a2, "const gen = window.__vtGen = (window.__vtGen || 0) + 1;\n  window.addEventListener('resize', () => { if (window.__vtGen !== gen || !document.getElementById('cvSrc')) return; if (state.outDoc)")
+motor = ('/* Dossier vertalen – rekenkern (pdf.js, pdf-lib, vertaalgeheugen). Gebouwd uit bouw/vertalen. */\n'
+    + 'window.VERTAAL_WORKER=' + json.dumps(lees(os.path.join(nm, 'pdfjs-dist/build/pdf.worker.min.js'))) + ';\n'
+    + lees(os.path.join(nm, 'pdfjs-dist/build/pdf.min.js')) + '\n;\n'
+    + lees(os.path.join(nm, 'pdf-lib/dist/pdf-lib.min.js')) + '\n;\n'
+    + lees(os.path.join(V, 'src', 'core.js')) + '\n;\n'
+    + lees(os.path.join(V, 'src', 'tm.js')) + '\n;\n'
+    + 'window.VertaalStart=function(){\n' + app + '\n};\n')
+open(os.path.join(uit, 'motor.js'), 'w', encoding='utf-8').write(motor)
+mv = hashlib.sha1(motor.encode('utf-8')).hexdigest()[:8]
+d = open(p, encoding='utf-8').read()
+# versie in het adres, zodat browsers na een update niet de oude (gecachte) motor gebruiken
+d2 = re.sub(r'toolMotor:"[^"]*"', 'toolMotor:"tools/dossier-vertalen/motor.js?v=' + mv + '"', d)
+assert d2.count('toolMotor:"tools/dossier-vertalen/motor.js?v=' + mv + '"') == 1
 open(p, 'w', encoding='utf-8').write(d2)
-print('versie', v)
+print('motor.js', len(motor), 'tekens, versie', mv)

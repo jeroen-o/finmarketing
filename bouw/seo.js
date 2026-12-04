@@ -126,7 +126,6 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     if (i.rekentools) extra += `<div class="card links"><h2>Rekentools (openen in een apart tabblad)</h2>${D.REKENTOOLS.map(g => `<h3>${esc(g.g)}</h3>${g.t.map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join("")}`).join("")}<p><small>Indicatieve uitkomsten, geen financieel advies. De tools worden geleverd door Hypotheekbond.</small></p></div>`;
     if (i.kind === "nieuwsbrief") extra += D.NB.sections.map(s => `<div class="card"><h2>${esc(s.title)}</h2>${s.paras.map(x => `<p>${esc(x)}</p>`).join("")}${s.bullets.length ? `<ul>${s.bullets.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`).join("");
     const waarschuwing = i.compliance && !(camp && camp.compliance === i.compliance) ? `<p class="note"><b>Let op, AFM/compliance:</b> ${esc(i.compliance)}</p>` : "";
-    if (i.toolFrame) extra += `<div class="card" id="tool"><h2>Start de tool</h2><p><a href="/${esc(i.toolFrame)}">Open op volledig scherm</a></p><iframe src="/${esc(i.toolFrame)}" title="${esc(i.title)}" loading="lazy" style="width:100%;height:1500px;border:1px solid #dde4ec;background:#fff"></iframe></div>`;
     const body = waarschuwing + lijst("Wat zit erin?", i.contents) + lijst("Gratis", i.free) + (i.premium ? lijst(`${i.priceLabel || "Premium"}: ${i.price || "op aanvraag"}`, i.premium) : "") + lijst("Zo zet je het in", i.useCases) + extra
       + (i.links ? `<div class="card links"><h2>Links</h2>${i.links.map(l => { const intern = l.url.startsWith("#"); const href = intern ? "/" + l.url : (/^https?:|^mailto:/.test(l.url) ? l.url : "/" + l.url); return `<a href="${esc(href)}"${intern || !/^https?:/.test(href) ? "" : ' rel="noopener" target="_blank"'}>${esc(l.label)}</a>`; }).join("")}</div>` : "")
       + `<div class="card"><h2>Inzetbaar via</h2><p>${esc((i.channels || []).join(" · "))}</p><p><small>Aanbieder: ${esc(i.by)}</small></p></div>`
@@ -136,7 +135,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     schrijf(rel, pagina({ rel, img: `assets/og/${i.id}.jpg`, titel: `${i.title} | Marketingbieb.nl`, desc: kort(i.summary), h1: i.title, lead: i.summary,
       badges: `<span class="badge">${esc(MODEL[i.model] || "")}</span><span class="badge">${esc(c.title)}</span>`,
       crumbs: [{ name: c.title, item: SITE + `categorie/${c.id}/` }, { name: i.title, item: url }],
-      cta: { href: `/#/item/${i.id}`, label: ["check", "verzekeringscheck", "woontoekomst", "aflossingsvrij", "vhr", "form", "lijfrente", "box3", "woningwaarde", "kansen", "insluiten"].includes(i.kind) ? "Open de tool" : "Open in de bibliotheek" },
+      cta: { href: `/#/item/${i.id}`, label: ["check", "verzekeringscheck", "woontoekomst", "aflossingsvrij", "vhr", "form", "lijfrente", "box3", "woningwaarde", "kansen", "insluiten"].includes(i.kind) || i.toolMotor ? "Open de tool" : "Open in de bibliotheek" },
       body, jsonld: [{ "@type": "WebPage", "@id": url, url, name: i.title, description: kort(i.summary, 300), inLanguage: "nl-NL", isPartOf: { "@id": SITE + "#website" }, about: (i.tags || []).slice(0, 8), dateModified: VANDAAG, publisher: { "@id": SITE + "#blinqx" }, audience: { "@type": "Audience", audienceType: "Financieel adviseurs en hypotheekadviseurs" } }] }));
     sitemap.push({ loc: url, pri: "0.6" });
   }
