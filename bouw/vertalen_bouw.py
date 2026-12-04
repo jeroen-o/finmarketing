@@ -64,3 +64,12 @@ s = s.replace('</head>', SKIN + '</head>', 1)
 s = s.replace('<body>', '<body>\n' + BALK, 1)
 open(os.path.join(uit, 'index.html'), 'w', encoding='utf-8').write(s)
 print('tools/dossier-vertalen gebouwd,', len(s), 'tekens')
+
+# Versie in het iframe-adres, zodat browsers na een update niet de oude (gecachte) tool tonen
+import hashlib, re
+v = hashlib.sha1(s.encode('utf-8')).hexdigest()[:8]
+p = os.path.join(B, 'bouw', 'data', 'extra2.js'); d = open(p, encoding='utf-8').read()
+d2 = re.sub(r'toolFrame:"tools/dossier-vertalen/(\?v=[0-9a-f]+)?"', 'toolFrame:"tools/dossier-vertalen/?v=' + v + '"', d)
+assert d2.count('toolFrame:"tools/dossier-vertalen/?v=') == 1
+open(p, 'w', encoding='utf-8').write(d2)
+print('versie', v)

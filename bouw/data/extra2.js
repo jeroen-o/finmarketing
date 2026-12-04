@@ -192,7 +192,7 @@ IDEEEN.push(
 
 /* ---------- Insluitcodes voor de eigen website ---------- */
 ITEMS.push({ id:"dossier-vertalen", cat:"adviseurstools", kind:"item", model:"gratis",
-  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", toolFrame:"tools/dossier-vertalen/", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
+  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", toolFrame:"tools/dossier-vertalen/?v=96528776", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
   summary:"Upload je Nederlandse hypotheekadviesrapport (PDF) en download direct een Engelse versie met dezelfde opmaak. Bedragen, data en namen blijven ongewijzigd. Alles gebeurt lokaal in je browser: er wordt niets geüpload. Afgestemd op Blinqx-adviesrapporten.",
   links:[{label:"Open Dossier vertalen", url:"https://marketingbieb.nl/tools/dossier-vertalen/"},{label:"Insluitcode voor je website of intranet", url:"#/item/insluitcodes?tool=dossier-vertalen"}],
   free:["Nederlands → Engels met behoud van opmaak: dezelfde PDF, Engelse tekst","Bedragen, data en namen blijven ongewijzigd; namen die niet vertaald mogen worden stel je zelf in","Pagina's overslaan, bijvoorbeeld bijlagen van derden","Voorvertoning origineel en vertaling naast elkaar","Overzicht van zinnen die niet automatisch vertaald zijn, om zelf aan te vullen","Eigen vertalingen exporteren en importeren (JSON)","Vermelding op pagina 1: de Nederlandse versie is juridisch bindend","100% lokaal in je browser, zonder upload en zonder API","Naar verwachting kan dit in het eerste kwartaal van 2027 ook in de hypotheekadviessoftware van Blinqx"],
