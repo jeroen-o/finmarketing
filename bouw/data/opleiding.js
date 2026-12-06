@@ -603,8 +603,8 @@ ITEMS.push({ id:"training-basis-hypotheekmarkt", cat:"kantoor", kind:"opleiding"
 
 /* ============ Masterclass Hypotheekbranche (voor management). Peildatum december 2026. ============ */
 const OPL_MC_MODULES = [
-{ id:"welkom", titel:"Welkom: opzet van de masterclass", min:5,
-  html:`<p>Deze masterclass is bedoeld voor bestuurders, directie en senior management bij geldverstrekkers, serviceproviders, adviesketens en leveranciers in de hypotheekmarkt. Je krijgt in ongeveer vier uur een strategisch overzicht: hoe de markt is opgebouwd, wie er toezicht houdt en waarop, hoe een hypotheekrente en de financiering ervan tot stand komen, welke risico's op bestuursniveau spelen, en wat we kunnen leren van succesvolle spelers in binnen- en buitenland.</p>
+{ id:"welkom", titel:"Welkom: opzet van de masterclass", min:17,
+  html:`<p>Deze masterclass is bedoeld voor bestuurders, directie en senior management bij geldverstrekkers, serviceproviders, adviesketens en leveranciers in de hypotheekmarkt. Je krijgt in ongeveer acht uur een strategisch overzicht: hoe de markt is opgebouwd, wie er toezicht houdt en waarop, hoe een hypotheekrente en de financiering ervan tot stand komen, welke risico's op bestuursniveau spelen, en wat we kunnen leren van succesvolle spelers in binnen- en buitenland.</p>
 <h3>De vijf blokken</h3>
 <div class="opl-grid">
 <div><b>A. Markt en toezicht</b>Cijfers, spelers, AFM/DNB/ECB, de SSM-agenda 2027-2029, EBA en CRR III</div>
@@ -614,12 +614,25 @@ const OPL_MC_MODULES = [
 <div><b>E. Casussen</b>MUNT Hypotheken en ING</div>
 </div>
 <h3>Zo werkt het</h3>
-<ul><li>Elke module heeft leerdoelen, kernbegrippen en een stellingvraag om te bespreken met je team.</li>
+<ul><li>Elke module heeft leerdoelen, een verdieping met rekenvoorbeelden en scenario’s, veelgemaakte denkfouten, vragen voor de directietafel, kernbegrippen en een toetsvraag.</li>
 <li>Sluit af met de kennistoets; bij 70% of meer goed print je een bewijs van deelname.</li>
 <li>Cijfers hebben een peildatum en een bron. Waar een cijfer uit een secundaire bron komt, staat dat erbij.</li></ul>
-<div class="afm"><b>Let op:</b> deze masterclass geeft algemene kennis en analyse. Het is geen beleggings- of strategisch advies en geen erkende PE-activiteit. De casussen zijn gebaseerd op openbare bronnen en geven geen oordeel van de betrokken ondernemingen weer.</div>` },
+<div class="afm"><b>Let op:</b> deze masterclass geeft algemene kennis en analyse. Het is geen beleggings- of strategisch advies en geen erkende PE-activiteit. De casussen zijn gebaseerd op openbare bronnen en geven geen oordeel van de betrokken ondernemingen weer.</div>
+<h3>Hoe haal je het meeste uit deze masterclass</h3>
+<p>De masterclass is opgebouwd als een strategisch gesprek, niet als een cursus regelgeving. Elke module volgt dezelfde lijn: <b>hoe werkt het</b> (mechanisme), <b>wat betekent het in geld</b> (rekenvoorbeeld), <b>waar gaat het mis</b> (denkfouten) en <b>wat vraag je je eigen organisatie</b> (vragen voor de directietafel).</p>
+<div class="tabel"><table><tr><th>Gebruik</th><th>Aanpak</th><th>Tijd</th></tr>
+<tr><td>Zelfstudie</td><td>Alle modules op volgorde, met de kennistoets als afsluiter</td><td>circa 8 uur</td></tr>
+<tr><td>Heidag managementteam</td><td>Per blok één sessie: lezen vooraf, in de sessie de stellingen en directievragen bespreken</td><td>5 sessies van 1,5 uur</td></tr>
+<tr><td>Inwerken bestuurder of RvC-lid</td><td>Blok A en C eerst (toezicht en risico), daarna D (geld en marge)</td><td>circa 4 uur</td></tr>
+<tr><td>Strategiesessie propositie</td><td>Blok B en E (klant, Duitsland, casussen), met de rekenvoorbeelden uit blok D erbij</td><td>circa 3 uur</td></tr></table></div>
+<h3>De rode draad</h3>
+<p>Drie vragen komen in elke module terug. Houd ze tijdens het lezen vast:</p>
+<ol><li><b>Waar verdienen we geld, en wat kost dat aan kapitaal, funding en risico?</b> Een hypotheek is een product met een lange looptijd: de beslissing van vandaag bepaalt het resultaat van de komende tien tot dertig jaar.</li>
+<li><b>Wie bepaalt de spelregels?</b> Europese regels (CRR, EBA, ECB) en Nederlandse normen (leennormen, NHG, AFM) beperken de ruimte voor prijs, product en proces.</li>
+<li><b>Waar ligt onze positie in de keten?</b> Integreren of specialiseren, eigen balans of beleggersgeld, eigen kanaal of intermediair.</li></ol>
+<div class="vb"><b>Opdracht vooraf:</b> schrijf in drie zinnen op wat volgens jou het onderscheidend vermogen van je organisatie in de hypotheekmarkt is. Leg die tekst na blok E naast je eigen aantekeningen: klopt hij nog?</div>` },
 
-{ id:"marktcijfers", titel:"De Nederlandse hypotheekmarkt in cijfers", min:12,
+{ id:"marktcijfers", titel:"De Nederlandse hypotheekmarkt in cijfers", min:24,
   doelen:["de omvang en verdeling van de markt benoemen","de verschuivingen in marktaandeel tussen banken en niet-banken duiden","de rol van NHG en het intermediair in de markt inschatten"],
   html:`<p>De Nederlandse hypotheekmarkt is een van de grootste van Europa, gemeten naar schuld per inwoner. Wie strategische keuzes maakt, moet de belangrijkste verhoudingen kennen.</p>
 <h3>Omvang</h3>
@@ -639,13 +652,33 @@ const OPL_MC_MODULES = [
 <h3>Rente</h3>
 <p>Volgens DNB steeg de rente op nieuwe hypotheken van ongeveer 1,6% vijf jaar geleden naar bijna 4% eind 2026. Dat raakt leenruimte, oversluitgedrag en de vraag naar lange rentevaste periodes.</p>
 <div class="vb"><b>Stelling voor je team:</b> “De verschuiving terug naar de grootbanken in 2025 is tijdelijk; beleggersgeld zoekt weer rendement in hypotheken zodra de spread aantrekkelijk is.”</div>
+<h3>Verdieping: de markt als voorraad en als stroom</h3>
+<p>Kijk naar de hypotheekmarkt op twee manieren. De <b>voorraad</b> (ruim € 890 mrd uitstaand) bepaalt de rente-inkomsten, de kapitaalbehoefte en het risico van de komende jaren. De <b>stroom</b> (de jaarlijkse productie) bepaalt het marktaandeel en de groei. Een partij met een klein aandeel in de productie kan nog jaren een groot deel van de voorraad houden, en andersom.</p>
+<ul><li><b>Aflossingen en oversluiten:</b> elk jaar verdwijnt een deel van de voorraad door reguliere aflossing, verhuizing, extra aflossing en oversluiten naar een andere verstrekker. Wie zijn portefeuille wil laten groeien, moet eerst dat weglekken compenseren.</li>
+<li><b>Samenstelling van de productie:</b> productie bestaat uit aankopen (starters, doorstromers), oversluiters en verhogingen. Bij een lage rente domineren oversluiters; bij een stijgende rente valt dat deel weg en draait de markt om aankopen en renteverlengingen bij de eigen verstrekker, die vaak niet als productie meetellen.</li>
+<li><b>Gemiddelde lening:</b> € 139 mrd voor 381.000 hypotheken in 2024 is gemiddeld ongeveer € 365.000 per hypotheek. Stijgende huizenprijzen verhogen het volume zonder dat er meer klanten bijkomen.</li></ul>
+<h3>Rekenvoorbeeld: wat een procent marktaandeel waard is</h3>
+<div class="vb"><b>Illustratief:</b> bij een productie van € 150 mrd is 1% marktaandeel € 1,5 mrd nieuwe leningen per jaar. Bij een netto rentemarge van 1,0% levert dat na een jaar ongeveer € 15 mln rentemarge per jaar op, vóór kosten, risico en kapitaal, en zolang de leningen in de boeken blijven. Wie 1% aandeel “koopt” met een 0,10% scherpere rente, levert op die € 1,5 mrd € 1,5 mln per jaar in, over de hele rentevaste periode.</div>
+<h3>Drie strategische trends</h3>
+<div class="opl-grid">
+<div><b>Concentratie</b>De grootbanken wonnen in 2025 aandeel terug. Schaal in funding, IT en data loont.</div>
+<div><b>Beleggersgeld</b>Regiepartijen en fondsen blijven een vaste factor, maar hun volume beweegt mee met het rendement elders.</div>
+<div><b>Van productie naar portefeuille</b>Bij een hogere rente wordt het behouden en bedienen van bestaande klanten de belangrijkste bron van resultaat.</div></div>
+<h3>Veelgemaakte denkfouten</h3>
+<ul><li>“Marktaandeel in productie is marktaandeel in winst.” Volume tegen een te lage prijs vernietigt waarde voor de hele looptijd.</li>
+<li>“De markt is verzadigd.” De voorraad draait elk jaar voor een groot deel om: wie goed is in renteverlenging en oversluiten, heeft altijd groeiruimte.</li>
+<li>“Cijfers uit één bron zijn genoeg.” Productiecijfers verschillen per bron (Kadaster, IG&amp;H, HDN); vergelijk dus altijd dezelfde bron over de tijd.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welk deel van onze groei komt uit nieuwe klanten, en welk deel uit behoud van bestaande klanten?</li>
+<li>Wat kost ons één procent extra marktaandeel aan marge, en hoe lang duurt het voordat dat is terugverdiend?</li>
+<li>Hoe gevoelig is ons volume voor de keuze van beleggers en pensioenfondsen om (niet) in hypotheken te beleggen?</li></ol>
 <p class="bron">Bronnen: DNB, dashboard woninghypotheken; IG&amp;H Hypotheekupdate Q4 2024; NHG Jaarverslag 2025; Kop-Munt Hypotheekupdate Q4 2025; DNB november 2026.</p>`,
   begrippen:[["Regiepartij","Label dat hypotheken verstrekt met geld van institutionele beleggers en de uitvoering uitbesteedt."],["Productie","Nieuw verstrekte hypotheken in een periode, inclusief oversluiters."],["Intermediair","Adviseurs en ketens die tussen klant en geldverstrekker staan."]],
   bronnen:[["AFM", "https://www.afm.nl/"], ["DNB", "https://www.dnb.nl/"], ["ECB-Bankentoezicht", "https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"]],
   bronnen:[["DNB: statistieken", "https://www.dnb.nl/statistieken/"], ["NHG", "https://www.nhg.nl/"], ["ECB: officiële rentetarieven", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"]],
   check:{ v:"Welk deel van de uitstaande Nederlandse hypotheekschuld staat eind 2025 bij banken (DNB)?", o:["Circa 50%","Circa 71%","Circa 90%","Circa 30%"], g:1, u:"Van ruim € 890 mrd stond € 628 mrd (71%) bij banken." } },
 
-{ id:"spelers", titel:"Het speelveld: partijen in de hypotheekketen", min:12,
+{ id:"spelers", titel:"Het speelveld: partijen in de hypotheekketen", min:24,
   doelen:["de waardeketen van een hypotheek beschrijven","per schakel de verdienmodellen en machtsposities duiden","bepalen waar jouw organisatie waarde toevoegt"],
   html:`<p>Een hypotheek gaat door een keten van partijen. Elke schakel heeft een eigen verdienmodel en een eigen machtspositie. Voor management is de vraag: in welke schakel voeg je waarde toe, en waar laat je je bedienen?</p>
 <h3>De keten</h3>
@@ -664,12 +697,37 @@ const OPL_MC_MODULES = [
 <li><b>Wie bezit de klant:</b> de adviseur heeft de relatie, de geldverstrekker de lening. Nazorg en heroversluiting maken die vraag steeds belangrijker.</li>
 <li><b>Data en platforms:</b> wie de standaarden en data in handen heeft (aanvraagstraat, inkomensbepaling, onderpanddata), bepaalt snelheid en kosten voor iedereen.</li>
 <li><b>Schaal:</b> servicers en IT-platforms hebben schaal nodig; consolidatie ligt voor de hand.</li></ul>
-<div class="vb"><b>Stelling:</b> “Over vijf jaar is de servicer, niet de geldverstrekker, de machtigste partij in de keten.”</div>`,
+<div class="vb"><b>Stelling:</b> “Over vijf jaar is de servicer, niet de geldverstrekker, de machtigste partij in de keten.”</div>
+<h3>Verdieping: wie pakt welke marge</h3>
+<p>Een hypotheek levert over de looptijd een stroom van rente op. Die wordt verdeeld over de schakels. Bij een geïntegreerde bank blijft (bijna) alles binnen één balans; bij een regiepartij gaat een deel naar de belegger, een deel naar het label, een deel naar de servicer en een deel naar de distributie (via de adviesfee die de klant betaalt).</p>
+<div class="tabel"><table><tr><th>Schakel</th><th>Typische inkomstenbron</th><th>Belangrijkste risico</th><th>Wat schaal oplevert</th></tr>
+<tr><td>Belegger / balans</td><td>Spread boven de risicovrije rente</td><td>Krediet, rente, vervroegde aflossing</td><td>Lagere fundingkosten, diversificatie</td></tr>
+<tr><td>Label</td><td>Vergoeding over volume of per lening</td><td>Reputatie, afhankelijkheid van beleggers</td><td>Merkbekendheid bij adviseurs</td></tr>
+<tr><td>Servicer</td><td>Vergoeding per dossier en per lening in beheer</td><td>Operationeel, IT, toezicht via de opdrachtgever</td><td>Lagere kosten per lening, investeringsruimte</td></tr>
+<tr><td>Distributie</td><td>Adviesfee, abonnement, nazorg</td><td>Zorgplicht, aansprakelijkheid</td><td>Efficiëntie in advies en nazorg</td></tr>
+<tr><td>Infrastructuur</td><td>Licenties en transactievergoedingen</td><td>Afhankelijkheid van standaarden en ketenpartners</td><td>Netwerkeffect: wie de standaard is, blijft</td></tr></table></div>
+<h3>Machtsposities in de praktijk</h3>
+<ul><li><b>De adviseur kiest de verstrekker.</b> Met naar schatting circa 80% van de productie via het intermediair bepaalt de adviseur grotendeels het volume. Snelheid, acceptatievoorspelbaarheid en een goede accountmanager wegen voor adviseurs zwaar.</li>
+<li><b>De servicer bepaalt de klantervaring na het passeren.</b> Bij veel regiepartijen ziet de klant na het passeren vooral de servicer. Kwaliteit van beheer en renteverlenging is dus uitbesteed, maar de reputatie blijft bij het label.</li>
+<li><b>De belegger bepaalt de prijs.</b> Een regiepartij kan geen tarief bieden dat onder het rendement ligt dat de belegger eist.</li>
+<li><b>De normen bepalen het volume.</b> Nibud, ministerie en NHG stellen de grenzen waarbinnen iedereen werkt.</li></ul>
+<h3>Strategische keuzes voor elk type speler</h3>
+<div class="opl-grid">
+<div><b>Grootbank</b>Hoe houd je de kosten per lening laag en de doorlooptijd kort, met een grote en oude IT-omgeving?</div>
+<div><b>Verzekeraar</b>Hoe zet je de lange verplichtingen in, en wanneer wordt een externe belegger aantrekkelijker dan de eigen balans?</div>
+<div><b>Regiepartij</b>Hoe zorg je voor stabiel beleggersgeld door de cyclus heen?</div>
+<div><b>Servicer</b>Hoe financier je investeringen in data en AI met marges per dossier?</div>
+<div><b>Adviesketen</b>Hoe bind je de klant na het advies, als de verstrekker de lening beheert?</div>
+<div><b>Softwarepartij</b>Hoe word je onmisbaar in de keten zonder zelf risico te dragen?</div></div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>In welke schakel verdienen wij ons geld, en in welke schakel zijn wij afhankelijk van één partij?</li>
+<li>Wie bezit over tien jaar de klantrelatie in onze keten, en hoe zorgen wij dat we die niet kwijtraken?</li>
+<li>Welke schakel zouden we kunnen uitbesteden of juist naar binnen halen?</li></ol>`,
   begrippen:[["Waardeketen","De opeenvolgende schakels waarin een product waarde krijgt."],["Servicer","Uitvoerder van acceptatie en beheer voor meerdere geldverstrekkers."],["Provisieverbod","Verbod op provisie van de geldverstrekker aan de hypotheekadviseur (sinds 2013).","https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   bronnen:[["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"], ["NHG", "https://www.nhg.nl/"], ["BKR", "https://www.bkr.nl/"], ["HDN", "https://www.hdn.nl/"], ["Nibud: hogere hypotheek in 2027", "https://www.nibud.nl/nieuws/hogere-hypotheek-in-2027-maar-daarmee-koopwoning-nog-niet-dichterbij/"]],
   check:{ v:"Wat is kenmerkend voor een regiepartij?", o:["Zij financiert met eigen spaargeld","Zij biedt een merk en haalt het geld bij beleggers, terwijl de uitvoering vaak is uitbesteed","Zij is een adviesketen","Zij is een toezichthouder"], g:1, u:"Een regiepartij combineert merk, product en beleggersgeld; acceptatie en beheer worden meestal door een servicer gedaan." } },
 
-{ id:"toezichthouders", titel:"Wie houdt toezicht: AFM, DNB en ECB", min:12,
+{ id:"toezichthouders", titel:"Wie houdt toezicht: AFM, DNB en ECB", min:24,
   doelen:["het twin peaks-model uitleggen","per toezichthouder de taken en instrumenten benoemen","bepalen onder welk toezicht jouw organisatie valt"],
   html:`<p>Nederland werkt sinds 2002 met het <b>twin peaks-model</b>: één toezichthouder voor de soliditeit van instellingen en één voor het gedrag op de markt. Sinds 2014 is daar voor de grote banken de ECB bij gekomen.</p>
 <div class="tabel"><table><tr><th></th><th>AFM</th><th>DNB</th><th>ECB (SSM)</th></tr>
@@ -685,12 +743,34 @@ const OPL_MC_MODULES = [
 <ul><li>Gedragsthema's (AFM) raken direct je propositie en communicatie.</li>
 <li>Prudentiële thema's (DNB/ECB) raken je kapitaal, je prijs en je risicobereidheid.</li>
 <li>Niet-banken (fondsen, verzekeraars) hebben andere kapitaalregels; dat verklaart deels hun concurrentiepositie.</li></ul>
+<h3>Verdieping: hoe het toezicht werkt in de praktijk</h3>
+<div class="tabel"><table><tr><th>Instrument</th><th>Wie</th><th>Wat merk je ervan</th></tr>
+<tr><td>Vergunning en geschiktheid/betrouwbaarheid bestuurders</td><td>DNB/ECB (prudentieel), AFM (gedrag)</td><td>Toetsing van nieuwe bestuurders en commissarissen</td></tr>
+<tr><td>Jaarlijkse beoordeling (SREP)</td><td>ECB of DNB</td><td>Kapitaalopslag (P2R/P2G) en bevindingen die moeten worden opgelost</td></tr>
+<tr><td>Thematische onderzoeken</td><td>Alle drie</td><td>Uitvraag van data, dossiers en beleid, vaak sectorbreed</td></tr>
+<tr><td>On-site inspecties</td><td>ECB/DNB</td><td>Diepgaand onderzoek, bijvoorbeeld naar kredietacceptatie of modellen</td></tr>
+<tr><td>Dossieronderzoek en klantonderzoek</td><td>AFM</td><td>Toetsing van advies, kredietwaardigheidstoets en informatieverstrekking</td></tr>
+<tr><td>Handhaving</td><td>Alle drie</td><td>Aanwijzing, last onder dwangsom, boete, openbaarmaking</td></tr></table></div>
+<h3>Waar de drie elkaar raken</h3>
+<ul><li><b>Kredietwaardigheidstoets:</b> voor de AFM een gedragsnorm (verantwoorde kredietverlening, belang van de klant), voor ECB en DNB een kwestie van kredietrisico en acceptatiekwaliteit. Een zwak proces is dus een risico in twee toezichtsporen tegelijk.</li>
+<li><b>Prijsstelling:</b> de AFM kijkt naar eerlijke en uitlegbare prijzen (bijvoorbeeld bij de vergoeding voor vervroegde aflossing), de prudentiële toezichthouders naar de vraag of de prijs alle risico's en kosten dekt.</li>
+<li><b>Uitbesteding:</b> uitbesteding aan servicers en IT-partijen valt onder prudentiële eisen én onder DORA; de verantwoordelijkheid blijft bij de instelling.</li>
+<li><b>Macroprudentieel:</b> DNB kan buffers en risicowegingen opleggen om de financiële stabiliteit te beschermen; het ministerie stelt de leennormen vast die de AFM handhaaft.</li></ul>
+<h3>Verdieping: kapitaal in lagen</h3>
+<p>De kapitaaleis van een bank is een stapeling: <b>pijler 1</b> (minimumeis, voor CET1 4,5% van de risicogewogen activa), <b>pijler 2-vereiste</b> (P2R, bankspecifiek uit de SREP), de <b>gecombineerde bufferseis</b> (conserveringsbuffer 2,5%, contracyclische buffer, systeembuffers) en daarboven de <b>pijler 2-richtsnoer</b> (P2G, een verwachting) en de eigen <b>managementbuffer</b>. Zakt een bank in de buffers, dan gelden beperkingen voor uitkeringen zoals dividend en bonussen.</p>
+<h3>Veelgemaakte denkfouten</h3>
+<ul><li>“Wij zijn klein, dus het ECB-toezicht raakt ons niet.” Minder significante banken vallen onder DNB, maar DNB volgt dezelfde Europese methodiek; ook niet-banken voelen het via hun bankpartners en beleggers.</li>
+<li>“Compliance is een afdeling.” Toezichthouders spreken het bestuur aan; de verantwoordelijkheid is niet te delegeren.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welke drie bevindingen van toezichthouders hebben de afgelopen twee jaar de meeste invloed gehad op onze hypotheekstrategie?</li>
+<li>Hoe groot is onze managementbuffer boven de kapitaaleisen, en wat betekent dat voor onze groeiruimte?</li>
+<li>Kunnen we een AFM-dossieronderzoek en een ECB/DNB-inspectie naar kredietacceptatie tegelijk aan?</li></ol>
 <p class="bron">Bronnen: DNB (twin peaks; maatregel risicoweging loopt af, 24 april 2026); ECB, List of supervised entities (1 september 2026).</p>`,
   begrippen:[["Twin peaks","Toezichtmodel met gescheiden prudentieel en gedragstoezicht.","https://www.afm.nl/"],["JST","Joint Supervisory Team van ECB en nationale toezichthouder.","https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"],["Art. 458 CRR","Mogelijkheid voor een nationale toezichthouder om strengere prudentiële maatregelen op te leggen.","https://eur-lex.europa.eu/eli/reg/2013/575/oj"],["CCyB","Contracyclische kapitaalbuffer."]],
   bronnen:[["AFM", "https://www.afm.nl/"], ["DNB", "https://www.dnb.nl/"], ["ECB: wat is het SSM", "https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"], ["ECB: lijst onder toezicht staande banken", "https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html"], ["CRR", "https://eur-lex.europa.eu/eli/reg/2013/575/oj"]],
   check:{ v:"Wie houdt direct toezicht op de soliditeit van ING?", o:["De AFM","DNB alleen","De ECB, via een Joint Supervisory Team met DNB","Het Ministerie van Financiën"], g:2, u:"ING is een significante instelling en valt onder direct ECB-toezicht, uitgevoerd met DNB in een JST." } },
 
-{ id:"ssmagenda", titel:"De agenda van de ECB-toezichthouder 2027-2029", min:12,
+{ id:"ssmagenda", titel:"De agenda van de ECB-toezichthouder 2027-2029", min:24,
   doelen:["de twee toezichtsprioriteiten voor 2027-2029 benoemen","per prioriteit de gevolgen voor hypotheekverstrekkers duiden","vertalen naar actiepunten voor je eigen organisatie"],
   html:`<p>ECB-Bankentoezicht publiceert elk jaar de prioriteiten voor de komende drie jaar. Ze volgen uit de risicobeoordeling en de uitkomsten van de SREP. De prioriteiten voor 2027-2029 verschenen op 19 november 2026 en liggen in lijn met de vorige cyclus.</p>
 <h3>Prioriteit 1: financiële weerbaarheid tegen geopolitieke risico's en macrofinanciële schokken</h3>
@@ -709,12 +789,31 @@ const OPL_MC_MODULES = [
 <tr><td>Derde partijen</td><td>Welke servicers, cloud- en dataleveranciers zijn kritiek, en wat is ons exitplan?</td></tr>
 <tr><td>AI</td><td>Waar zetten we AI in bij acceptatie of klantcontact, en hoe beheersen we dat?</td></tr></table></div>
 <p>De ECB constateert dat hypotheekportefeuilles weerbaar zijn gebleken. De aandacht verschuift dus naar de kwaliteit van processen, data en modellen.</p>
+<h3>Verdieping: hoe een prioriteit een bevinding wordt</h3>
+<ol class="flow"><li>Risicobeoordeling</li><li>Prioriteit</li><li>Thematische review of inspectie</li><li>Bevinding</li><li>Herstelplan</li><li>SREP-uitkomst</li></ol>
+<p>Prioriteiten zijn niet vrijblijvend. Ze bepalen waar de Joint Supervisory Teams de komende drie jaar hun capaciteit inzetten. Een thema dat als prioriteit is benoemd, levert in de praktijk gerichte uitvragen, deep dives en on-site inspecties op. Bevindingen die niet op tijd worden opgelost, kunnen doorwerken in de SREP-score en daarmee in de kapitaalopslag.</p>
+<h3>Wat een review van de kredietwaardigheidstoets in de praktijk betekent</h3>
+<ul><li><b>Dossiertrekking:</b> een steekproef van recente leningen, met de vraag of inkomen, lasten en onderpand aantoonbaar zijn geverifieerd volgens het eigen beleid en de EBA-richtsnoeren.</li>
+<li><b>Uitzonderingen:</b> hoe vaak wordt afgeweken van het beleid (bijvoorbeeld via explain of maatwerk), wie keurt dat goed, en wordt dat gemonitord?</li>
+<li><b>Prijsstelling:</b> is er een aantoonbaar verband tussen risico en prijs, of wordt de prijs vooral door de markt bepaald?</li>
+<li><b>Automatisering:</b> wie valideert de regels in een geautomatiseerde acceptatiestraat, en hoe wordt AI ingezet en beheerst?</li></ul>
+<h3>Scenario: geopolitieke schok</h3>
+<div class="vb"><b>Denkoefening:</b> stel dat een geopolitieke schok de energieprijzen sterk laat stijgen, de inflatie oploopt en de kapitaalmarktrente in een half jaar 1,5 procentpunt stijgt. Wat gebeurt er met (1) de betaalbaarheid voor klanten met een renteherziening, (2) de waarde van de pijplijn van uitgebrachte offertes, (3) de fundingkosten en (4) de huizenprijzen? Precies dit soort scenario's wil de ECB terugzien in kapitaalplanning en stresstesten.</div>
+<h3>Operationele weerbaarheid: wat vraagt DORA concreet</h3>
+<ul><li>Een register van alle ICT-dienstverleners en de functies die zij ondersteunen.</li>
+<li>Melden van grote ICT-incidenten bij de toezichthouder, binnen strakke termijnen.</li>
+<li>Testen van digitale weerbaarheid, voor grote instellingen ook met dreigingsgestuurde penetratietests.</li>
+<li>Exitstrategieën voor kritieke uitbestedingen, zoals een servicer of een cloudplatform.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welke van de prioriteiten 2027-2029 raakt ons het hardst, en wie is daar in het bestuur eigenaar van?</li>
+<li>Kunnen we binnen een week een representatieve steekproef van dossiers laten zien die volledig voldoet aan ons eigen acceptatiebeleid?</li>
+<li>Wat is ons plan als onze belangrijkste servicer of IT-leverancier drie dagen uitvalt?</li></ol>
 <p class="bron">Bron: ECB Banking Supervision, Supervisory priorities 2027-29 (19 november 2026).</p>`,
   begrippen:[["SRT","Significant risk transfer: securitisatie waarmee een bank kredietrisico overdraagt en kapitaal vrijspeelt.","https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html"],["DORA","Digital Operational Resilience Act: Europese regels voor digitale weerbaarheid.","https://eur-lex.europa.eu/eli/reg/2022/2554/oj"],["RDARR","Risk data aggregation and risk reporting."],["NBFI","Niet-bancaire financiële instelling, zoals fondsen en private-creditpartijen.","https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html"]],
   bronnen:[["ECB: toezichtsprioriteiten", "https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html"], ["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"], ["DORA (EU 2022/2554)", "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"]],
   check:{ v:"Welk hypotheekgerelateerd thema noemt de ECB expliciet onder prioriteit 1 voor 2027-2029?", o:["Verlaging van de NHG-grens","Gerichte reviews van de kredietwaardigheidstoets bij woninghypotheken","Afschaffing van de hypotheekrenteaftrek","Verplichte variabele rente"], g:1, u:"Onder ‘prudent risk-taking and sound credit standards’ kondigt de ECB gerichte reviews aan van kredietwaardigheidstoetsen, met focus op woninghypotheken en bedrijfsleningen." } },
 
-{ id:"europeseregels", titel:"Europese spelregels: EBA-richtsnoeren en CRR III", min:12,
+{ id:"europeseregels", titel:"Europese spelregels: EBA-richtsnoeren en CRR III", min:24,
   doelen:["de EBA-richtsnoeren voor kredietverlening en -monitoring samenvatten","het effect van de output floor op hypotheken uitleggen","de nieuwe SREP-richtsnoeren per 2027 plaatsen"],
   html:`<p>De <b>European Banking Authority (EBA)</b> maakt gezamenlijke regels en richtsnoeren voor alle banken in de EU. Toezichthouders verwachten dat banken die volgen (“comply or explain”).</p>
 <h3>Kredietverlening en monitoring (EBA/GL/2020/06)</h3>
@@ -733,12 +832,36 @@ const OPL_MC_MODULES = [
 <div class="tabel"><table><tr><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr><tr><td>50%</td><td>55%</td><td>60%</td><td>65%</td><td>70%</td><td>72,5%</td></tr></table></div>
 <p>Voor woninghypotheken geldt in de floor-berekening een overgangsregeling met lagere standaardgewichten tot eind 2032. Nederlandse hypotheken hebben onder interne modellen lage risicogewichten; naarmate de floor stijgt, kan het kapitaalbeslag stijgen. Dat drukt op het rendement en daarmee op de prijs, vooral voor banken met veel hypotheken.</p>
 <div class="vb"><b>Stelling:</b> “De output floor maakt niet-banken structureel concurrerender in de Nederlandse hypotheekmarkt.”</div>
+<h3>Rekenvoorbeeld: wat de output floor doet met één hypotheek</h3>
+<p>Hieronder een sterk vereenvoudigd voorbeeld. In werkelijkheid geldt de floor op het totaal van de risicogewogen activa van de bank, niet per lening, en gelden overgangsregels.</p>
+<div class="tabel"><table><tr><th>Stap</th><th>Interne modellen (IRB)</th><th>Standaardbenadering</th><th>Met floor 72,5% (2030)</th></tr>
+<tr><td>Lening (LTV 80%)</td><td>€ 300.000</td><td>€ 300.000</td><td>€ 300.000</td></tr>
+<tr><td>Risicogewicht</td><td>10% (aanname)</td><td>circa 37%*</td><td>72,5% × 37% ≈ 27%</td></tr>
+<tr><td>Risicogewogen activa</td><td>€ 30.000</td><td>€ 111.600</td><td>€ 80.900</td></tr>
+<tr><td>Kapitaal bij een eis van 14% (aanname)</td><td>€ 4.200</td><td>€ 15.600</td><td>€ 11.300</td></tr>
+<tr><td>Kapitaalkosten bij 10% rendementseis, per jaar</td><td>€ 420 (0,14%)</td><td>€ 1.560 (0,52%)</td><td>€ 1.130 (0,38%)</td></tr></table></div>
+<p class="hint">* Standaardbenadering CRR III voor woninghypotheken met splitsing van de lening: 20% over het deel tot 55% van de woningwaarde en het risicogewicht van de tegenpartij (voor particulieren 75%) over de rest. Bij LTV 80%: (55 × 20% + 25 × 75%) / 80 ≈ 37%. Voor woninghypotheken geldt in de floorberekening tot eind 2032 een overgangsregeling met lagere gewichten, waardoor het effect in de praktijk kleiner is en geleidelijk komt.</p>
+<p>De les: bij een bank waarvoor de floor bindend wordt, kan het kapitaalbeslag per hypotheek in dit voorbeeld bijna verdrievoudigen. Dat moet terugkomen in prijs, rendement of portefeuillekeuzes, bijvoorbeeld via securitisatie met risico-overdracht (SRT) of samenwerking met beleggers.</p>
+<h3>Verdieping: de vijf delen van de EBA-richtsnoeren voor kredietverlening</h3>
+<div class="tabel"><table><tr><th>Deel</th><th>Kernvraag voor de hypotheekpraktijk</th></tr>
+<tr><td>Interne governance</td><td>Is er een kredietrisicobeleid dat het bestuur heeft vastgesteld, met limieten, uitzonderingsbevoegdheden en aandacht voor ESG en geautomatiseerde modellen?</td></tr>
+<tr><td>Kredietverleningsprocedures</td><td>Worden inkomen, vermogen en lasten geverifieerd en de betaalbaarheid getoetst onder ongunstige omstandigheden?</td></tr>
+<tr><td>Prijsstelling</td><td>Dekt de prijs kosten, kapitaal, risico en funding, en wordt de winstgevendheid per product gevolgd?</td></tr>
+<tr><td>Waardering van onderpand</td><td>Onafhankelijke, deskundige taxateurs, regels voor modelwaardering, periodieke herwaardering en monitoring?</td></tr>
+<tr><td>Monitoring</td><td>Worden vroege signalen gevolgd en leiden ze tot actie, bijvoorbeeld bij betalingsachterstanden of waardedaling?</td></tr></table></div>
+<h3>Veelgemaakte denkfouten</h3>
+<ul><li>“EBA-richtsnoeren zijn geen wet.” Toezichthouders verwachten naleving en spreken instellingen erop aan; afwijken moet uitlegbaar zijn.</li>
+<li>“De output floor is een probleem van de grootbanken.” Wie met grootbanken concurreert, merkt het via hun prijs- en volumebeleid; wie beleggersgeld aantrekt, kan juist profiteren.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Wanneer wordt de output floor voor ons bindend, en wat betekent dat voor de prijs van een hypotheek met een hoge LTV?</li>
+<li>Welke onderdelen van de EBA-richtsnoeren hebben we volledig ingevoerd, en waar leggen we uit waarom we afwijken?</li>
+<li>Hoe gaan we om met modelmatige taxaties, en wie bewaakt de kwaliteit?</li></ol>
 <p class="bron">Bronnen: EBA (GL/2020/06, GL/2022/14, persbericht herziene SREP-richtsnoeren 26 juni 2026); KPMG, CRR III-overzicht (secundair, voor het floorpad).</p>`,
   begrippen:[["Output floor","Ondergrens voor risicogewogen activa uit interne modellen als percentage van de standaardbenadering.","https://eur-lex.europa.eu/eli/reg/2013/575/oj"],["IRB","Internal ratings based: interne modellen voor kapitaalberekening.","https://eur-lex.europa.eu/eli/reg/2013/575/oj"],["Comply or explain","Volgen, of uitleggen waarom niet."],["IRRBB","Interest rate risk in the banking book."]],
   bronnen:[["EBA: richtsnoeren LOM", "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"], ["EBA", "https://www.eba.europa.eu/"], ["CRR", "https://eur-lex.europa.eu/eli/reg/2013/575/oj"], ["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"]],
   check:{ v:"Waarom raakt de output floor juist Nederlandse hypotheekbanken?", o:["Omdat hypotheken onder interne modellen lage risicogewichten hebben, die door de floor worden opgetrokken","Omdat NHG verdwijnt","Omdat hypotheken niet meer mogen worden gesecuritiseerd","Omdat de AFM dat bepaalt"], g:0, u:"Interne modellen geven Nederlandse hypotheken lage gewichten. De floor beperkt dat voordeel en verhoogt zo het kapitaalbeslag." } },
 
-{ id:"klantreisstrategie", titel:"De klantreis als strategisch instrument", min:12,
+{ id:"klantreisstrategie", titel:"De klantreis als strategisch instrument", min:24,
   doelen:["de klantreis vanuit management bekijken: conversie, doorlooptijd en kosten","de momenten benoemen waarop klanten worden gewonnen of verloren","prioriteiten stellen voor digitalisering"],
   html:`<p>Elke geldverstrekker kent de stappen van de klantreis. Het verschil zit in hoe snel, voorspelbaar en goedkoop die stappen verlopen, en in wat er na het passeren gebeurt.</p>
 <ol class="flow"><li>Oriëntatie</li><li>Advies</li><li>Renteaanbod</li><li>Offerte</li><li>Acceptatie</li><li>Passeren</li><li>Beheer</li><li>Renteverlenging of oversluiten</li></ol>
@@ -755,12 +878,35 @@ const OPL_MC_MODULES = [
 <li><b>Retentie als groeimotor:</b> bij een stijgende rente wordt behoud aan het einde van de rentevaste periode belangrijker dan nieuwe productie.</li></ul>
 <h3>Compliance in de klantreis</h3>
 <p>Snelheid mag niet ten koste gaan van de kredietwaardigheidstoets (EBA, ECB-prioriteit 2027-2029) en de zorgplicht (AFM). Ontwerp processen zo dat controle in de data zit, niet in handmatige uitvraag.</p>
-<div class="vb"><b>Stelling:</b> “Doorlooptijd is de nieuwe rente.”</div>`,
+<div class="vb"><b>Stelling:</b> “Doorlooptijd is de nieuwe rente.”</div>
+<h3>Rekenvoorbeeld: de trechter van aanvraag tot passeren</h3>
+<div class="tabel"><table><tr><th>Stap</th><th>Scenario A</th><th>Scenario B (sneller, voorspelbaarder)</th></tr>
+<tr><td>Renteaanbod aangevraagd</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>Ingediend dossier (aandeel)</td><td>60% → 600</td><td>65% → 650</td></tr>
+<tr><td>Bindend aanbod</td><td>85% → 510</td><td>90% → 585</td></tr>
+<tr><td>Gepasseerd</td><td>85% → 434</td><td>90% → 527</td></tr>
+<tr><td>Hit rate</td><td>43%</td><td>53%</td></tr></table></div>
+<p class="hint">Illustratieve percentages. Bij een gemiddelde lening van € 365.000 is het verschil van 93 gepasseerde hypotheken circa € 34 mln volume, zonder één euro extra marketing of een lagere rente.</p>
+<h3>Kosten per dossier</h3>
+<p>Elke extra uitvraag, elke handmatige controle en elk teruggestuurd dossier kost tijd bij de acceptant, de adviseur en de klant. Kosten per dossier dalen vooral door:</p>
+<ul><li><b>Gestandaardiseerde data aan de voorkant:</b> inkomen via digitale bronnen, onderpanddata en taxatie vooraf, identificatie digitaal.</li>
+<li><b>Heldere acceptatieregels:</b> wat vooraf duidelijk is, hoeft niet te worden uitgevraagd.</li>
+<li><b>Eerste-keer-goed:</b> een dossier dat in één keer compleet is, kost een fractie van een dossier met drie uitvraagrondes.</li></ul>
+<h3>Verdieping: renteverlenging als vergeten klantreis</h3>
+<p>Bij een rentestijging wordt het einde van de rentevaste periode het belangrijkste moment in de relatie. De klant krijgt een voorstel, vergelijkt (vaak met hulp van een adviseur) en blijft of vertrekt. Drie keuzes bepalen de retentie:</p>
+<ol><li><b>Timing:</b> hoe vroeg krijgt de klant een voorstel, en mag hij vervroegd verlengen?</li>
+<li><b>Prijs:</b> krijgt een bestaande klant dezelfde rente als een nieuwe klant, of een hogere?</li>
+<li><b>Gemak:</b> kan de klant met een paar klikken verlengen, en wordt de adviseur betrokken?</li></ol>
+<div class="afm"><b>Let op (AFM):</b> verschillen in prijs tussen nieuwe en bestaande klanten moeten uitlegbaar zijn; de AFM kijkt kritisch naar het benadelen van trouwe klanten. Ook bij een snelle digitale verlenging blijft de zorgplicht gelden.</div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Wat is onze gemiddelde doorlooptijd van aanvraag tot passeerakkoord, en hoe verhoudt die zich tot de beste in de markt?</li>
+<li>Hoeveel procent van de dossiers is eerste keer goed, en wat kost een dossier dat dat niet is?</li>
+<li>Welk deel van de klanten verlengt bij ons aan het einde van de rentevaste periode, en waarom vertrekt de rest?</li></ol>`,
   begrippen:[["Hit rate","Aandeel aanvragen dat tot een gepasseerde hypotheek leidt."],["First time right","Dossier zonder aanvullende uitvraag geaccepteerd."],["Retentie","Klanten behouden aan het einde van de rentevaste periode."]],
   bronnen:[["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"], ["HDN", "https://www.hdn.nl/"]],
   check:{ v:"Waarom wordt retentie belangrijker als de rente stijgt?", o:["Omdat er minder wordt verhuisd en oversluiten minder loont, waardoor de bestaande portefeuille de belangrijkste bron van volume wordt","Omdat de AFM dat verplicht","Omdat NHG stopt","Omdat de productie altijd stijgt"], g:0, u:"Bij een hogere rente nemen verhuizingen en oversluitingen af; het behouden van bestaande klanten bij renteverlenging wordt dan een belangrijke volumebron." } },
 
-{ id:"duitsland", titel:"Over de grens: lessen uit Duitsland", min:12,
+{ id:"duitsland", titel:"Over de grens: lessen uit Duitsland", min:24,
   doelen:["de belangrijkste verschillen tussen de Duitse en Nederlandse hypotheekmarkt benoemen","Duitse proposities en distributiemodellen beschrijven","beoordelen welke ideeën in Nederland toepasbaar zijn"],
   html:`<p>Duitsland is de grootste economie van de eurozone, maar heeft een heel andere woningmarkt. Juist daardoor biedt het inspiratie.</p>
 <h3>Verschillen in één oogopslag</h3>
@@ -781,11 +927,29 @@ const OPL_MC_MODULES = [
 <li>Koppeling van financiering aan verduurzaming kan sterker: vergelijk het met de extra leenruimte voor energielabels en de nieuwe NHG-regel voor labels E-G.</li>
 <li>Een combinatie van sparen en lenen kan starters helpen, mits passend binnen Wft en leennormen.</li></ul>
 <div class="afm"><b>Let op:</b> Duitse regels en programma's zijn niet één op één toepasbaar. Toets elke propositie aan de Wft, de leennormen en de zorgplicht.</div>
+<h3>Verdieping: waarom de Duitse markt zo anders is</h3>
+<ul><li><b>Huren is normaal.</b> Met een eigenwoningbezit van ruim 40% is huren in Duitsland voor veel huishoudens een volwaardig alternatief. De kopersmarkt is daardoor ouder en vermogender.</li>
+<li><b>Eigen geld is de norm.</b> Omdat er geen fiscale renteaftrek is en lange rentevaste periodes gebruikelijk zijn, lossen Duitse kopers sneller af en brengen ze vaker eigen geld in. Een lagere LTV geeft een lagere rente.</li>
+<li><b>Regionale banken spelen een grote rol.</b> Sparkassen en coöperatieve banken hebben een sterke lokale positie. Platforms zoals Europace maken die aanbieders landelijk bereikbaar voor adviseurs.</li>
+<li><b>Funding via Pfandbriefe.</b> De Pfandbrief is een van de oudste en grootste covered bond-markten van Europa; lange rentevaste periodes worden daarmee gefinancierd.</li></ul>
+<h3>Platformdistributie: hoe het werkt</h3>
+<ol class="flow"><li>Adviseur voert klantdata één keer in</li><li>Platform toont aanbod van veel verstrekkers</li><li>Vooracceptatie per verstrekker</li><li>Aanvraag digitaal ingediend</li><li>Verstrekker beoordeelt</li></ol>
+<p>Het verschil met Nederland zit minder in de techniek (Nederland heeft met HDN een sterke berichtenstandaard) dan in het model: in Duitsland verdient het platform aan het volume dat erover loopt, en sluiten veel kleine aanbieders aan die zelf geen landelijke distributie hebben.</p>
+<h3>Wat zou in Nederland kunnen werken</h3>
+<div class="tabel"><table><tr><th>Idee uit Duitsland</th><th>Kans in Nederland</th><th>Drempel</th></tr>
+<tr><td>Open platform voor kleine aanbieders</td><td>Lagere toetredingsdrempel voor regionale banken en fondsen</td><td>Bestaande ketenafspraken, schaal van servicers</td></tr>
+<tr><td>Sparen en lenen in één propositie</td><td>Starters helpen eigen geld op te bouwen</td><td>Wft, leennormen, kosten voor de aanbieder</td></tr>
+<tr><td>Lange rentevaste periodes als standaard</td><td>Zekerheid voor de klant</td><td>Funding en kosten van vervroegde-aflossingsopties</td></tr>
+<tr><td>Financiering gekoppeld aan verduurzaming</td><td>Past bij de energielabel-ruimte in de leennormen en NHG</td><td>Uitvoering en controle van de maatregelen</td></tr></table></div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welke Duitse propositie zou onze klanten echt helpen, en wat houdt ons tegen?</li>
+<li>Wat zou er met onze positie gebeuren als er in Nederland een open platform komt waarop veel nieuwe aanbieders aansluiten?</li>
+<li>Kunnen wij lange rentevaste periodes tegen een concurrerende prijs financieren?</li></ol>
 <p class="bron">Bronnen: Destatis; Hypoport (Europace, kerncijfers 2025); Interhyp (secundair); vdp (Pfandbriefe, secundair); KfW (secundair).</p>`,
   begrippen:[["Pfandbrief","Duitse covered bond met hypotheken als onderpand."],["Bausparvertrag","Bouwspaarcontract: sparen met recht op een lening."],["Europace","Duits B2B-platform voor hypotheekbemiddeling."],["§489 BGB","Duits wetsartikel dat opzegging na tien jaar mogelijk maakt."]],
   check:{ v:"Wat is een opvallend kenmerk van de Duitse distributie?", o:["Alles loopt via één staatsbank","Een groot B2B-platform waarop adviseurs veel aanbieders tegelijk vergelijken en afsluiten","Er is geen intermediair","Hypotheken worden alleen online verkocht"], g:1, u:"Europace ontsluit honderden aanbieders voor adviseurs; in 2025 ging er € 74,8 mrd aan financiering over het platform." } },
 
-{ id:"risicobestuur", titel:"Risicomanagement op bestuursniveau", min:12,
+{ id:"risicobestuur", titel:"Risicomanagement op bestuursniveau", min:24,
   doelen:["de verantwoordelijkheid van het bestuur voor risico beschrijven","risk appetite vertalen naar limieten en beleid","de belangrijkste stuurinformatie voor een hypotheekportefeuille benoemen"],
   html:`<p>Het bestuur is eindverantwoordelijk voor de risico's van de organisatie. Toezichthouders verwachten een expliciete risicobereidheid, onafhankelijke controlefuncties en stuurinformatie die het bestuur in staat stelt tijdig in te grijpen.</p>
 <h3>Van strategie naar limiet</h3>
@@ -802,12 +966,34 @@ const OPL_MC_MODULES = [
 <p>De business neemt en beheerst risico (eerste lijn), risicomanagement en compliance stellen kaders en houden toezicht (tweede lijn), interne audit toetst onafhankelijk (derde lijn). Voor management is de vraag niet of dit model er is, maar of de tweede lijn genoeg gezag en informatie heeft om “nee” te zeggen.</p>
 <h3>Stresstesten</h3>
 <p>Een goede stresstest combineert een daling van de huizenprijzen, oplopende werkloosheid en een renteschok, en laat zien wat dat doet met verliezen, kapitaal en liquiditeit. De uitkomst stuurt kapitaalplanning en risicobereidheid.</p>
-<div class="vb"><b>Stelling:</b> “Ons bestuur ziet elke maand de juiste drie risico-indicatoren, niet dertig.”</div>`,
+<div class="vb"><b>Stelling:</b> “Ons bestuur ziet elke maand de juiste drie risico-indicatoren, niet dertig.”</div>
+<h3>Voorbeeld: een risk appetite statement voor hypotheken</h3>
+<div class="tabel"><table><tr><th>Dimensie</th><th>Voorbeeldformulering (illustratief)</th><th>Signaal / limiet</th></tr>
+<tr><td>Kredietkwaliteit</td><td>Wij verstrekken alleen hypotheken die passen binnen de leennormen; afwijkingen zijn uitzonderingen</td><td>Explain-dossiers max. x% van de productie</td></tr>
+<tr><td>Concentratie</td><td>Geen te grote afhankelijkheid van één regio of woningtype</td><td>Max. x% van de portefeuille in één regio</td></tr>
+<tr><td>Hoge LTV</td><td>Beperkt aandeel leningen boven 90% LTV zonder NHG</td><td>Max. x% van de productie</td></tr>
+<tr><td>Achterstanden</td><td>Vroeg signaleren en klanten actief benaderen</td><td>Achterstanden > 90 dagen onder x%</td></tr>
+<tr><td>Rente</td><td>Renterisico beperkt houden binnen het kapitaal</td><td>EVE-gevoeligheid onder x% van het kapitaal</td></tr>
+<tr><td>Klimaat</td><td>Inzicht in fysiek risico en energielabels van het onderpand</td><td>Dekking van data per onderpand > x%</td></tr></table></div>
+<h3>Verdieping: van indicator naar actie</h3>
+<p>Een indicator heeft pas waarde als er afspraken bij horen. Gebruik per indicator drie niveaus:</p>
+<ul><li><b>Groen:</b> binnen de risicobereidheid, normale monitoring.</li>
+<li><b>Oranje (signaal):</b> de eerste lijn analyseert de oorzaak en stelt maatregelen voor; de tweede lijn rapporteert aan het bestuur.</li>
+<li><b>Rood (limiet):</b> het bestuur besluit over maatregelen, zoals aangepast acceptatiebeleid, prijs of volume.</li></ul>
+<h3>Stresstest: een eenvoudig scenario</h3>
+<div class="vb"><b>Illustratief scenario:</b> huizenprijzen −20% in twee jaar, werkloosheid +3 procentpunt, kapitaalmarktrente +2 procentpunt. Wat gebeurt er met (1) het aandeel leningen met een LTV boven 100%, (2) de achterstanden, met name bij klanten met een renteherziening, (3) het verlies bij gedwongen verkoop, (4) de waarde van de renteposities en (5) de liquiditeit? Een goede stresstest laat per stap zien welke aannames zijn gedaan.</div>
+<h3>Veelgemaakte denkfouten</h3>
+<ul><li>“We hebben historisch weinig verlies, dus weinig risico.” Een lange periode van stijgende huizenprijzen verbergt kredietrisico.</li>
+<li>“Meer indicatoren is meer grip.” Een bestuur dat dertig indicatoren krijgt, ziet de drie belangrijkste niet.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welke drie indicatoren zouden we als eerste willen zien als het misgaat in de hypotheekmarkt?</li>
+<li>Wanneer heeft de tweede lijn voor het laatst “nee” gezegd tegen een commercieel voorstel, en wat gebeurde er toen?</li>
+<li>Welk scenario uit onze stresstest vinden we zelf het meest geloofwaardig, en waarom?</li></ol>`,
   begrippen:[["Risk appetite statement","Formele vastlegging van de risicobereidheid door het bestuur."],["LCR / NSFR","Liquiditeitsratio's voor de korte en lange termijn."],["Stresstest","Doorrekening van een ongunstig scenario."]],
   bronnen:[["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"], ["EBA", "https://www.eba.europa.eu/"], ["DNB", "https://www.dnb.nl/"]],
   check:{ v:"Wat is de functie van een risk appetite statement?", o:["Marketingdocument","Vastleggen hoeveel risico de organisatie wil lopen, als basis voor limieten en beleid","Jaarverslag","Verplichte klantinformatie"], g:1, u:"Het risk appetite statement vertaalt strategie naar risicogrenzen, waarop limieten, acceptatie- en prijsbeleid worden gebaseerd." } },
 
-{ id:"kredietportefeuille", titel:"Kredietrisico in de portefeuille", min:12,
+{ id:"kredietportefeuille", titel:"Kredietrisico in de portefeuille", min:24,
   doelen:["verwacht en onverwacht verlies uitleggen","de belangrijkste kredietrisicodrivers in de Nederlandse markt benoemen","de rol van NHG, LTV en aflossingsvrij in de portefeuille beoordelen"],
   html:`<p>Nederlandse hypotheken hebben historisch zeer lage verliezen. Dat is geen garantie voor de toekomst: het kredietrisico zit in een paar specifieke segmenten en scenario's.</p>
 <h3>Verwacht en onverwacht verlies</h3>
@@ -826,12 +1012,36 @@ const OPL_MC_MODULES = [
 <li><b>Actief klantbeheer:</b> klanten met aflossingsvrije leningen of een grote rentestijging tijdig benaderen.</li>
 <li><b>Data:</b> per onderpand inzicht in label, fundering en klimaatrisico.</li></ul>
 <div class="vb"><b>Stelling:</b> “Het grootste kredietrisico in onze portefeuille zit niet bij starters, maar bij 60-plussers met een aflossingsvrije lening.”</div>
+<h3>Rekenvoorbeeld: verwacht verlies</h3>
+<div class="tabel"><table><tr><th>Component</th><th>Waarde (illustratief)</th></tr>
+<tr><td>EAD: openstaande lening</td><td>€ 300.000</td></tr>
+<tr><td>PD: kans op wanbetaling per jaar</td><td>0,5%</td></tr>
+<tr><td>LGD: verlies bij wanbetaling (na verkoop onderpand)</td><td>10%</td></tr>
+<tr><td>Verwacht verlies per jaar = PD × LGD × EAD</td><td>€ 150 (0,05% van de lening)</td></tr></table></div>
+<p>Dezelfde lening met een LTV van 100% en een prijsdaling van 15% heeft een veel hogere LGD, omdat de opbrengst bij verkoop de schuld niet meer dekt. Bij NHG schuift een groot deel van dat verlies naar het Waarborgfonds, mits aan de voorwaarden is voldaan.</p>
+<h3>Verdieping: IFRS 9 in drie fasen</h3>
+<div class="tabel"><table><tr><th>Fase</th><th>Wanneer</th><th>Voorziening</th></tr>
+<tr><td>1</td><td>Geen significante verslechtering sinds verstrekking</td><td>Verwacht verlies over 12 maanden</td></tr>
+<tr><td>2</td><td>Significante verslechtering van het kredietrisico (bijvoorbeeld achterstand of signalen)</td><td>Verwacht verlies over de hele looptijd</td></tr>
+<tr><td>3</td><td>Wanbetaling (default)</td><td>Verwacht verlies over de looptijd, rente over netto boekwaarde</td></tr></table></div>
+<p>Toekomstgerichte scenario's (bijvoorbeeld huizenprijzen en werkloosheid) tellen mee. Daardoor kunnen voorzieningen al stijgen voordat er achterstanden zijn: een vroeg signaal voor het bestuur.</p>
+<h3>Aflossingsvrij: het risico van de toekomst</h3>
+<p>Een groot deel van de Nederlandse portefeuilles bestaat nog uit aflossingsvrije leningen van vóór 2013. Veel daarvan lopen de komende jaren af. De vraag is of klanten kunnen herfinancieren, aflossen of de woning moeten verkopen. Risicofactoren zijn een hoge leeftijd, een pensioeninkomen dat de lasten niet draagt en een hoge LTV. De AFM roept geldverstrekkers al jaren op om deze klanten tijdig te benaderen.</p>
+<h3>Vroegsignalering</h3>
+<ul><li>Betalingsgedrag: gemiste incasso's, wisselende betaaldatum.</li>
+<li>Externe signalen: BKR-registraties op andere kredieten, beslagleggingen.</li>
+<li>Gebeurtenissen: einde rentevaste periode met een grote rentestijging, pensionering, scheiding.</li>
+<li>Onderpand: waardedaling in de regio, funderingsproblematiek.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Hoeveel klanten met een aflossingsvrije lening lopen de komende vijf jaar af, en hoeveel daarvan hebben we gesproken?</li>
+<li>Hoeveel klanten krijgen de komende twee jaar een renteherziening met een stijging van meer dan 2 procentpunt?</li>
+<li>Hoe snel zien we in onze data dat een klant in betalingsproblemen raakt?</li></ol>
 <p class="bron">Bron: NHG Jaarverslag 2025.</p>`,
   begrippen:[["Verwacht verlies","PD × LGD × EAD; gedekt door prijs en voorzieningen."],["Onverwacht verlies","Verlies in een stressscenario; gedekt door kapitaal."],["IFRS 9","Verslaggevingsstandaard voor verwachte kredietverliezen."]],
   bronnen:[["NHG", "https://www.nhg.nl/"], ["EBA: richtsnoeren LOM", "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"], ["DNB: statistieken", "https://www.dnb.nl/statistieken/"]],
   check:{ v:"Waarmee wordt onverwacht verlies gedekt?", o:["Met de rente-opslag","Met voorzieningen","Met kapitaal","Met NHG alleen"], g:2, u:"Verwacht verlies dekt een bank met prijs en voorzieningen; onverwacht verlies in stress wordt gedekt door kapitaal." } },
 
-{ id:"renteopties", titel:"Renterisico en de opties van de klant", min:12,
+{ id:"renteopties", titel:"Renterisico en de opties van de klant", min:24,
   doelen:["de gedragsopties van hypotheekklanten benoemen","uitleggen hoe die opties renterisico veroorzaken","beheersmaatregelen en hun kosten beoordelen"],
   html:`<p>Een Nederlandse hypotheek bevat meerdere opties voor de klant: boetevrij aflossen, verhuizen met meeneemregeling, rentebedenktijd, offertes met lange geldigheid. Voor de klant zijn dat voordelen; voor de geldverstrekker zijn het renterisico's die geld kosten.</p>
 <h3>De opties</h3>
@@ -848,12 +1058,29 @@ const OPL_MC_MODULES = [
 <li>Bij hypotheekfondsen dragen de beleggers het renterisico; zij zijn daarom kritisch op vervroegde aflossingen.</li></ul>
 <h3>Strategische keuze</h3>
 <p>Ruime klantopties zijn een sterk verkoopargument, maar maken het product duurder of de marge lager. Management moet bewust kiezen welke opties de propositie onderscheiden en welke alleen kosten opleveren.</p>
-<div class="vb"><b>Stelling:</b> “We geven klanten te veel gratis opties die ze niet waarderen.”</div>`,
+<div class="vb"><b>Stelling:</b> “We geven klanten te veel gratis opties die ze niet waarderen.”</div>
+<h3>Rekenvoorbeeld: hoe gevoelig is een rentevaste hypotheek?</h3>
+<p>Neem een annuïtaire hypotheek van € 300.000, looptijd 30 jaar, rente 4,0%. Wat gebeurt er met de waarde van de vaste kasstromen voor de geldverstrekker als de marktrente stijgt of daalt?</p>
+<div class="tabel"><table><tr><th>Rentevaste periode</th><th>Marktrente +2 procentpunt</th><th>Marktrente −1 procentpunt</th></tr>
+<tr><td>10 jaar</td><td>waarde circa −14%</td><td>waarde stijgt</td></tr>
+<tr><td>20 jaar</td><td>waarde circa −19%</td><td>waarde circa +12%, maar de klant kan (deels) vervroegd aflossen</td></tr></table></div>
+<p class="hint">Eigen berekening, sterk vereenvoudigd: contante waarde van de maandtermijnen en de restschuld aan het einde van de rentevaste periode, zonder vervroegde aflossing en zonder afdekking.</p>
+<p>Het voorbeeld laat de asymmetrie zien. Stijgt de rente, dan draagt de verstrekker (of de belegger) het waardeverlies. Daalt de rente, dan wordt een deel van de winst weggenomen doordat klanten boetevrij aflossen, verhuizen of oversluiten. Dat is het economische karakter van een optie: de klant heeft het recht, de verstrekker de plicht.</p>
+<h3>Rekenvoorbeeld: de vergoeding voor vervroegde aflossing</h3>
+<div class="vb"><b>Illustratief:</b> een klant met € 300.000 tegen 4,0% wil volledig oversluiten met nog 8 jaar rentevast. De vergelijkingsrente is 3,0%. Na aftrek van het boetevrije deel (10%) blijft € 270.000 over. Het renteverschil is 1% × € 270.000 = € 2.700 per jaar; contant gemaakt over 8 jaar tegen 3% is dat ongeveer € 19.000. In de praktijk rekent elke verstrekker met eigen regels binnen art. 81c Bgfo, en mag de vergoeding niet hoger zijn dan het financiële nadeel.</div>
+<h3>Verdieping: offerte- en pijplijnrisico beheersen</h3>
+<ul><li><b>Gedragsmodel:</b> welk deel van de uitgebrachte offertes passeert, afhankelijk van de renteontwikkeling?</li>
+<li><b>Afdekking:</b> de verwachte pijplijn wordt afgedekt met swaps of swaptions; te veel afdekken kost geld als offertes niet worden gebruikt, te weinig afdekken kost geld als de rente stijgt.</li>
+<li><b>Productkeuzes:</b> lengte van de offertetermijn, verlenging, rentedaling tijdens de offerteperiode. Elk van die keuzes heeft een prijs.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Wat kost ons de rentebedenktijd of de rentedaling-in-offerte per jaar, en wat levert het op aan volume?</li>
+<li>Hoe goed voorspelt ons model het vervroegd aflossen, en wanneer is het voor het laatst getoetst aan de werkelijkheid?</li>
+<li>Welke klantopties zouden we schrappen als we opnieuw konden beginnen?</li></ol>`,
   begrippen:[["Pijplijnrisico","Renterisico tussen aanbod en passeren."],["Gedragsoptie","Keuze van de klant die de kasstromen van de lening verandert."],["IRRBB","Renterisico in het bankenboek."]],
   bronnen:[["EBA", "https://www.eba.europa.eu/"], ["Bgfo (art. 81c)", "https://wetten.overheid.nl/BWBR0020421"], ["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Waarom is rentebedenktijd een kostenpost voor de geldverstrekker?", o:["Omdat de klant een hogere rente betaalt","Omdat de klant de lagere rente kiest als de markt daalt, terwijl de verstrekker de financiering al heeft vastgelegd","Omdat de notaris duurder is","Het is geen kostenpost"], g:1, u:"Rentebedenktijd is een optie voor de klant: de verstrekker draagt het risico van een dalende rente en moet dat afdekken." } },
 
-{ id:"rentetarief", titel:"Hoe een hypotheekrente tot stand komt", min:12,
+{ id:"rentetarief", titel:"Hoe een hypotheekrente tot stand komt", min:24,
   doelen:["de componenten van een hypotheekrente benoemen","uitleggen welke componenten markt- en welke instellingsgebonden zijn","het effect van NHG en LTV op het tarief verklaren"],
   html:`<p>Een hypotheekrente is opgebouwd uit een marktrente plus een aantal opslagen. Exacte opbouwen zijn bedrijfsgevoelig en worden niet openbaar gemaakt, maar de componenten zijn bij iedere verstrekker gelijk.</p>
 <h3>De bouwstenen</h3>
@@ -872,12 +1099,30 @@ const OPL_MC_MODULES = [
 <h3>Waarom NHG en LTV verschil maken</h3>
 <p>Bij NHG of een lage LTV zijn het verwachte verlies en het kapitaalbeslag lager. Daarom kennen verstrekkers risicoklassen: hoe lager de LTV, hoe lager de rente.</p>
 <div class="vb"><b>Illustratie (fictief):</b> swaprente 2,6% + fundingopslag 0,5% + risico 0,1% + kapitaal 0,3% + opties 0,1% + kosten 0,3% + marge 0,2% = <b>4,1%</b>. De verhoudingen verschillen per verstrekker en per periode.</div>
+<h3>Verdieping: van kostprijs naar tarief</h3>
+<p>In de praktijk werkt een prijsstellingscommissie met een <b>kostprijsmodel</b> (wat kost deze lening ons?) en een <b>marktmodel</b> (waar staan de concurrenten?). Het verschil tussen beide is de marge, en die marge is een bewuste keuze per looptijd, per risicoklasse en per kanaal.</p>
+<div class="tabel"><table><tr><th>Stuurknop</th><th>Effect</th><th>Risico</th></tr>
+<tr><td>Rente per rentevaste periode</td><td>Stuurt de mix van looptijden</td><td>Te veel volume in één looptijd geeft concentratie in renterisico</td></tr>
+<tr><td>Opslag per LTV-klasse</td><td>Stuurt het kredietrisico</td><td>Te kleine stappen trekken klanten met een hoge LTV aan</td></tr>
+<tr><td>Korting energielabel of NHG</td><td>Stuurt de kwaliteit van de portefeuille</td><td>Korting moet in verhouding staan tot het lagere risico</td></tr>
+<tr><td>Rente voor bestaande klanten</td><td>Stuurt de retentie</td><td>AFM: geen onuitlegbare benadeling van trouwe klanten</td></tr></table></div>
+<h3>Rekenvoorbeeld: kapitaalkosten in de prijs</h3>
+<p>Uit de module over Europese spelregels: bij interne modellen kost het kapitaal voor een hypotheek van € 300.000 in het voorbeeld circa 0,14% per jaar; met een bindende output floor circa 0,38%. Een verschil van ongeveer 0,24 procentpunt. Dat is een groot deel van de totale marge, en verklaart waarom de kapitaalpositie van een verstrekker direct doorwerkt in zijn tarief.</p>
+<h3>Waarom tarieven zo dicht bij elkaar liggen</h3>
+<ul><li>Iedereen gebruikt dezelfde swaprente als basis.</li>
+<li>Adviseurs en vergelijkers maken prijsverschillen direct zichtbaar.</li>
+<li>Verschillen zitten vooral in fundingkosten, kapitaal en kosten. Die zijn moeilijk snel te veranderen.</li></ul>
+<div class="afm"><b>Let op (mededinging):</b> tarieven worden zelfstandig bepaald. Afstemming van prijzen of prijsintenties met concurrenten is verboden (Mededingingswet), ook informeel.</div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Kennen we per rentevaste periode en per risicoklasse onze werkelijke kostprijs?</li>
+<li>Welke marge accepteren we om volume te houden, en hoe lang?</li>
+<li>Hoe verschilt onze prijs voor bestaande klanten van die voor nieuwe klanten, en kunnen we dat uitleggen?</li></ol>
 <p class="bron">Bronnen: ACM (18 april 2013); Financial Investigator (april 2025, secundair).</p>`,
   begrippen:[["Swaprente","Marktrente voor een vaste looptijd."],["Fundingopslag","Extra kosten van de financiering boven de swaprente."],["Risicoklasse","Tariefgroep op basis van LTV of NHG."]],
   bronnen:[["ECB: officiële rentetarieven", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"], ["ACM", "https://www.acm.nl/"], ["NHG", "https://www.nhg.nl/"]],
   check:{ v:"Welke component van de hypotheekrente kan een individuele verstrekker het minst beïnvloeden?", o:["De marge","De operationele kosten","De swaprente","De optiekosten"], g:2, u:"De swaprente is een marktrente; de overige componenten hangen deels of geheel af van keuzes van de verstrekker." } },
 
-{ id:"bankbalans", titel:"De balans van een bank", min:12,
+{ id:"bankbalans", titel:"De balans van een bank", min:24,
   doelen:["de opbouw van een bankbalans met hypotheken beschrijven","de belangrijkste ratio's voor kapitaal en liquiditeit uitleggen","het verband tussen balansstructuur en hypotheekbeleid leggen"],
   html:`<p>Hypotheken zijn bij Nederlandse banken vaak de grootste post aan de actiefkant van de balans. Hoe een bank die financiert, bepaalt haar prijs, haar risico's en haar groeiruimte.</p>
 <div class="tabel"><table><tr><th>Activa (bezittingen)</th><th>Passiva (financiering)</th></tr>
@@ -894,12 +1139,32 @@ const OPL_MC_MODULES = [
 <ul><li>Een bank met veel spaargeld kan goedkoper financieren, maar spaargeld is korter dan een hypotheek met 20 jaar rentevast: renterisico.</li>
 <li>Een bank die tegen de leverage ratio aanzit, heeft weinig aan het lage risicogewicht van hypotheken.</li>
 <li>Groei in hypotheken vraagt groei in financiering en kapitaal. Dat maakt fondsen, securitisatie en covered bonds strategisch.</li></ul>
+<h3>Voorbeeld: een vereenvoudigde hypotheekbank</h3>
+<div class="tabel"><table><tr><th>Activa</th><th>€ mrd</th><th>Passiva</th><th>€ mrd</th></tr>
+<tr><td>Woninghypotheken</td><td>80</td><td>Spaargeld en deposito's</td><td>65</td></tr>
+<tr><td>Overige leningen</td><td>5</td><td>Covered bonds</td><td>15</td></tr>
+<tr><td>Liquide middelen en obligaties</td><td>15</td><td>Overige obligaties en marktfunding</td><td>14</td></tr>
+<tr><td></td><td></td><td>Eigen vermogen</td><td>6</td></tr>
+<tr><td><b>Totaal</b></td><td><b>100</b></td><td><b>Totaal</b></td><td><b>100</b></td></tr></table></div>
+<p class="hint">Illustratieve bank. Leverage ratio: 6 / 100 = 6%. Loan-to-deposit: 85 / 65 ≈ 131%.</p>
+<h3>Wat er gebeurt als deze bank € 10 mrd hypotheken wil groeien</h3>
+<ol><li><b>Funding:</b> € 10 mrd extra geld nodig. Lukt dat met spaargeld? Of met covered bonds, waarmee nog meer hypotheken worden bezwaard?</li>
+<li><b>Kapitaal:</b> bij een risicogewicht van 10% en een eis van 14% is € 140 mln extra kapitaal nodig; bij een gewicht van 27% (floor) € 378 mln.</li>
+<li><b>Leverage:</b> de leverage ratio daalt van 6,0% naar circa 5,5% (6 / 110), ongeacht het risicogewicht.</li>
+<li><b>Liquiditeit:</b> nieuwe funding moet stabiel genoeg zijn voor de NSFR, en de buffer moet meegroeien voor de LCR.</li>
+<li><b>Rente:</b> als de nieuwe hypotheken 20 jaar vast zijn en het spaargeld variabel, moet het renterisico worden afgedekt.</li></ol>
+<h3>Verdieping: netto rentemarge en renteresultaat</h3>
+<p>Het renteresultaat (NII) is het verschil tussen rente-inkomsten en rentekosten. Voor een hypotheekbank wordt het bepaald door de spread tussen hypotheekrente en fundingkosten, de looptijdtransformatie (kort lenen, lang uitlenen) en de afdekking daarvan. Bij een stijgende rente stijgen eerst de fundingkosten (spaarrente, nieuwe obligaties), terwijl hypotheekrentes pas bij herziening omhooggaan. Dat kan de marge tijdelijk drukken, of juist verhogen als spaarrentes achterblijven.</p>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welke van de vier grenzen (CET1, leverage, LCR/NSFR, funding) bepaalt als eerste onze groeiruimte in hypotheken?</li>
+<li>Hoe gevoelig is ons renteresultaat voor een daling van de rente met 1 procentpunt, en voor een stijging?</li>
+<li>Welk deel van onze hypotheken is bezwaard, en hoeveel ruimte is er nog?</li></ol>
 <p class="bron">Bron: IMF, Netherlands Article IV / FSAP (2024, cijfers 2022) voor de loan-to-deposit-ratio.</p>`,
   begrippen:[["CET1","Common Equity Tier 1: het hoogwaardigste bankkapitaal."],["Leverage ratio","Kapitaal gedeeld door het ongewogen balanstotaal."],["Loan-to-deposit","Leningen gedeeld door deposito's."]],
   bronnen:[["CRR", "https://eur-lex.europa.eu/eli/reg/2013/575/oj"], ["DNB: statistieken", "https://www.dnb.nl/statistieken/"], ["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"]],
   check:{ v:"Wat betekent een loan-to-deposit-ratio boven 100%?", o:["De bank heeft meer spaargeld dan leningen","De bank leent meer uit dan zij aan deposito's heeft en financiert een deel via de kapitaalmarkt","De bank is failliet","De bank heeft geen hypotheken"], g:1, u:"Boven 100% is extra financiering nodig, bijvoorbeeld via covered bonds of andere obligaties." } },
 
-{ id:"funding", titel:"Waar komt het geld vandaan: funding", min:10,
+{ id:"funding", titel:"Waar komt het geld vandaan: funding", min:22,
   doelen:["de belangrijkste fundingbronnen voor hypotheken vergelijken","kosten, looptijd en risico per bron afwegen","de fundingmix van verschillende typen verstrekkers verklaren"],
   html:`<p>Een hypotheek met 20 jaar rentevast moet worden gefinancierd met geld dat liefst even lang en tegen een vaste prijs beschikbaar is. Er zijn vijf hoofdbronnen.</p>
 <div class="tabel"><table><tr><th>Bron</th><th>Voordeel</th><th>Nadeel</th><th>Typisch voor</th></tr>
@@ -912,12 +1177,25 @@ const OPL_MC_MODULES = [
 <ul><li>Covered bonds verdringen RMBS als financieringsbron voor Nederlandse banken (DNB, april 2026).</li>
 <li>Hypotheekfondsen groeiden van € 4 mrd in 2013 naar circa € 82,5 mrd in 2024, maar de instroom nam af toen andere beleggingen weer aantrekkelijker werden (DNB).</li>
 <li>De pensioentransitie (Wtp) kan de vraag van pensioenfondsen naar hypotheken veranderen; sommige fondsbeheerders verwachten dat de allocatie gelijk blijft of stijgt.</li></ul>
-<div class="vb"><b>Stelling:</b> “Wie zijn funding niet onder controle heeft, kan geen stabiele hypotheekpropositie bieden.”</div>`,
+<div class="vb"><b>Stelling:</b> “Wie zijn funding niet onder controle heeft, kan geen stabiele hypotheekpropositie bieden.”</div>
+<h3>Verdieping: looptijd, prijs en zekerheid</h3>
+<p>Een goede fundingmix balanceert drie dingen: de <b>looptijd</b> (past de financiering bij de rentevaste periodes?), de <b>prijs</b> (wat kost het boven de swaprente?) en de <b>zekerheid</b> (is het geld er ook in een crisis?). Spaargeld is goedkoop maar kort, covered bonds zijn lang en betrouwbaar maar bezwaren activa, beleggersgeld is lang maar beweeglijk.</p>
+<div class="tabel"><table><tr><th>Scenario</th><th>Spaargeld</th><th>Covered bonds</th><th>RMBS</th><th>Beleggersgeld</th></tr>
+<tr><td>Rente stijgt snel</td><td>Spaarders eisen hogere rente of verplaatsen geld</td><td>Nieuwe uitgifte duurder</td><td>Duurder, minder vraag</td><td>Beleggers vragen een hogere spread of trekken terug</td></tr>
+<tr><td>Bankencrisis</td><td>Risico op uitstroom (depositogarantie beperkt dat)</td><td>Markt blijft relatief open</td><td>Markt kan sluiten</td><td>Hangt af van de belegger</td></tr>
+<tr><td>Rente daalt</td><td>Marge onder druk door ondergrens spaarrente</td><td>Goedkoper</td><td>Goedkoper</td><td>Meer vraag naar hypotheken</td></tr></table></div>
+<h3>Liquiditeitsregels in het kort</h3>
+<ul><li><b>LCR:</b> een buffer van liquide activa die 30 dagen stress opvangt (minimaal 100%).</li>
+<li><b>NSFR:</b> stabiele financiering voor activa met een lange looptijd (minimaal 100%). Hypotheken vragen veel stabiele funding; spaargeld van particulieren telt daarvoor gunstig mee.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Hoe lang kunnen we doorgaan met verstrekken als één fundingbron drie maanden wegvalt?</li>
+<li>Wat kost ons een extra jaar rentevaste periode aan funding, en rekenen we dat door in de prijs?</li>
+<li>Welke beleggers zijn de komende vijf jaar onze natuurlijke partner, en wat vragen zij van ons?</li></ol>`,
   begrippen:[["Funding","Financiering van de activa van een verstrekker."],["Fundingmix","De verhouding tussen de verschillende financieringsbronnen."],["Wtp","Wet toekomst pensioenen."]],
   bronnen:[["DNB: statistieken", "https://www.dnb.nl/statistieken/"], ["ECB: monetair beleid", "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"]],
   check:{ v:"Welke fundingbron is typisch voor regiepartijen?", o:["Spaargeld","Hypotheekfondsen en beleggersmandaten","Overheidsleningen","Bankgaranties"], g:1, u:"Regiepartijen halen hun geld bij institutionele beleggers via fondsen en mandaten." } },
 
-{ id:"coveredbonds", titel:"Covered bonds", min:10,
+{ id:"coveredbonds", titel:"Covered bonds", min:22,
   doelen:["uitleggen wat een covered bond is en waarom het goedkoop financiert","het Nederlandse wettelijke kader kennen","de omvang en spelers van de Nederlandse markt benoemen"],
   html:`<p>Een <b>covered bond</b> is een obligatie van een bank met een dubbele zekerheid: de belegger heeft een vordering op de bank én op een afgescheiden pool van hypotheken (de cover pool). Gaat de bank failliet, dan blijft de pool beschikbaar voor de obligatiehouders.</p>
 <h3>Waarom aantrekkelijk</h3>
@@ -932,12 +1210,26 @@ const OPL_MC_MODULES = [
 <li>Structuren zijn soft bullet of conditional pass-through: de aflossingsdatum kan bij problemen worden uitgesteld.</li></ul>
 <h3>Strategisch</h3>
 <p>Hypotheken in de cover pool zijn bezwaard (asset encumbrance) en niet meer beschikbaar voor andere financiering. Hoe meer covered bonds, hoe minder ruimte voor andere schuldeisers. Ook de kwaliteit van de pool (LTV, energielabel) bepaalt de prijs: groene covered bonds gebruiken hypotheken op energiezuinige woningen.</p>
+<h3>Verdieping: hoe een covered bond-programma werkt</h3>
+<ol class="flow"><li>Bank verstrekt hypotheken</li><li>Hypotheken naar de cover pool</li><li>Bank geeft covered bonds uit</li><li>Belegger ontvangt rente van de bank</li><li>Bij faillissement: betaling uit de pool</li></ol>
+<ul><li><b>Overdekking (overcollateralisation):</b> de waarde van de pool ligt boven het uitstaande bedrag aan covered bonds, zodat er een buffer is voor verliezen en waardedalingen. Wettelijke minimumeisen gelden; ratingbureaus en beleggers vragen vaak meer.</li>
+<li><b>Kwaliteitseisen aan de pool:</b> alleen leningen die aan voorwaarden voldoen (bijvoorbeeld een maximale LTV) tellen mee. Leningen met een achterstand worden vervangen.</li>
+<li><b>Toezicht:</b> DNB registreert programma's en controleert of aan de eisen wordt voldaan; een onafhankelijke cover pool monitor kijkt mee.</li>
+<li><b>Soft bullet / conditional pass-through:</b> bij problemen kan de aflossing worden uitgesteld, zodat de pool niet in een slechte markt hoeft te worden verkocht.</li></ul>
+<h3>Rekenvoorbeeld: bezwaring</h3>
+<div class="vb"><b>Illustratief:</b> een bank heeft € 80 mrd hypotheken en € 15 mrd covered bonds uitstaan met een overdekking van 25%. Dan is ongeveer € 18,75 mrd hypotheken bezwaard (23% van de portefeuille). Wil de bank nog € 10 mrd covered bonds uitgeven, dan stijgt de bezwaring naar ongeveer € 31 mrd (39%). Hoe hoger de bezwaring, hoe minder er overblijft voor ongedekte schuldeisers en spaarders boven de depositogarantie. Ratingbureaus en toezichthouders kijken daar kritisch naar.</div>
+<h3>Groene covered bonds</h3>
+<p>Een groene covered bond is gedekt door hypotheken op energiezuinige woningen, of de opbrengst wordt daarvoor gebruikt. Dat vraagt betrouwbare data over energielabels. Een portefeuille met veel goede labels kan dus ook een fundingvoordeel opleveren.</p>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Hoeveel van onze hypotheken zijn geschikt voor de cover pool, en hoeveel zijn al bezwaard?</li>
+<li>Hebben we de data om een groene covered bond te kunnen uitgeven?</li>
+<li>Wat is ons plan als de covered bond-markt een periode duurder wordt?</li></ol>
 <p class="bron">Bronnen: DNB (implementatie covered bond-richtlijn; statistisch nieuws 2025).</p>`,
   begrippen:[["Cover pool","Afgescheiden pool van hypotheken als onderpand voor covered bonds."],["Asset encumbrance","Bezwaring van activa als onderpand."],["Soft bullet / CPT","Structuren met uitstel van aflossing bij problemen."]],
   bronnen:[["DNB", "https://www.dnb.nl/"], ["CRR", "https://eur-lex.europa.eu/eli/reg/2013/575/oj"]],
   check:{ v:"Wat maakt een covered bond veiliger dan een gewone bankobligatie?", o:["Een staatsgarantie","Dubbele zekerheid: vordering op de bank én op een afgescheiden hypothekenpool","NHG op elke lening","Een hogere rente"], g:1, u:"Beleggers hebben verhaal op de bank en, bij faillissement, op de afgescheiden cover pool." } },
 
-{ id:"securitisatie", titel:"Securitisatie en RMBS", min:10,
+{ id:"securitisatie", titel:"Securitisatie en RMBS", min:22,
   doelen:["uitleggen hoe een RMBS-transactie werkt","de doelen van securitisatie benoemen","de huidige ontwikkeling van de Nederlandse markt duiden"],
   html:`<p>Bij <b>securitisatie</b> verkoopt een geldverstrekker een pakket hypotheken aan een speciaal opgerichte entiteit (SPV). Die financiert de aankoop door obligaties uit te geven: <b>RMBS</b> (residential mortgage-backed securities). Beleggers ontvangen de rente en aflossing van de hypotheken.</p>
 <h3>Opbouw in tranches</h3>
@@ -953,12 +1245,31 @@ const OPL_MC_MODULES = [
 <p>Volgens DNB stond eind 2025 € 29,6 mrd aan bij beleggers geplaatste Nederlandse securitisaties uit, tegen € 38 mrd in 2020. Woninghypotheken maken 71% uit (EU-gemiddelde rond 50%). Covered bonds verdringen RMBS als bankfinanciering, terwijl andere onderliggende activa (zoals consumentenkrediet) groeien.</p>
 <h3>Regels</h3>
 <p>De Europese Securitisatieverordening stelt eisen aan transparantie en risicobehoud (de verstrekker houdt minimaal 5% van het risico). Transacties die aan extra eisen voldoen, kunnen het STS-label krijgen (simple, transparent and standardised) en gunstiger kapitaalbehandeling.</p>
+<h3>Rekenvoorbeeld: een waterval met verlies</h3>
+<div class="tabel"><table><tr><th>Tranche</th><th>Omvang</th><th>Verlies 2% van de pool (€ 20 mln)</th><th>Verlies 8% (€ 80 mln)</th></tr>
+<tr><td>Senior</td><td>€ 900 mln (90%)</td><td>€ 0</td><td>€ 0</td></tr>
+<tr><td>Mezzanine</td><td>€ 50 mln (5%)</td><td>€ 0</td><td>€ 30 mln (60% verlies)</td></tr>
+<tr><td>Junior / first loss</td><td>€ 50 mln (5%)</td><td>€ 20 mln (40% verlies)</td><td>€ 50 mln (volledig verloren)</td></tr></table></div>
+<p class="hint">Illustratieve pool van € 1 mrd, zonder overschotrente (excess spread) en reserves, die in werkelijkheid eerst verliezen opvangen.</p>
+<p>Het voorbeeld laat zien waarom de senior tranche een hoge rating krijgt en een lage rente, en waarom de junior tranche het risico draagt. Behoudt de verstrekker de junior tranche, dan houdt hij het grootste deel van het kredietrisico, en is er weinig risico-overdracht. Verkoopt hij ook de junior of mezzanine tranche, dan kan er wel <b>significante risico-overdracht (SRT)</b> zijn, en daalt het kapitaalbeslag.</p>
+<h3>Verdieping: soorten transacties</h3>
+<div class="tabel"><table><tr><th>Soort</th><th>Doel</th><th>Kenmerk</th></tr>
+<tr><td>Funding-RMBS</td><td>Geld ophalen</td><td>Verkoop van vooral senior tranches</td></tr>
+<tr><td>Ingehouden RMBS</td><td>Onderpand bij de centrale bank</td><td>Bank houdt alle tranches zelf</td></tr>
+<tr><td>SRT-transactie</td><td>Kapitaal vrijspelen</td><td>Mezzanine of junior bij beleggers; vaak synthetisch (via een garantie of credit-linked note)</td></tr>
+<tr><td>Portefeuilleverkoop</td><td>Herfinanciering of afbouw</td><td>Vaak bij regiepartijen en fondsen</td></tr></table></div>
+<h3>Waarom de ECB naar SRT kijkt</h3>
+<p>Het kapitaalvoordeel van SRT is alleen terecht als het risico echt is overgedragen. Toezichthouders letten op terugkoopconstructies, op kosten die het voordeel teniet doen, op wie de risico's uiteindelijk draagt (vaak niet-bancaire beleggers) en op de afhankelijkheid van deze transacties in de kapitaalplanning.</p>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Gebruiken we securitisatie voor funding, kapitaal of beide, en is dat een structurele of een tijdelijke keuze?</li>
+<li>Wat gebeurt er met onze kapitaalratio als de SRT-markt een jaar dicht zit?</li>
+<li>Zijn onze data per lening goed genoeg voor de transparantie-eisen van de Securitisatieverordening?</li></ol>
 <p class="bron">Bron: DNB, statistisch nieuws 8 april 2026.</p>`,
   begrippen:[["SPV","Special purpose vehicle: juridische entiteit die de hypotheken koopt."],["RMBS","Obligaties gedekt door woninghypotheken."],["Tranche","Laag van een securitisatie met eigen rangorde."],["STS","Label voor eenvoudige, transparante en gestandaardiseerde securitisaties."]],
   bronnen:[["DNB: statistieken", "https://www.dnb.nl/statistieken/"], ["ECB: toezichtsprioriteiten (SRT)", "https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html"]],
   check:{ v:"Welke tranche draagt de eerste verliezen in een RMBS?", o:["De senior tranche","De junior of first-loss tranche","Alle tranches gelijk","De SPV zelf"], g:1, u:"De junior tranche absorbeert de eerste verliezen; de senior tranche wordt als eerste betaald." } },
 
-{ id:"hypotheekfondsen", titel:"Hypotheekfondsen en regiepartijen", min:10,
+{ id:"hypotheekfondsen", titel:"Hypotheekfondsen en regiepartijen", min:22,
   doelen:["het model van hypotheekfondsen beschrijven","de groei en recente afkoeling verklaren","kansen en risico's van fondsfinanciering voor de markt afwegen"],
   html:`<p><b>Hypotheekfondsen</b> verzamelen geld van pensioenfondsen, verzekeraars en andere beleggers en beleggen dat direct in Nederlandse woninghypotheken. Ze werken vaak met een eigen label of een regiepartij als merk, en met een servicer voor acceptatie en beheer.</p>
 <h3>Groei</h3>
@@ -974,12 +1285,29 @@ const OPL_MC_MODULES = [
 <li>De uitvoering ligt bij een paar grote servicers: concentratierisico voor de keten.</li></ul>
 <p>Beheerd vermogen per fonds is niet in een openbare primaire bron gevonden: <b>op aanvraag</b> bij de fondsbeheerders.</p>
 <div class="vb"><b>Stelling:</b> “Hypotheekfondsen zijn een blijvende pijler onder de markt, geen tijdelijk fenomeen van de lage rente.”</div>
+<h3>Verdieping: de belegger aan het woord</h3>
+<p>Een pensioenfonds of verzekeraar vergelijkt hypotheken met andere vastrentende beleggingen, zoals staatsobligaties, bedrijfsobligaties en covered bonds. Hypotheken zijn aantrekkelijk zolang de extra opbrengst (spread) opweegt tegen de nadelen: minder verhandelbaar, onzekere looptijd door vervroegde aflossing en operationele complexiteit.</p>
+<div class="tabel"><table><tr><th>Wat de belegger wil</th><th>Wat dat vraagt van label en servicer</th></tr>
+<tr><td>Voorspelbaar rendement</td><td>Stabiele productie en lage verliezen</td></tr>
+<tr><td>Inzicht in vervroegde aflossing</td><td>Goede data en rapportages</td></tr>
+<tr><td>Duurzaamheid</td><td>Data over energielabels en verduurzaming</td></tr>
+<tr><td>Lage kosten</td><td>Efficiënte acceptatie en beheer</td></tr>
+<tr><td>Liquiditeit bij uittreden</td><td>Duidelijke afspraken over toe- en uittreding in het fonds</td></tr></table></div>
+<h3>Mandaat of fonds</h3>
+<ul><li><b>Fonds:</b> meerdere beleggers delen in één pool. Laagdrempelig, maar beperkte invloed per belegger.</li>
+<li><b>Mandaat:</b> één grote belegger laat voor eigen rekening hypotheken verstrekken, vaak onder een eigen label of via een regiepartij. Meer invloed op beleid en duurzaamheid, maar minder diversificatie.</li></ul>
+<h3>Scenario: beleggers trekken terug</h3>
+<div class="vb"><b>Denkoefening:</b> stel dat staatsobligaties een jaar lang bijna dezelfde opbrengst geven als hypotheken. Beleggers verminderen hun inleg met de helft. Wat betekent dat voor het label (minder volume, hogere prijs), de servicer (minder dossiers, dezelfde vaste kosten), de adviseur (minder keuze) en de klant (hogere rente)?</div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Hoe afhankelijk zijn wij van één of enkele beleggers, en hoe lang lopen hun toezeggingen?</li>
+<li>Welke informatie vragen beleggers die wij nu nog niet kunnen leveren?</li>
+<li>Kunnen wij een belegger aantrekken voor een niche, zoals verduurzaming of senioren?</li></ol>
 <p class="bron">Bron: DNB, statistisch nieuws 6 december 2024.</p>`,
   begrippen:[["Hypotheekfonds","Beleggingsfonds dat direct in woninghypotheken belegt."],["Mandaat","Afspraak waarbij een belegger een beheerder hypotheken laat verstrekken voor zijn rekening."],["Spread","Rente-opslag boven een referentierente."]],
   bronnen:[["DNB: statistieken", "https://www.dnb.nl/statistieken/"], ["AFM", "https://www.afm.nl/"]],
   check:{ v:"Wat gebeurt er met het aanbod van hypotheekfondsen als andere beleggingen aantrekkelijker worden?", o:["Het stijgt","Het neemt af, omdat beleggers hun geld elders inzetten","Het verandert niet","Het wordt door de overheid overgenomen"], g:1, u:"Fondsen zijn afhankelijk van beleggersvraag; bij betere alternatieven daalt de instroom, zoals DNB vanaf 2024 zag." } },
 
-{ id:"casusmunt", titel:"Casus: de opmars van MUNT Hypotheken", min:10,
+{ id:"casusmunt", titel:"Casus: de opmars van MUNT Hypotheken", min:22,
   doelen:["het businessmodel van een regiepartij concreet maken","de succesfactoren van MUNT analyseren","de lessen vertalen naar je eigen organisatie"],
   html:`<p>MUNT Hypotheken is een label van DMFCO (Dutch Mortgage Funding Company) uit Den Haag. Het groeide in tien jaar uit tot een van de grotere hypotheekmerken van Nederland.</p>
 <h3>Feiten</h3>
@@ -999,11 +1327,27 @@ const OPL_MC_MODULES = [
 <li>Afhankelijk van één kanaal en één servicer.</li>
 <li>Geen deposito's om in een stressperiode op terug te vallen.</li></ul>
 <div class="vb"><b>Discussievraag:</b> welke van de succesfactoren kan jouw organisatie kopiëren, en welke niet?</div>
+<h3>Verdieping: het model in getallen</h3>
+<div class="vb"><b>Illustratief, geen cijfers van de onderneming:</b> stel dat een regiepartij € 4 mrd per jaar produceert. Als het label een vergoeding van 0,25% per jaar over het beheerde volume ontvangt en de portefeuille over de jaren groeit naar € 30 mrd, is dat € 75 mln per jaar, waarvan de eigen organisatie, de marketing en het accountmanagement worden betaald. Het model is licht omdat de grote kosten (kapitaal, beheer) elders liggen, maar ook afhankelijk: zonder beleggers geen productie.</div>
+<h3>Succesfactoren onder de loep</h3>
+<div class="tabel"><table><tr><th>Factor</th><th>Waarom het werkt</th><th>Wat het vraagt</th></tr>
+<tr><td>Eén kanaal</td><td>Alle aandacht voor de adviseur</td><td>Sterk accountmanagement, voorspelbare acceptatie</td></tr>
+<tr><td>Lange-termijnbeleggers</td><td>Stabiele prijs en volume</td><td>Vertrouwen, rapportages, lage verliezen</td></tr>
+<tr><td>Uitbestede uitvoering</td><td>Schaal zonder eigen backoffice</td><td>Strak regiemanagement op de servicer</td></tr>
+<tr><td>Productvernieuwing</td><td>Onderscheid zonder alleen op prijs te concurreren</td><td>Snel kunnen aanpassen in systemen van de servicer</td></tr></table></div>
+<h3>Wat als de wind draait</h3>
+<ul><li>In 2025 daalde het aandeel van regiepartijen in de markt; de grootbanken wonnen terug. Regiepartijen voelen een verschuiving in beleggersvraag direct in volume.</li>
+<li>Een label zonder balans kan bij een plotselinge renteschok minder flexibel zijn: offertes en pijplijn moeten door de belegger worden gedragen of afgedekt.</li>
+<li>De afhankelijkheid van één servicer is een operationeel risico; bij uitval staat de hele productie stil.</li></ul>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Welk deel van onze keten zouden we net als een regiepartij kunnen uitbesteden, en wat winnen we daarmee aan wendbaarheid?</li>
+<li>Hoe zou een regiepartij onze klanten bij adviseurs kunnen afsnoepen, en wat doen we daartegen?</li>
+<li>Hebben wij een netwerk van lange-termijnbeleggers dat ons volume door de cyclus heen kan dragen?</li></ol>
 <p class="bron">Bronnen: HAL Investments; IG&amp;H Hypotheekupdate Q4 2024; Holland Fintech (2023, secundair); Financial Investigator (april 2025, secundair).</p>`,
   begrippen:[["Label","Merknaam waaronder hypotheken worden aangeboden."],["DMFCO","Dutch Mortgage Funding Company, de organisatie achter MUNT."]],
   check:{ v:"Wat is een kenmerk van het model van MUNT Hypotheken?", o:["Financiering met spaargeld","Uitsluitend distributie via onafhankelijke adviseurs met geld van institutionele beleggers","Eigen bankkantoren","Alleen hypotheken met variabele rente"], g:1, u:"MUNT werkt via het intermediair en financiert met geld van pensioenfondsen en andere beleggers." } },
 
-{ id:"casusing", titel:"Casus: de groei van ING in het intermediair", min:10,
+{ id:"casusing", titel:"Casus: de groei van ING in het intermediair", min:22,
   doelen:["de strategie van een grootbank in het intermediaire kanaal analyseren","de rol van digitalisering en doorlooptijd in marktaandeel duiden","lessen trekken voor banken en niet-banken"],
   html:`<p>ING werd de afgelopen jaren de grootste hypotheekverstrekker op labelniveau in de ranglijst van IG&amp;H (2024). Volgens vakmedia steeg het marktaandeel in vier jaar van ongeveer 10% naar ongeveer 17%, zonder extra kantoren.</p>
 <h3>Wat ING deed</h3>
@@ -1024,12 +1368,30 @@ const OPL_MC_MODULES = [
 <tr><td>Uitvoering</td><td>Grotendeels eigen</td><td>Servicer</td></tr>
 <tr><td>Onderscheidend</td><td>Prijs, snelheid, digitaal</td><td>Prijs, focus, beleggersnetwerk</td></tr></table></div>
 <div class="vb"><b>Discussievraag:</b> wat is voor jouw organisatie de belangrijkste les: prijs, snelheid of focus?</div>
+<h3>Verdieping: de vliegwiel-logica</h3>
+<ol class="flow"><li>Lage fundingkosten</li><li>Scherpe prijs</li><li>Meer aanvragen</li><li>Schaal in digitale processen</li><li>Lagere kosten per dossier</li><li>Nog scherpere prijs</li></ol>
+<p>Een grootbank die investeert in processen voor het intermediair, profiteert dubbel: de kosten per dossier dalen en de adviseur stuurt meer aanvragen. Dat versterkt zichzelf, zolang de acceptatiekwaliteit en de doorlooptijd op peil blijven bij een groeiend volume.</p>
+<h3>Risico's van snelle groei</h3>
+<ul><li><b>Capaciteit:</b> groeit het volume sneller dan de acceptatiecapaciteit, dan lopen doorlooptijden op en verdwijnt het voordeel.</li>
+<li><b>Kredietkwaliteit:</b> een groot marktaandeel betekent een breed klantprofiel; de risicobereidheid moet meegroeien met het volume.</li>
+<li><b>Toezicht:</b> een snel groeiende portefeuille trekt de aandacht van toezichthouders, zeker bij de ECB-prioriteit voor kredietnormen.</li>
+<li><b>Kapitaal:</b> groei in hypotheken vraagt kapitaal, en de output floor maakt dat duurder.</li></ul>
+<h3>Lessen voor andere spelers</h3>
+<div class="opl-grid">
+<div><b>Andere grootbanken</b>Prijs alleen is niet genoeg; gemak voor de adviseur beslist bij gelijke prijzen.</div>
+<div><b>Regiepartijen</b>Concurreer op focus en voorspelbaarheid, niet op fundingkosten.</div>
+<div><b>Servicers en software</b>Wie de doorlooptijd van verstrekkers verkort, levert direct marktaandeel op.</div>
+<div><b>Adviesketens</b>De keuze van de verstrekker wordt steeds meer bepaald door procesgemak; bewaak de belangen van de klant.</div></div>
+<h3>Vragen voor de directietafel</h3>
+<ol><li>Wat is ons equivalent van het vliegwiel, en waar hapert het?</li>
+<li>Wat zou er met ons volume gebeuren als de grootste concurrent zijn doorlooptijd halveert?</li>
+<li>Groeien onze acceptatiecapaciteit en risicobeheersing mee met onze commerciële ambitie?</li></ol>
 <p class="bron">Bronnen: IG&amp;H Hypotheekupdate Q4 2024; Euromoney (2025, secundair); banken.nl (secundair); ING jaarcijfers 2025.</p>`,
   begrippen:[["Marktaandeel","Deel van de nieuwe productie van een verstrekker."],["Kosten per dossier","Totale kosten van acceptatie en beheer per lening."]],
   check:{ v:"Welke combinatie verklaart volgens openbare bronnen vooral de groei van ING bij adviseurs?", o:["Meer kantoren en hogere rente","Scherpe prijs, snelle doorlooptijd en investeringen in digitale processen voor het intermediair","Alleen reclame","Uitsluitend aflossingsvrije hypotheken"], g:1, u:"Bronnen noemen investeringen in de koppeling met het intermediair, snelle doorlooptijden en scherpe prijzen." } },
 
 { id:"kennistoets", titel:"Kennistoets", min:20, quiz:true,
-  html:`<p>Toets je kennis met 20 vragen over alle modules van de masterclass. Bij 70% of meer goed kun je een bewijs van deelname printen. Na het nakijken zie je per vraag de uitleg. Tip voor teams: doe de kennistoets samen als afsluiter van een managementsessie.</p>` }
+  html:`<p>Toets je kennis met 30 vragen over alle modules van de masterclass. Bij 70% of meer goed kun je een bewijs van deelname printen. Na het nakijken zie je per vraag de uitleg. Tip voor teams: doe de kennistoets samen als afsluiter van een managementsessie.</p>` }
 ];
 
 const OPL_MC_QUIZ = [
@@ -1053,12 +1415,22 @@ const OPL_MC_QUIZ = [
  { v:"Hoe ontwikkelde de Nederlandse RMBS-markt (bij beleggers geplaatst) zich tussen 2020 en 2025?", o:["Gegroeid van € 10 naar € 30 mrd","Gedaald van € 38 naar € 29,6 mrd","Gelijk gebleven","Volledig verdwenen"], g:1, u:"DNB: van € 38 mrd in 2020 naar € 29,6 mrd eind 2025; covered bonds verdringen RMBS." },
  { v:"Hoe groot waren Nederlandse hypotheekfondsen in 2024 ongeveer?", o:["€ 4 mrd","€ 82,5 mrd","€ 300 mrd","€ 890 mrd"], g:1, u:"DNB: circa € 82,5 mrd, ongeveer 10% van de markt." },
  { v:"Welk element hebben de casussen MUNT en ING gemeen?", o:["Beide financieren met spaargeld","Beide winnen bij het intermediair met scherpe prijs en een goede bediening van de adviseur","Beide hebben eigen bankkantoren","Beide werken zonder servicer"], g:1, u:"Beide groeiden via het intermediair met prijs en gemak voor de adviseur, maar met een heel ander fundingmodel." }
+ ,{ v:"Wat is het verschil tussen de voorraad en de stroom in de hypotheekmarkt?", o:["Er is geen verschil","De voorraad is het uitstaande bedrag aan hypotheken, de stroom de jaarlijkse nieuwe productie","De voorraad zijn de woningen, de stroom de verkopen","De stroom is de rente, de voorraad de aflossing"], g:1, u:"De voorraad bepaalt rente-inkomsten en risico; de stroom het marktaandeel en de groei." }
+ ,{ v:"Wat gebeurt er als een bank in de gecombineerde bufferseis zakt?", o:["De vergunning vervalt direct","Er gelden beperkingen voor uitkeringen zoals dividend en bonussen","Niets","De bank moet stoppen met hypotheken"], g:1, u:"Onder de bufferseis gelden uitkeringsbeperkingen (maximaal uitkeerbaar bedrag)." }
+ ,{ v:"Hoe berekent de standaardbenadering onder CRR III het risicogewicht van een woninghypotheek met splitsing van de lening?", o:["Altijd 35%","20% over het deel tot 55% van de woningwaarde, het risicogewicht van de tegenpartij over de rest","100% over de hele lening","0% bij NHG"], g:1, u:"Loan-splitting: 20% tot 55% van de woningwaarde, daarboven het tegenpartijgewicht (particulieren 75%)." }
+ ,{ v:"Waarom is een rentevaste hypotheek voor de verstrekker een asymmetrisch risico?", o:["Omdat de klant altijd meer betaalt","Omdat de verstrekker waardeverlies draagt als de rente stijgt, terwijl de klant bij een dalende rente kan aflossen of oversluiten","Omdat NHG het risico draagt","Het is niet asymmetrisch"], g:1, u:"De klant heeft opties; bij stijgende rente blijft de lening, bij dalende rente kan de klant (deels) vertrekken." }
+ ,{ v:"In welke IFRS 9-fase wordt het verwachte verlies over de hele looptijd voorzien zonder dat de klant in default is?", o:["Fase 1","Fase 2","Fase 3","Geen enkele"], g:1, u:"Fase 2: significante verslechtering van het kredietrisico, voorziening over de hele looptijd." }
+ ,{ v:"Wat betekent asset encumbrance bij covered bonds?", o:["Een lagere rente","Hypotheken in de cover pool zijn bezwaard en niet beschikbaar voor andere schuldeisers","Een verbod op securitisatie","Een NHG-garantie"], g:1, u:"Hoe meer covered bonds, hoe meer hypotheken bezwaard zijn." }
+ ,{ v:"Wanneer is er bij een securitisatie sprake van significante risico-overdracht?", o:["Als de bank alle tranches zelf houdt","Als een wezenlijk deel van het risico (vaak mezzanine en/of junior) bij beleggers ligt","Als de senior tranche wordt verkocht","Altijd"], g:1, u:"Alleen als het risico echt naar beleggers gaat, mag het kapitaalbeslag dalen." }
+ ,{ v:"Welke ratio meet of een bank genoeg stabiele financiering heeft voor activa met een lange looptijd?", o:["LCR","NSFR","CET1","LTV"], g:1, u:"De NSFR (minimaal 100%) kijkt naar stabiele financiering op langere termijn; de LCR naar 30 dagen stress." }
+ ,{ v:"Waarom mag een verstrekker zijn tarieven niet afstemmen met concurrenten?", o:["Omdat de AFM dat zegt","Omdat dat in strijd is met de Mededingingswet","Omdat NHG dat verbiedt","Het mag wel"], g:1, u:"Prijsafstemming is een verboden kartelafspraak, ook informeel." }
+ ,{ v:"Wat is het grootste risico van het lichte model van een regiepartij?", o:["Te veel kapitaal","Afhankelijkheid van beleggersvraag en van één servicer","Te veel kantoren","Geen toegang tot adviseurs"], g:1, u:"Zonder beleggers geen productie, en uitval van de servicer legt de keten stil." }
 ];
 
 ITEMS.push({ id:"masterclass-hypotheekbranche", cat:"kantoor", kind:"opleiding", model:"gratis",
   title:"Masterclass Hypotheekbranche: strategie voor management", by:"Blinqx V&H",
   summary:"Strategische masterclass voor bestuurders en senior management: marktcijfers, toezicht door AFM, DNB en ECB, de SSM-agenda 2027-2029, EBA en CRR III, klantreis, lessen uit Duitsland, risicomanagement, rentetarief, funding, covered bonds, securitisatie, hypotheekfondsen en de casussen MUNT en ING.",
-  free:["20 modules, samen ongeveer 4 uur","Per module leerdoelen, kernbegrippen en een stelling voor je team","Cijfers met peildatum en bron","Afsluitende kennistoets met uitleg per vraag","Certificaat (bewijs van deelname) om te printen"],
+  free:["20 modules, samen ongeveer 8 uur","Per module een verdieping met eigen rekenvoorbeelden, scenario’s en veelgemaakte denkfouten","Vragen voor de directietafel en een stelling voor je team","Bronlinks naar AFM, DNB, ECB, EBA en wetgeving","Cijfers met peildatum en bron","Afsluitende kennistoets met uitleg per vraag","Certificaat (bewijs van deelname) om te printen"],
   useCases:["Managementsessie of heidag: één module per agendapunt","Inwerken van nieuwe directieleden en toezichthouders (RvC)","Strategische discussie over funding, kanaal en propositie"],
   channels:["Eigen gebruik","Managementteam","Raad van commissarissen"],
   tags:["masterclass","management","bestuur","directie","hypotheekbranche","bedrijfstak","hypotheekmarkt","afm","dnb","ecb","ssm","toezichtsprioriteiten","2027-2029","eba","crr iii","output floor","srep","dora","klantreis","duitsland","europace","interhyp","pfandbrief","risicomanagement","kredietrisico","renterisico","rentetarief","funding","bankbalans","covered bonds","securitisatie","rmbs","hypotheekfondsen","regiepartij","munt","dmfco","ing","kennistoets","opleiding"],
