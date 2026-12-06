@@ -29,3 +29,11 @@ if shutil.which('node'):
     subprocess.run(['node', os.path.join(B, 'seo.js')], check=True)
 else:
     print('let op: node ontbreekt, SEO-pagina\'s niet bijgewerkt')
+# Oude adressen die zijn hernoemd: doorverwijspagina's
+for oud, nieuw in [('opleiding-basis-hypotheekmarkt', 'training-basis-hypotheekmarkt')]:
+    d = os.path.join(R, 'item', oud); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorverwijzing</title>'
+        '<link rel="canonical" href="https://marketingbieb.nl/item/%s/"><meta name="robots" content="noindex">'
+        '<meta http-equiv="refresh" content="0;url=/item/%s/"><script>location.replace("/#/item/%s"+(location.hash.match(/\\?.*/)||[""])[0])</script></head>'
+        '<body><a href="/item/%s/">Ga naar de nieuwe pagina</a></body></html>' % (nieuw, nieuw, nieuw, nieuw))

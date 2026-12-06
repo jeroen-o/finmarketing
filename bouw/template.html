@@ -239,6 +239,10 @@
   .opl-grid>div b{display:block;margin-bottom:2px}
   .opl-begr{margin-top:26px;border-top:1px solid var(--line-2);padding-top:16px}
   .opl-begr dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px;margin:8px 0 0;font-size:.9rem}
+  .opl-begr dt a,.opl-bronnen a,.opl-tekst a{color:inherit;text-decoration:underline;text-decoration-color:var(--y);text-underline-offset:3px}
+  .opl-bronnen{margin-top:22px;border-top:1px solid var(--line-2);padding-top:14px}
+  .opl-bronnen ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:.9rem}
+  .opl-bronnen li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.opl-bronnen li span{color:var(--muted);font-size:.8rem}
   .opl-begr dt{font-weight:800}.opl-begr dd{margin:0;color:var(--ink-2)}
   .opl-check{margin-top:24px;background:var(--bg-2);padding:16px 18px}
   .opl-check h3{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--y-ink)}
@@ -713,7 +717,7 @@ const CATS = [
   {id:"klanttools",     icon:"calculate", title:"Klanttools",                desc:"Gratis cijfers en checks voor je klanten: hypotheek, woning, fundering, klimaat, duurzaamheid."},
   {id:"adviseurstools", icon:"advisor", title:"Adviseurstools",            desc:"Rekentools en vergelijkers voor je eigen adviespraktijk."},
   {id:"leads",          icon:"target", title:"Leads & vindbaarheid",      desc:"Word gevonden door consumenten, laat zien dat je groen bent en ontdek kansen in je portefeuille."},
-  {id:"kantoor",        icon:"company", title:"Kantoor, compliance & opleiding", desc:"Bedrijfsvoering, opleidingen en masterclasses, compliance, standaarddocumenten en de checklist vóór publicatie."},
+  {id:"kantoor",        icon:"company", title:"Kantoor, compliance & training", desc:"Bedrijfsvoering, trainingen en masterclasses, compliance, standaarddocumenten en de checklist vóór publicatie."},
   {id:"bronnen",        icon:"library", title:"Bronnen & klantlinks",      desc:"Achtergrond, beleidsbronnen en handige links voor in je mails en gesprekken."}
 ];
 const MODELS = {gratis:"Gratis", freemium:"Freemium", betaald:"Betaald", aanvraag:"Op aanvraag"};
@@ -1634,8 +1638,8 @@ function viewOpleiding(item, params){
   const O = item.opl, M = O.modules, st = OPL_STAAT[item.id] ||= { gelezen:new Set(), check:{}, quiz:null };
   let k = Math.max(0, M.findIndex(m => m.id === params.get("m")));
   const totaalMin = M.reduce((a,m)=>a+(m.min||0),0);
-  smallHero([`<a href="#/?cat=kantoor">Kantoor, compliance &amp; opleiding</a>`, `<b>${esc(item.title)}</b>`], `
-    <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">Opleiding</span><h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p>
+  smallHero([`<a href="#/?cat=kantoor">Kantoor, compliance &amp; training</a>`, `<b>${esc(item.title)}</b>`], `
+    <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">${item.opl&&item.opl.niveau==="management"?"Masterclass":"Training"}</span><h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p>
       <div class="opl-meta"><span>${M.length} modules</span><span>± ${Math.round(totaalMin/60*2)/2} uur</span><span>${esc(O.afsluiter||"Afsluitende kennistoets")}</span><span>Niveau: ${esc(O.niveau||"basis")}</span></div></div></div>`);
   const teken = () => {
     const m = M[k]; st.gelezen.add(m.id);
@@ -1656,7 +1660,8 @@ function viewOpleiding(item, params){
           ${m.doelen?`<div class="opl-doelen"><b>Na deze module kun je:</b><ul>${m.doelen.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}
           <div class="opl-tekst">${m.html||""}</div>
           ${m.quiz?quizHtml(O.quiz, st):""}
-          ${m.begrippen?`<div class="opl-begr"><h3>Begrippen</h3><dl>${m.begrippen.map(([t,u])=>`<dt>${esc(t)}</dt><dd>${esc(u)}</dd>`).join("")}</dl></div>`:""}
+          ${m.begrippen?`<div class="opl-begr"><h3>Begrippen</h3><dl>${m.begrippen.map(([t,u,l])=>`<dt>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:esc(t)}</dt><dd>${esc(u)}</dd>`).join("")}</dl></div>`:""}
+          ${m.bronnen?`<div class="opl-bronnen"><h3>Bronnen en verder lezen</h3><ul>${m.bronnen.map(([t,l])=>`<li><a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)} ↗</a><span>${esc(new URL(l).hostname.replace(/^www\./,""))}</span></li>`).join("")}</ul></div>`:""}
           ${chk}
           <div class="opl-nav">${k>0?`<a class="btn btn-o" href="#/item/${item.id}?m=${M[k-1].id}">← ${esc(M[k-1].titel)}</a>`:"<span></span>"}${k<M.length-1?`<a class="btn btn-k" href="#/item/${item.id}?m=${M[k+1].id}">${esc(M[k+1].titel)} →</a>`:""}</div>
         </article>
@@ -1700,7 +1705,7 @@ function bindQuiz(item, Q, st, teken){
       @media print{.c{border-width:14px}}</style></head><body><div class="c"><div class="hex"></div>
       <div class="k">Bewijs van deelname · Marketingbieb.nl</div><h1>${esc(item.title)}</h1>
       <p>Hierbij verklaren wij dat</p><div class="n">${esc(naam)}</div>
-      <p>de online opleiding <b>${esc(item.title)}</b> (${Q.length ? `${st.quiz.goed} van ${Q.length} toetsvragen goed` : ""}) heeft afgerond op ${d}.</p>
+      <p>de online training <b>${esc(item.title)}</b> (${Q.length ? `${st.quiz.goed} van ${Q.length} toetsvragen goed` : ""}) heeft afgerond op ${d}.</p>
       <p style="font-size:12px;color:#56677c">Dit is een bewijs van deelname aan een kennismodule van Marketingbieb.nl. Het is geen Wft-diploma en levert geen erkende PE-punten op.</p>
       <div class="v"><span>Marketingbieb.nl · een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>${d}</span></div></div>
       <script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
@@ -3694,6 +3699,8 @@ function route(){
     if (fa){ fa.hidden = !m; if (m) fa.querySelector("a").href = "#/vraag?item=" + m; } }
   const raw=location.hash.replace(/^#/,"")||"/", [path,qs]=raw.split("?"), params=new URLSearchParams(qs||"");
   if (path.startsWith("/item/")){
+    const OUD={"opleiding-basis-hypotheekmarkt":"training-basis-hypotheekmarkt"}[path.slice(6)];
+    if (OUD){ location.replace("#/item/"+OUD+(qs?"?"+qs:"")); return; }
     const item=ITEMS.find(i=>i.id===path.slice(6));
     if (!item){ location.hash="#/"; return; }
     ({nieuwsbrief:viewNewsletter, checklist:viewChecklist, aflossingsvrij:viewAflossingsvrij, kansen:viewKansen, signalen:viewSignalen, brieven:viewBrieven, campagne:viewCampagne, selectie:viewSelectie, vhr:viewVhr, woontoekomst:viewWoontoekomst, verzekeringscheck:viewVerzekeringscheck, check:viewCheck, ideeen:viewIdeeen, formulieren:viewFormulieren, form:viewForm, lijfrente:viewLijfrente, box3:viewBox3, insluiten:viewInsluiten, woningwaarde:viewWoningwaarde, kaarten:viewKaarten, kennisbank:viewKennisbank, kalender:viewKalender, social:viewSocial, opleiding:viewOpleiding}[item.kind]||viewItem)(item, params);

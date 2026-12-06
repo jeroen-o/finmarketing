@@ -85,6 +85,7 @@ function vulFooterPartners(){
   const el = document.getElementById("partners-band"); if (!el) return;
   el.innerHTML = `<div class="wrap">
     <h2 class="sec-title">Partners voor <u>kennis, compliance en nazorg</u></h2><p class="sec-sub">Voor opleidingen, compliance, documenten, masterclasses, promotiematerialen en actief klantbeheer verwijzen we je graag door.</p>
+    <section class="mcb" id="mcb" hidden aria-roledescription="carrousel" aria-label="Aankomende NVHP-masterclasses"></section>
     <div class="partners">
       <div class="pc cut"><img src="${PARTNER_LOGO.dfo}" alt="DFO, dienstverlening voor financiële ondernemers"><h3>Opleidingen, compliance en documenten</h3><p>Bureau DFO helpt bij permanente educatie, compliance, modeldocumenten en contracten, en bij webinars en contentproductie.</p>
         <div class="links"><a href="#/item/dfo"><span>Over DFO</span><small>→</small></a><a href="https://www.dfo-opleidingen.nl/" target="_blank" rel="noopener"><span>DFO-Opleidingen: opleidingsportaal</span><small>↗</small></a><a href="#/item/dfo-nazorgportal"><span>Portal Nazorg &amp; Onderhoud</span><small>→</small></a><a href="#/item/dfo-wft-nieuwsbrief"><span>Wft-nieuwsbrief</span><small>→</small></a><a href="#/item/dfo-zelfaudit"><span>Gratis compliance-checklist (zelf audit)</span><small>→</small></a><a href="#/item/dfo-nazorgcalculator"><span>Gratis calculator nazorgabonnement</span><small>→</small></a></div></div>
@@ -93,4 +94,57 @@ function vulFooterPartners(){
       <div class="pc cut"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 70'%3E%3Crect x='3' y='3' width='64' height='64' rx='14' fill='%231D2632'/%3E%3Cpath d='M35 9 58 22v26L35 61 12 48V22z' fill='%23FFCD00'/%3E%3Cpath d='M35 21.5 46.5 28v14L35 48.5 23.5 42V28z' fill='%231D2632'/%3E%3Cpath d='M35 29.2 39.8 32v6L35 40.8 30.2 38v-6z' fill='%23FFCD00'/%3E%3Ctext x='80' y='38' font-family='Arial,Helvetica,sans-serif' font-size='27' font-weight='800' fill='%231D2632'%3EActiefbeheer%3Ctspan fill='%23B38F00'%3E.nl%3C/tspan%3E%3C/text%3E%3Ctext x='81' y='58' font-family='Arial,Helvetica,sans-serif' font-size='13' fill='%235B6675'%3Eeen activiteit van Blinqx%3C/text%3E%3C/svg%3E" alt="Actiefbeheer.nl, een activiteit van Blinqx"><h3>Actief klantbeheer en nazorg</h3><p>Actiefbeheer.nl bundelt alles om nazorg en actief beheer van je portefeuille in te richten: wat de AFM verwacht, scans, signalering, uitbesteding en modeldocumenten.</p>
         <div class="links"><a href="#/item/actiefbeheer"><span>Over Actiefbeheer.nl</span><small>→</small></a><a href="https://actiefbeheer.nl/wat-zegt-de-afm-over-nazorg-en-actiefbeheer.html" target="_blank" rel="noopener"><span>Wat zegt de AFM over nazorg?</span><small>↗</small></a><a href="#/item/actiefbeheerscan"><span>Actiefbeheerscan</span><small>→</small></a><a href="https://demo-hypotheek-kantoor.nl/nazorg.html" target="_blank" rel="noopener"><span>Voorbeeld van een nazorgpagina</span><small>↗</small></a><a href="https://actiefbeheer.nl/index.html" target="_blank" rel="noopener"><span>Naar Actiefbeheer.nl</span><small>↗</small></a></div></div>
     </div></div>`;
+  laadMcBanner();
+}
+/* Roulerende balk met aankomende NVHP-masterclasses. Data: dezelfde lijst als op FINrecht.nl (window.FR_MC), niets opgeslagen. */
+function laadMcBanner(){
+  const el = document.getElementById("mcb"); if (!el) return;
+  if (!document.getElementById("mcb-css")) { const st = document.createElement("style"); st.id = "mcb-css"; st.textContent = `
+  .mcb{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line-2);border-left:6px solid var(--y);padding:12px 16px;margin:0 0 22px;min-height:66px}
+  .mcb-kop{background:var(--k);color:var(--y);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;text-decoration:none;white-space:nowrap}
+  .mcb-kop:hover{background:var(--y);color:var(--k)}
+  .mcb-vlak{flex:1;min-width:0}
+  .mcb-item{display:flex;align-items:center;gap:16px}.mcb-item[hidden]{display:none}
+  .mcb-item.on{animation:mcbIn .35s ease}@keyframes mcbIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .mcb-dat{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:38px;color:var(--ink);font-size:.7rem;font-weight:800;text-transform:uppercase}
+  .mcb-dat b{font-size:1.25rem}
+  .mcb-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .mcb-t{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcb-t:hover{text-decoration:underline;text-decoration-color:var(--y)}
+  .mcb-m{font-size:.8rem;color:var(--muted)}
+  .mcb-p{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--ok-soft,#e8f5ee);color:var(--ok,#1e7a4c);white-space:nowrap}
+  .mcb-p.bijna{background:var(--y-soft);color:var(--y-ink)}.mcb-p.vol{background:#eee;color:var(--muted)}
+  .mcb-btn{background:var(--k);color:#fff;font-weight:700;font-size:.85rem;padding:8px 14px;text-decoration:none;white-space:nowrap}.mcb-btn:hover{background:var(--y);color:var(--k)}
+  .mcb-nav{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+  .mcb-nav button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:#fff;cursor:pointer;font-size:1rem;line-height:1;color:var(--ink)}
+  .mcb-nav button:hover{border-color:var(--k)}
+  @media (max-width:760px){.mcb{flex-wrap:wrap;gap:10px}.mcb-vlak{flex-basis:100%;order:3}.mcb-item{flex-wrap:wrap;gap:8px 12px}.mcb-txt{flex-basis:calc(100% - 54px)}.mcb-t{white-space:normal}.mcb-nav{margin-left:auto}}`; document.head.appendChild(st); }
+  const teken = () => {
+    const nu = new Date(); nu.setHours(0,0,0,0);
+    const data = (window.FR_MC||[]).filter(m => new Date(m.d+"T00:00:00") >= nu);
+    const vrij = data.filter(m => m.p > 0), lijst = (vrij.length ? vrij : data).slice(0, 12);
+    if (!lijst.length) { el.hidden = true; return; }
+    const DAG=["zo","ma","di","wo","do","vr","za"], MND=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+    const plek = p => p <= 0 ? "Vol" : p <= 3 ? "Nog " + p + (p === 1 ? " plek" : " plekken") : p + " plekken";
+    el.innerHTML = `<a class="mcb-kop" href="#/item/nvhp-masterclasses">Masterclasses</a>
+      <div class="mcb-vlak" aria-live="polite">${lijst.map((m,i)=>{ const d=new Date(m.d+"T00:00:00");
+        return `<div class="mcb-item${i?"":" on"}"${i?" hidden":""}><span class="mcb-dat"><b>${d.getDate()}</b>${MND[d.getMonth()]}</span>
+        <span class="mcb-txt"><a class="mcb-t" href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a><span class="mcb-m">${DAG[d.getDay()]} ${esc(m.b)}–${esc(m.e)} · ${esc(m.l)} · NVHP</span></span>
+        <span class="mcb-p${m.p<=0?" vol":m.p<=3?" bijna":""}">${plek(m.p)}</span>
+        <a class="mcb-btn" href="${esc(m.u)}" target="_blank" rel="noopener">Inschrijven</a></div>`; }).join("")}</div>
+      ${lijst.length>1?`<div class="mcb-nav"><button type="button" class="mcb-v" aria-label="Vorige masterclass">‹</button><span class="mcb-tel">1/${lijst.length}</span><button type="button" class="mcb-n" aria-label="Volgende masterclass">›</button></div>`:""}`;
+    el.hidden = false;
+    const items = el.querySelectorAll(".mcb-item"), tel = el.querySelector(".mcb-tel"); let i = 0, timer = null;
+    const toon = n => { items[i].classList.remove("on"); items[i].hidden = true; i = (n + items.length) % items.length; items[i].hidden = false; void items[i].offsetWidth; items[i].classList.add("on"); if (tel) tel.textContent = (i+1) + "/" + items.length; };
+    const stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = () => { if (!stil && items.length > 1 && !timer) timer = setInterval(() => { if (!document.body.contains(el)) return clearInterval(timer); toon(i+1); }, 5000); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if (items.length > 1) { el.querySelector(".mcb-v").onclick = () => { stop(); toon(i-1); start(); }; el.querySelector(".mcb-n").onclick = () => { stop(); toon(i+1); start(); }; }
+    el.onmouseenter = stop; el.onmouseleave = start; el.addEventListener("focusin", stop); el.addEventListener("focusout", start);
+    start();
+  };
+  if (window.FR_MC) return teken();
+  const sc = document.createElement("script");
+  sc.src = "https://finrecht.nl/assets/mc-banner-data.js?v=" + new Date().toISOString().slice(0,13).replace(/\D/g,"");
+  sc.async = true; sc.onload = teken; sc.onerror = () => { el.hidden = true; };
+  document.head.appendChild(sc);
 }
