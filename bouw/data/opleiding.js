@@ -1,7 +1,7 @@
 /* Training Basis Hypotheekmarkt. Cijfers gecontroleerd per december 2026; bronnen staan in de modules. */
 const OPL_BHM_MODULES = [
-{ id:"inhoud", titel:"Welkom: zo werkt deze training", min:5,
-  html:`<p>Deze training geeft je in ongeveer vierenhalf uur een stevige basis in de Nederlandse hypotheekmarkt. Je leert hoe het hypotheekrecht werkt, wie de spelers zijn, welke regels en toezichthouders de markt sturen en wat er bij een geldverstrekker gebeurt van eerste gesprek tot en met bijzonder beheer. Daarna gaan we in op de producten en op de risico's die een geldverstrekker moet beheersen.</p>
+{ id:"inhoud", titel:"Welkom: zo werkt deze training", min:15,
+  html:`<p>Deze training geeft je in ongeveer acht uur een stevige basis in de Nederlandse hypotheekmarkt. Je leert hoe het hypotheekrecht werkt, wie de spelers zijn, welke regels en toezichthouders de markt sturen en wat er bij een geldverstrekker gebeurt van eerste gesprek tot en met bijzonder beheer. Daarna gaan we in op de producten en op de risico's die een geldverstrekker moet beheersen.</p>
 <h3>Voor wie</h3>
 <p>Nieuwe collega's in de binnendienst, mid- en backoffice, en iedereen in marketing, sales of IT die met hypotheken te maken heeft. Voorkennis is niet nodig.</p>
 <h3>Zo werkt het</h3>
@@ -17,9 +17,17 @@ const OPL_BHM_MODULES = [
 <div><b>D. Het proces</b>Van eerste gesprek tot beheer, en hulp als betalen niet meer lukt</div>
 <div><b>E. Risico</b>Risico’s van een geldverstrekker, leennormen, de rol van het Nibud, studieschuld, krediet- en renterisico</div>
 </div>
-<div class="afm"><b>Let op:</b> dit is algemene kennis, geen Wft-diploma en geen erkende PE-activiteit. Wie adviseert of bemiddelt in hypothecair krediet, moet zelf voldoen aan de vakbekwaamheidseisen van de Wft.</div>` },
+<div class="afm"><b>Let op:</b> dit is algemene kennis, geen Wft-diploma en geen erkende PE-activiteit. Wie adviseert of bemiddelt in hypothecair krediet, moet zelf voldoen aan de vakbekwaamheidseisen van de Wft.</div>
+<h3>Zo haal je er het meeste uit</h3>
+<p>Elke module is opgebouwd uit dezelfde onderdelen: de <b>basis</b> (wat moet je weten), een <b>verdieping</b> (hoe werkt het echt), een <b>voorbeeld uit de praktijk</b> met getallen, de <b>veelgemaakte fouten</b> en <b>vragen voor je eigen werk</b>. Die laatste zijn bedoeld om met je leidinggevende of een collega te bespreken: hoe gaat het bij ons?</p>
+<div class="tabel"><table><tr><th>Jouw rol</th><th>Begin met</th><th>Daarna</th></tr>
+<tr><td>Binnendienst of klantenservice</td><td>Blok B (product) en D (proces)</td><td>NHG, BKR, studieschuld en het Nibud</td></tr>
+<tr><td>Mid office (acceptatie)</td><td>Blok D en de module over leennormen</td><td>BKR, studieschuld, kredietrisico</td></tr>
+<tr><td>Back office en bijzonder beheer</td><td>De lening in beheer en Als betalen niet meer lukt</td><td>Boeterente, NHG, BKR</td></tr>
+<tr><td>Marketing, sales, IT</td><td>Blok A (fundament) en de klantreis</td><td>Het product en de leennormen</td></tr></table></div>
+<p>Reken voor de hele training op ongeveer acht uur. Je hoeft het niet in één keer te doen: werk per blok en doe de kennistoets aan het einde.</p>` },
 
-{ id:"hypotheekrecht", titel:"Wat is een hypotheek juridisch?", min:12,
+{ id:"hypotheekrecht", titel:"Wat is een hypotheek juridisch?", min:22,
   doelen:["uitleggen wat een hypotheekrecht juridisch is","het verschil tussen de lening en het zekerheidsrecht benoemen","beschrijven hoe een hypotheek wordt gevestigd en wat parate executie inhoudt"],
   html:`<p>In de praktijk zeggen we “hypotheek” als we de lening bedoelen. Juridisch zijn het twee dingen: de <b>geldlening</b> (een overeenkomst tussen klant en geldverstrekker) en het <b>hypotheekrecht</b>, een zekerheidsrecht op de woning. Het hypotheekrecht geeft de geldverstrekker het recht om de woning te laten verkopen als de klant niet meer betaalt, en om zich met voorrang uit de opbrengst te laten betalen.</p>
 <h3>Wettelijke basis</h3>
@@ -36,13 +44,27 @@ const OPL_BHM_MODULES = [
 <li><b>Bankhypotheek:</b> de meeste geldverstrekkers laten een hypotheek vestigen voor “alles wat de klant nu of later verschuldigd is”. Een latere verhoging kan dan soms zonder nieuwe akte, mits binnen het ingeschreven bedrag.</li></ul>
 <h3>Parate executie</h3>
 <p>Betaalt de klant niet, dan mag de eerste hypotheeknemer de woning laten verkopen zonder eerst naar de rechter te gaan: het <b>recht van parate executie</b> (art. 3:268 BW). Dat gebeurt via een openbare veiling bij de notaris. Een <b>onderhandse verkoop</b> kan ook, maar alleen met toestemming van de voorzieningenrechter (art. 3:268 lid 2 BW). In de praktijk is executie het laatste redmiddel; geldverstrekkers proberen eerst samen met de klant tot een oplossing of vrijwillige verkoop te komen (zie module Als betalen niet meer lukt).</p>
-<div class="vb"><b>Voorbeeld:</b> Sanne koopt een appartement van € 360.000 en leent € 340.000. Bij de notaris worden de leveringsakte en de hypotheekakte getekend. De hypotheekakte vermeldt een inschrijving van € 400.000, zodat een latere verhoging voor verduurzaming eenvoudiger is.</div>` ,
+<div class="vb"><b>Voorbeeld:</b> Sanne koopt een appartement van € 360.000 en leent € 340.000. Bij de notaris worden de leveringsakte en de hypotheekakte getekend. De hypotheekakte vermeldt een inschrijving van € 400.000, zodat een latere verhoging voor verduurzaming eenvoudiger is.</div>
+<h3>Verdieping: rangorde en extra bedingen</h3>
+<ul><li><b>Rangorde:</b> een woning kan met meer dan één hypotheekrecht zijn belast. De volgorde van inschrijving in het Kadaster bepaalt wie het eerst uit de opbrengst wordt betaald. Een eerste hypotheek gaat voor een tweede.</li>
+<li><b>Huurbeding (art. 3:264 BW):</b> de klant mag de woning niet zonder toestemming verhuren. Zo voorkomt de geldverstrekker dat een huurder de verkoop bij executie bemoeilijkt.</li>
+<li><b>Ontruimingsbeding (art. 3:267 BW):</b> bij executie moet de woning leeg worden opgeleverd.</li>
+<li><b>Doorhalen (royement):</b> is de lening volledig afgelost, dan laat de geldverstrekker de hypotheek bij het Kadaster doorhalen. Bij een bankhypotheek gebeurt dat alleen op verzoek, omdat de hypotheek ook voor toekomstige schulden kan dienen.</li></ul>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> Mark en Lisa kopen een woning van € 400.000 met een hypotheek van € 380.000. Bij de notaris tekenen ze twee akten: de leveringsakte (de woning wordt van hen) en de hypotheekakte (de bank krijgt het hypotheekrecht). Beide worden ingeschreven in het Kadaster. Vijf jaar later willen ze € 30.000 extra lenen voor een verbouwing. Omdat de bank een bankhypotheek heeft met een inschrijving van € 420.000, kan dat binnen die inschrijving zonder nieuwe akte (mits de bank de verhoging accepteert).</div>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Hypotheek en lening door elkaar halen: de lening is de schuld, de hypotheek is het zekerheidsrecht.</li>
+<li>Denken dat de bank eigenaar is van de woning. De klant is eigenaar; de bank heeft een recht op de woning als zekerheid.</li>
+<li>Vergeten dat beide partners de akte moeten tekenen als de woning van beiden is.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Werken wij met een bankhypotheek of met een vaste inschrijving per lening?</li>
+<li>Wat doen wij als een klant vraagt om de hypotheek na volledige aflossing door te halen?</li></ol>` ,
   begrippen:[["Hypotheekrecht","Zekerheidsrecht op een registergoed waarmee de geldverstrekker zich bij voorrang kan verhalen.","https://wetten.overheid.nl/BWBR0005291"],["Hypotheekakte","Notariële akte waarmee het hypotheekrecht wordt gevestigd; ingeschreven in het Kadaster.","https://www.kadaster.nl/"],["Parate executie","Recht van de eerste hypotheeknemer om het onderpand zonder rechterlijk vonnis te laten verkopen (art. 3:268 BW).","https://wetten.overheid.nl/BWBR0005291"],["Bankhypotheek","Hypotheek als zekerheid voor alle huidige en toekomstige schulden aan dezelfde geldverstrekker."],["Inschrijving","Het bedrag waarvoor het hypotheekrecht in het Kadaster staat; kan hoger zijn dan de lening."]],
   bronnen:[["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"], ["DNB", "https://www.dnb.nl/"], ["ECB-Bankentoezicht (SSM)", "https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"]],
   bronnen:[["Burgerlijk Wetboek Boek 3 (hypotheekrecht, art. 3:227 e.v.)", "https://wetten.overheid.nl/BWBR0005291"], ["Kadaster", "https://www.kadaster.nl/"]],
   check:{ v:"Wanneer ontstaat een hypotheekrecht?", o:["Bij het tekenen van de offerte","Bij inschrijving van de notariële hypotheekakte in de openbare registers","Bij de eerste maandbetaling","Bij goedkeuring door de mid office"], g:1, u:"Het hypotheekrecht ontstaat door een notariële akte die wordt ingeschreven in de openbare registers van het Kadaster." } },
 
-{ id:"ketenpartijen", titel:"Partijen in de hypotheekketen: wie doet wat", min:12,
+{ id:"ketenpartijen", titel:"Partijen in de hypotheekketen: wie doet wat", min:22,
   doelen:["de belangrijkste partijen in de hypotheekketen benoemen","per partij de rol in het proces uitleggen","het verschil tussen geldverstrekker, servicer en adviseur beschrijven"],
   html:`<p>Een hypotheek komt tot stand in een keten van partijen. Wie die keten kent, begrijpt waar vertraging, kosten en risico's ontstaan.</p>
 <h3>Klant en adviseur</h3>
@@ -69,12 +91,32 @@ const OPL_BHM_MODULES = [
 <li><b>DNB:</b> toezicht op de soliditeit van kleinere banken, verzekeraars en pensioenfondsen; macroprudentieel beleid voor de hele sector.</li>
 <li><b>ECB:</b> monetair beleid en, via het SSM, direct toezicht op de grote banken (modules Rol van de ECB en Toezicht op banken).</li>
 <li><b>Kifid:</b> behandelt klachten van consumenten over financiële dienstverleners.</li></ul>
-<div class="afm"><b>Provisieverbod:</b> sinds 2013 mag een adviseur geen provisie van de geldverstrekker ontvangen voor hypotheekadvies. De klant betaalt de adviseur rechtstreeks (fee). Zo blijft het advies onafhankelijk van de beloning.</div>`,
+<div class="afm"><b>Provisieverbod:</b> sinds 2013 mag een adviseur geen provisie van de geldverstrekker ontvangen voor hypotheekadvies. De klant betaalt de adviseur rechtstreeks (fee). Zo blijft het advies onafhankelijk van de beloning.</div>
+<h3>Voorbeeld uit de praktijk: wie doet wat bij één aankoop</h3>
+<div class="tabel"><table><tr><th>Moment</th><th>Partij</th><th>Wat gebeurt er</th></tr>
+<tr><td>Bod en koopovereenkomst</td><td>Makelaar(s), verkoper, koper</td><td>Koopovereenkomst met financieringsvoorbehoud</td></tr>
+<tr><td>Advies</td><td>Hypotheekadviseur</td><td>Klantprofiel, berekening, advies, aanvraag via HDN</td></tr>
+<tr><td>Taxatie</td><td>Taxateur en validatie-instituut</td><td>Marktwaarde vaststellen en controleren</td></tr>
+<tr><td>Toets</td><td>Geldverstrekker (of servicer)</td><td>BKR, inkomen, onderpand, leennormen, eventueel NHG</td></tr>
+<tr><td>Aanbod</td><td>Geldverstrekker</td><td>Bindend aanbod met ESIS</td></tr>
+<tr><td>Akten</td><td>Notaris, Kadaster</td><td>Levering en hypotheek tekenen en inschrijven</td></tr>
+<tr><td>Beheer</td><td>Geldverstrekker of servicer</td><td>Incasso, wijzigingen, renteherziening</td></tr></table></div>
+<h3>Verdieping: wie heeft welke vergunning</h3>
+<ul><li>Een adviseur of bemiddelaar heeft een vergunning van de AFM nodig, of werkt onder de vergunning van een ander (verbonden bemiddelaar). Het AFM-register laat zien wie een vergunning heeft.</li>
+<li>Adviseurs die adviseren over hypotheken moeten vakbekwaam zijn (Wft-diploma's en permanente educatie).</li>
+<li>Geldverstrekkers hebben een vergunning als bank of als aanbieder van krediet; verzekeraars en fondsen werken via een eigen vergunning of via een vergunninghoudende partij.</li>
+<li>Klachten die niet worden opgelost, kan de klant voorleggen aan het Kifid.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Aannemen dat de partij op de brief ook de geldverstrekker is: bij een regiepartij is de servicer vaak het aanspreekpunt.</li>
+<li>Vergeten dat een makelaar die adviseert over een hypotheek ook een Wft-vergunning nodig heeft.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Welke partijen in de keten spreek jij in je werk, en welke ken je alleen van naam?</li>
+<li>Waar kan een klant terecht met een klacht, en hoe snel moet die worden behandeld?</li></ol>`,
   begrippen:[["Geldverstrekker","Partij die het geld leent en hypotheeknemer wordt."],["Servicer","Uitvoerder van acceptatie en beheer namens een geldverstrekker."],["Serviceprovider","Organisatie die adviseurs toegang geeft tot geldverstrekkers, software en ondersteuning."],["Execution only","Afsluiten zonder advies; met waarschuwing en kennis- en ervaringstoets.","https://www.afm.nl/nl-nl/sector/themas/hypotheken"],["Kwaliteitsrekening","Derdengeldrekening van de notaris waarop het geld bij de overdracht staat."]],
   bronnen:[["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"], ["NHG", "https://www.nhg.nl/"], ["BKR", "https://www.bkr.nl/"], ["HDN", "https://www.hdn.nl/"], ["Kadaster", "https://www.kadaster.nl/"], ["Kifid", "https://www.kifid.nl/"], ["Nibud: hogere hypotheek in 2027", "https://www.nibud.nl/nieuws/hogere-hypotheek-in-2027-maar-daarmee-koopwoning-nog-niet-dichterbij/"]],
   check:{ v:"Welke partij voert namens een pensioenfonds de acceptatie en het beheer van hypotheken uit?", o:["De AFM","Een servicer of volmachtpartij","Het Kadaster","Het BKR"], g:1, u:"Fondsen en verzekeraars besteden de uitvoering vaak uit aan een servicer die acceptatie en beheer doet." } },
 
-{ id:"ecb", titel:"Van rentebesluit tot maandlast: de rol van de ECB", min:12,
+{ id:"ecb", titel:"Van rentebesluit tot maandlast: de rol van de ECB", min:22,
   doelen:["uitleggen hoe het ECB-rentebeleid doorwerkt in de hypotheekrente","het verschil tussen korte en lange rente benoemen","de rol van de ECB als toezichthouder kort beschrijven"],
   html:`<p>De Europese Centrale Bank (ECB) bepaalt het monetaire beleid voor de eurozone. Haar doel is prijsstabiliteit: een inflatie van 2% op middellange termijn. De rentebesluiten van de ECB werken via de geld- en kapitaalmarkt door in de hypotheekrente in Nederland.</p>
 <h3>De beleidsrentes</h3>
@@ -90,12 +132,30 @@ const OPL_BHM_MODULES = [
 <ul><li><b>Opkoopprogramma's:</b> door obligaties te kopen of af te bouwen beïnvloedt de ECB de lange rente en de prijs van covered bonds.</li>
 <li><b>Bankentoezicht:</b> de ECB houdt via het SSM direct toezicht op de grote Nederlandse banken (module Toezicht op banken). Strengere eisen aan kapitaal of kredietverlening werken door in prijs en acceptatie.</li></ul>
 <div class="vb"><b>Praktijk:</b> het Nibud ging in zijn advies voor 2027 uit van een hypotheekrente die in 2026 ongeveer 0,5 procentpunt is gestegen. Een hogere rente betekent bij gelijk inkomen minder leenruimte, omdat de financieringslastpercentages oplopen met de rente.</div>
+<h3>Voorbeeld uit de praktijk: wat een halve procent doet</h3>
+<div class="tabel"><table><tr><th>Hypotheek € 300.000, annuïteit 30 jaar</th><th>Bruto maandlast</th></tr>
+<tr><td>Rente 3,5%</td><td>€ 1.347</td></tr>
+<tr><td>Rente 4,0%</td><td>€ 1.432</td></tr>
+<tr><td>Verschil</td><td>€ 85 per maand, ruim € 1.000 per jaar</td></tr></table></div>
+<p class="hint">Eigen berekening, bruto, zonder hypotheekrenteaftrek.</p>
+<h3>Verdieping: waarom de hypotheekrente niet direct meebeweegt</h3>
+<ul><li><b>Verwachtingen:</b> de markt prijst verwachte rentebesluiten vooraf in. Een verlaging die al werd verwacht, verandert de swaprente nauwelijks.</li>
+<li><b>Looptijd:</b> de ECB-rente is een korte rente. De rente voor 10 of 20 jaar vast hangt meer af van verwachtingen over inflatie en groei op lange termijn.</li>
+<li><b>Opslagen:</b> concurrentie, fundingkosten en risico bepalen het deel boven de swaprente. Die kunnen bewegen terwijl de ECB-rente gelijk blijft.</li>
+<li><b>Variabele rente:</b> reageert wel sneller op ECB-besluiten, omdat die op korte rentes is gebaseerd.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Klanten vertellen dat de hypotheekrente “dus” daalt na een renteverlaging. Dat is niet zeker; zeg liever dat de rente afhangt van de markt.</li>
+<li>De depositorente en de hypotheekrente door elkaar halen in communicatie.</li></ul>
+<div class="afm"><b>Let op (communicatie):</b> voorspel geen rentes in klantcommunicatie. Noem je een rente in een advertentie, dan gelden extra informatieverplichtingen.</div>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe snel past onze organisatie de tarieven aan na een beweging in de markt?</li>
+<li>Wat zeg je tegen een klant die vraagt of hij beter kan wachten met vastzetten?</li></ol>
 <p class="bron">Bron: ECB, persberichten monetair beleid 10 september en 29 oktober 2026.</p>`,
   begrippen:[["Depositorente","Rente die banken krijgen op geld dat ze bij de ECB stallen; het belangrijkste beleidsinstrument.","https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"],["Swaprente","Marktrente voor een vaste looptijd; basis voor de prijs van rentevaste hypotheken."],["Opslag","Deel van de hypotheekrente bovenop de financieringskosten: risico, kosten, kapitaal en marge."],["Monetaire transmissie","De manier waarop rentebesluiten doorwerken in de economie.","https://www.ecb.europa.eu/ecb/tasks/monpol/html/index.en.html"]],
   bronnen:[["ECB: besluiten monetair beleid", "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"], ["ECB: officiële rentetarieven", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"], ["ECB: hoe monetair beleid werkt", "https://www.ecb.europa.eu/ecb/tasks/monpol/html/index.en.html"], ["DNB", "https://www.dnb.nl/"]],
   check:{ v:"Welke rente bepaalt vooral de prijs van een hypotheek met 10 jaar rentevast?", o:["De depositorente van vandaag","De 10-jaars swaprente en de financieringskosten van de geldverstrekker","De spaarrente","De wettelijke rente"], g:1, u:"Lange rentevaste periodes volgen vooral de lange marktrente (swaprente), die verwachtingen over toekomstig ECB-beleid en inflatie bevat." } },
 
-{ id:"srep", titel:"Toezicht op banken: SSM, SREP en EBA", min:14,
+{ id:"srep", titel:"Toezicht op banken: SSM, SREP en EBA", min:24,
   doelen:["de afkortingen SSM, SREP en EBA uitleggen","beschrijven hoe SREP leidt tot kapitaaleisen","de link leggen tussen toezicht en het hypotheekbeleid van een bank"],
   html:`<p>Sinds november 2014 is er Europees bankentoezicht. Het <b>Single Supervisory Mechanism (SSM)</b> is de samenwerking tussen de ECB en de nationale toezichthouders, zoals DNB.</p>
 <h3>Wie houdt toezicht op wie</h3>
@@ -118,12 +178,26 @@ const OPL_BHM_MODULES = [
 <ol><li><b>Financiële weerbaarheid tegen geopolitieke risico's en macrofinanciële schokken:</b> verantwoorde risico's en gezonde kredietnormen (met gerichte reviews van de kredietwaardigheidstoets bij woninghypotheken en van blootstellingen aan niet-bancaire financiële instellingen), voldoende kapitaal en een consistente invoering van CRR III, en beheersing van klimaat- en natuurrisico's, met meer nadruk op fysieke risico's zoals water.</li>
 <li><b>Operationele weerbaarheid en sterke ICT:</b> weerbaarheid tegen technologierisico's (ICT-beveiliging, derde partijen en cloud, DORA, AI-strategie en -governance, voorbereiding op quantumcomputers) en betrouwbare risicorapportage en informatiesystemen.</li></ol>
 <p>De ECB stelt dat hypotheekportefeuilles weerbaar zijn gebleken, maar kijkt wel scherp naar acceptatie, prijsstelling en onderpandwaardering.</p>
+<h3>Verdieping: wat toezicht op de bank betekent voor jouw werk</h3>
+<p>Het bankentoezicht klinkt ver weg, maar het komt terug in het dagelijkse werk:</p>
+<ul><li><b>Dossierkwaliteit:</b> toezichthouders trekken steekproeven van dossiers. Een ontbrekend document of een onduidelijke afwijking van het beleid wordt een bevinding.</li>
+<li><b>Data:</b> rapportages aan de toezichthouder komen uit dezelfde systemen waarin jij gegevens vastlegt. Een verkeerd ingevoerd inkomen of energielabel werkt door tot in de kapitaalberekening.</li>
+<li><b>Beleid en uitzonderingen:</b> elke afwijking van het acceptatiebeleid moet worden onderbouwd en door de juiste persoon worden goedgekeurd.</li>
+<li><b>Uitbesteding:</b> werkt jouw organisatie voor een bank (bijvoorbeeld als servicer), dan gelden de eisen van de toezichthouder via het contract ook voor jou.</li></ul>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> bij een thematisch onderzoek naar kredietacceptatie vraagt de toezichthouder 100 recente dossiers op. In 12 dossiers is het inkomen niet volgens het eigen beleid gecontroleerd, en in 5 dossiers is een afwijking zonder onderbouwing goedgekeurd. De bank krijgt een bevinding en moet binnen een termijn een herstelplan uitvoeren. Dat betekent extra controles, opleiding en vaak een tijdelijke vertraging in de acceptatie.</div>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Denken dat toezicht alleen voor het bestuur en de risk-afdeling is.</li>
+<li>Afwijkingen mondeling afstemmen zonder vastlegging in het dossier.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe leg jij vast waarom een dossier is goedgekeurd als het afwijkt van het beleid?</li>
+<li>Welke gegevens die jij invoert, gaan naar rapportages voor de toezichthouder?</li></ol>
 <p class="bron">Bronnen: ECB-lijst van significante instellingen (1 september 2026), EBA/GL/2020/06, ECB-Bankentoezicht, Toezichtsprioriteiten 2026-2028 en 2027-2029.</p>`,
   begrippen:[["SSM","Single Supervisory Mechanism: Europees bankentoezicht door ECB en nationale toezichthouders.","https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"],["SREP","Supervisory Review and Evaluation Process: jaarlijkse beoordeling van een bank.","https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"],["P2R / P2G","Pijler 2-vereiste (bindend) en pijler 2-richtsnoer (verwachting) bovenop de minimumkapitaaleis.","https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"],["EBA","European Banking Authority: maakt Europese regels en richtsnoeren voor banken.","https://www.eba.europa.eu/"],["LOM","EBA-richtsnoeren voor kredietverlening en -monitoring (Loan Origination and Monitoring).","https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"]],
   bronnen:[["ECB: wat is het SSM", "https://www.bankingsupervision.europa.eu/about/thessm/html/index.en.html"], ["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"], ["ECB: toezichtsprioriteiten", "https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html"], ["ECB: lijst onder toezicht staande banken", "https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html"], ["EBA: richtsnoeren kredietverlening en monitoring (LOM)", "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"], ["DNB: toezicht", "https://www.dnb.nl/"]],
   check:{ v:"Wat is het directe gevolg van een zwakke SREP-score voor een bank?", o:["Een lagere hypotheekrente","Een hogere pijler 2-kapitaaleis of extra maatregelen","Geen toezicht meer door DNB","Automatische NHG op alle leningen"], g:1, u:"De SREP-uitkomst bepaalt onder meer de pijler 2-kapitaaleis. Een zwakke score betekent meer kapitaal of maatregelen, wat ook de prijs en het beleid voor hypotheken kan raken." } },
 
-{ id:"producten", titel:"De bouwstenen van een hypotheek", min:10,
+{ id:"producten", titel:"De bouwstenen van een hypotheek", min:20,
   doelen:["de bouwstenen van een hypotheekproduct benoemen","rentevormen en rentevaste periodes uitleggen","de belangrijkste productvoorwaarden herkennen"],
   html:`<p>Een hypotheekproduct bestaat uit een aantal bouwstenen. Wie die kent, kan elk product van elke geldverstrekker plaatsen.</p>
 <h3>Bouwstenen</h3>
@@ -144,12 +218,32 @@ const OPL_BHM_MODULES = [
 <ul><li><b>Overbruggingshypotheek</b> en <b>bankgarantie</b> (module Kopen vóór verkopen).</li>
 <li><b>Starterslening:</b> aanvullende lening via een gemeente of provincie (SVn).</li>
 <li><b>Verzilverhypotheek:</b> voor senioren, om overwaarde te gebruiken zonder te verhuizen.</li>
-<li><b>Verhuurhypotheek:</b> voor een woning die wordt verhuurd; valt niet onder de regels voor de eigen woning.</li></ul>`,
+<li><b>Verhuurhypotheek:</b> voor een woning die wordt verhuurd; valt niet onder de regels voor de eigen woning.</li></ul>
+<h3>Voorbeeld uit de praktijk: een hypotheek in leningdelen</h3>
+<div class="vb"><b>Casus:</b> Fatima koopt een woning van € 400.000 en leent € 360.000. De LTV is 360.000 / 400.000 = 90%. Ze kiest:
+<ul><li>leningdeel 1: € 300.000 annuïtair, 20 jaar rentevast;</li>
+<li>leningdeel 2: € 60.000 lineair, 10 jaar rentevast.</li></ul>
+Beide delen moeten fiscaal aan de aflossingseis voldoen. De rente-opslag hangt af van de LTV: als ze na een paar jaar door aflossing en waardestijging onder de 80% komt, kan ze bij veel geldverstrekkers een lagere opslag krijgen (risicoklasse-aanpassing).</div>
+<h3>Annuïtair of lineair: het verschil in de eerste maand</h3>
+<div class="tabel"><table><tr><th>€ 300.000, 30 jaar, 4,0%</th><th>Eerste bruto maandlast</th><th>Daarna</th></tr>
+<tr><td>Annuïtair</td><td>€ 1.432</td><td>Gelijk (bruto)</td></tr>
+<tr><td>Lineair</td><td>€ 1.833</td><td>Dalend</td></tr></table></div>
+<p class="hint">Eigen berekening, bruto, zonder hypotheekrenteaftrek. Lineair is in het begin duurder, maar over de hele looptijd betaal je minder rente.</p>
+<h3>Verdieping: rentevormen</h3>
+<ul><li><b>Vaste rente:</b> zekerheid voor de gekozen periode; bij langere periodes meestal een hogere rente.</li>
+<li><b>Variabele rente:</b> beweegt mee met de markt; vaak lager, maar met risico op stijging.</li>
+<li><b>Rentebedenktijd:</b> na afloop van de periode kan de klant kiezen, of de rente daalt mee in de offerteperiode. Voorwaarden verschillen per geldverstrekker.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Vergeten dat de rente-opslag verandert als de LTV daalt; klanten hoeven dat soms zelf aan te vragen.</li>
+<li>Annuïtair en lineair verwarren in de bruto/netto-uitleg aan de klant.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Past onze organisatie de risico-opslag automatisch aan, of moet de klant het aanvragen?</li>
+<li>Welke rentevaste periodes worden bij ons het meest gekozen, en waarom?</li></ol>`,
   begrippen:[["Leningdeel","Deel van de hypotheek met eigen aflosvorm en rente."],["LTV","Loan to value: lening gedeeld door marktwaarde."],["Risico-opslag","Renteverhoging die afhangt van de LTV."],["Rentemiddeling","Boeterente verwerken in een nieuwe, gemiddelde rente."],["Meeneemregeling","Bestaande lening en rente meenemen naar een nieuwe woning."]],
   bronnen:[["AFM: hypotheek (consumenten)", "https://www.afm.nl/nl-nl/consumenten/themas/producten/hypotheek"], ["Tijdelijke regeling hypothecair krediet", "https://wetten.overheid.nl/BWBR0032503"]],
   check:{ v:"Wat gebeurt er meestal met de rente als de verhouding lening/woningwaarde (LTV) daalt?", o:["De rente stijgt","De rente kan dalen omdat het risico voor de geldverstrekker lager is","De rente blijft altijd gelijk","De hypotheek moet worden afgelost"], g:1, u:"Een lagere LTV betekent een lagere risicoklasse en dus vaak een lagere rente." } },
 
-{ id:"hypotheekvormen", titel:"Aflosvormen en fiscale regels", min:14,
+{ id:"hypotheekvormen", titel:"Aflosvormen en fiscale regels", min:24,
   doelen:["annuïteit, lineair en aflossingsvrij vergelijken","de fiscale aflossingseis sinds 2013 uitleggen","de oudere kapitaalverzekeringsvormen herkennen"],
   html:`<p>De hypotheekvorm bepaalt hoe de lening wordt afgelost. Sinds 2013 hangt de fiscale aftrek van de rente direct samen met de vorm.</p>
 <h3>De huidige vormen</h3>
@@ -172,12 +266,33 @@ const OPL_BHM_MODULES = [
 <li><b>Beleggingshypotheek</b> en <b>levenhypotheek:</b> opbouw via beleggingen; het eindkapitaal is onzeker.</li></ul>
 <p>Deze vormen worden niet meer nieuw verkocht voor de eigen woning, maar zitten nog veel in bestaande portefeuilles. Ze vragen goede nazorg, onder meer vanwege de beleggingsverzekeringen-problematiek.</p>
 <div class="afm"><b>Let op:</b> fiscale cijfers wijzigen jaarlijks. Het aftrektarief 2027 is een voorstel; controleer de actuele cijfers op belastingdienst.nl voordat je ze aan klanten noemt.</div>
+<h3>Voorbeeld uit de praktijk: bruto en netto</h3>
+<div class="tabel"><table><tr><th>Annuïteit € 300.000, 30 jaar, 4,0%, WOZ € 400.000</th><th>Jaar 1</th></tr>
+<tr><td>Betaalde rente</td><td>circa € 11.900</td></tr>
+<tr><td>Eigenwoningforfait (0,35% van de WOZ)</td><td>€ 1.400</td></tr>
+<tr><td>Aftrekbaar saldo</td><td>circa € 10.500</td></tr>
+<tr><td>Belastingvoordeel tegen 37,56% (2026)</td><td>circa € 3.945 per jaar, € 329 per maand</td></tr>
+<tr><td>Bruto maandlast</td><td>€ 1.432</td></tr>
+<tr><td>Netto maandlast (indicatief)</td><td>circa € 1.103</td></tr></table></div>
+<p class="hint">Eigen, vereenvoudigde berekening. Het voordeel daalt elk jaar, omdat het rentedeel van de annuïteit daalt. Het percentage voor 2027 is nog een voorstel uit het Belastingplan.</p>
+<h3>Verdieping: wanneer is de rente aftrekbaar</h3>
+<ul><li>De lening is gebruikt voor aankoop, verbouwing of onderhoud van de eigen woning (eigenwoningschuld).</li>
+<li>De lening wordt minimaal annuïtair in 30 jaar afgelost (voor leningen vanaf 2013).</li>
+<li>De aftrek geldt maximaal 30 jaar.</li>
+<li>Bij overwaarde die wordt meegenomen naar een nieuwe woning (bijleenregeling) is alleen het deel boven de meegenomen overwaarde aftrekbaar.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>De bijleenregeling vergeten bij een verhuizing: de klant denkt dat de hele nieuwe lening aftrekbaar is.</li>
+<li>Bruto en netto door elkaar gebruiken in klantcommunicatie.</li>
+<li>Bij oversluiten een oude aflossingsvrije lening verhogen zonder te checken of het overgangsrecht blijft gelden.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe leggen wij de netto maandlast uit aan klanten, en met welk tarief rekenen we?</li>
+<li>Hoe controleren we bij verhuizing of de bijleenregeling goed is toegepast?</li></ol>
 <p class="bron">Bronnen: Belastingdienst, rijksoverheid.nl (Belastingplan 2027), Regeling hypothecair krediet.</p>`,
   begrippen:[["Annuïteitenhypotheek","Gelijke bruto maandlast; rente daalt en aflossing stijgt."],["Lineaire hypotheek","Gelijke aflossing per maand; lasten dalen."],["Aflossingsvrij","Geen aflossing tijdens de looptijd; aan het einde volledige schuld."],["Aflossingseis","Fiscale voorwaarde: minstens annuïtair aflossen in 30 jaar.","https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/koopwoning"],["Overgangsrecht","Oude leningen van vóór 2013 houden onder voorwaarden renteaftrek.","https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/koopwoning"]],
   bronnen:[["Belastingdienst: koopwoning", "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/koopwoning"], ["AFM: hypotheek (consumenten)", "https://www.afm.nl/nl-nl/consumenten/themas/producten/hypotheek"]],
   check:{ v:"Welke hypotheekvorm heeft de laagste totale rentekosten bij gelijke rente en looptijd?", o:["Aflossingsvrij","Annuïteit","Lineair","Ze zijn allemaal gelijk"], g:2, u:"Bij lineair los je vanaf het begin het meeste af, waardoor de schuld en dus de rente sneller daalt." } },
 
-{ id:"bankgarantie", titel:"Kopen vóór verkopen: bankgarantie en overbrugging", min:10,
+{ id:"bankgarantie", titel:"Kopen vóór verkopen: bankgarantie en overbrugging", min:20,
   doelen:["uitleggen waarom een bankgarantie nodig is bij aankoop","beschrijven hoe een overbruggingshypotheek werkt","de risico's van dubbele lasten benoemen"],
   html:`<h3>Bankgarantie</h3>
 <p>Na het tekenen van de koopovereenkomst vraagt de verkoper zekerheid dat de koper zijn verplichtingen nakomt. In de standaardkoopakte is dat meestal een <b>waarborgsom van 10% van de koopsom</b>, te storten bij de notaris. De meeste kopers hebben dat geld niet liquide en kiezen voor een <b>bankgarantie</b>: een geldverstrekker garandeert dat het bedrag wordt betaald als de koper in gebreke blijft.</p>
@@ -195,11 +310,24 @@ const OPL_BHM_MODULES = [
 <h3>Risico's</h3>
 <p>Wordt de oude woning later of voor minder verkocht dan gedacht, dan lopen de dubbele lasten op of blijft er een tekort over. Een goed advies rekent daarom een scenario door met een lagere verkoopprijs en een langere verkooptijd.</p>
 <div class="afm"><b>Zorgplicht:</b> leg het risico van dubbele lasten en een lagere verkoopopbrengst uit en leg vast hoe de klant dat kan opvangen.</div>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> Ahmed en Eva kopen een woning van € 450.000 en hebben hun oude woning nog niet verkocht. De waarborgsom is 10%: € 45.000. Ze kiezen een bankgarantie in plaats van contant geld; de kosten zijn eenmalig en verschillen per aanbieder (op aanvraag). Hun oude woning is € 400.000 waard en heeft nog € 200.000 hypotheek. De overwaarde is € 200.000. Als de geldverstrekker 90% van de overwaarde wil overbruggen (marktpraktijk, verschilt per verstrekker), is dat maximaal € 180.000. Zolang de oude woning niet is verkocht, betalen ze rente over de oude hypotheek, de overbrugging en de nieuwe hypotheek.</div>
+<h3>Verdieping: de lasten tijdens de overbrugging</h3>
+<ul><li>Bij de beoordeling kijkt de geldverstrekker of de klant de dubbele lasten een bepaalde tijd kan dragen, vaak met hulp van eigen geld of een buffer.</li>
+<li>Verkoopt de oude woning lager dan verwacht, dan blijft er minder over om de overbrugging af te lossen. Soms moet de klant dat aanvullen met eigen geld.</li>
+<li>Een getekende verkoopovereenkomst van de oude woning zonder voorbehouden geeft meer zekerheid dan een taxatie alleen.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Een te optimistische verkoopprijs van de oude woning aannemen.</li>
+<li>De looptijd van de overbrugging te kort kiezen.</li>
+<li>Vergeten dat de bankgarantie op tijd bij de notaris moet zijn (de termijn staat in de koopovereenkomst).</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe toetsen wij of een klant dubbele lasten kan dragen?</li>
+<li>Wat gebeurt er bij ons als de oude woning na de looptijd van de overbrugging nog niet is verkocht?</li></ol>
 <p class="bron">Percentages en termijnen verschillen per geldverstrekker; controleer altijd het acceptatiebeleid.</p>`,
   begrippen:[["Waarborgsom","Zekerheid voor de verkoper, meestal 10% van de koopsom."],["Bankgarantie","Garantie van een geldverstrekker in plaats van een waarborgsom in contanten."],["Overbruggingshypotheek","Tijdelijke lening op de overwaarde van de oude woning."],["Dubbele lasten","Periode waarin de klant voor twee woningen betaalt."]],
   check:{ v:"Waarvoor dient een overbruggingshypotheek?", o:["Om een verbouwing te betalen","Om de overwaarde van de oude, nog niet verkochte woning tijdelijk te gebruiken voor de nieuwe woning","Om de boeterente te betalen","Om een restschuld af te lossen"], g:1, u:"De overbrugging maakt de overwaarde van de oude woning beschikbaar tot die is verkocht." } },
 
-{ id:"boeterente", titel:"Eerder aflossen: de vergoeding (boeterente)", min:12,
+{ id:"boeterente", titel:"Eerder aflossen: de vergoeding (boeterente)", min:22,
   doelen:["uitleggen waarom een geldverstrekker een vergoeding mag vragen","de rekenmethode in grote lijnen beschrijven","de situaties noemen waarin geen vergoeding geldt"],
   html:`<p>Een klant die een rentevaste lening eerder aflost dan afgesproken, kan een <b>vergoeding voor vervroegde aflossing</b> moeten betalen: in de volksmond <b>boeterente</b>. De geldverstrekker heeft het geld voor de hele rentevaste periode tegen een vaste rente gefinancierd. Is de marktrente intussen gedaald, dan lijdt hij verlies als hij het geld opnieuw moet uitlenen.</p>
 <h3>Wettelijke regels</h3>
@@ -222,12 +350,26 @@ const OPL_BHM_MODULES = [
 <h3>Rentemiddeling</h3>
 <p>In plaats van de vergoeding in één keer te betalen, kan de klant soms kiezen voor rentemiddeling: de vergoeding wordt verwerkt in een nieuwe, gemiddelde rente.</p>
 <div class="afm"><b>AFM-aandacht:</b> uit onderzoek van de AFM (2018) bleek dat in 21% van de dossiers een te hoge vergoeding werd berekend. Controleer daarom altijd de berekening en de vergelijkingsrente.</div>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus (vereenvoudigd):</b> Joost heeft € 300.000 tegen 4,0% met nog 8 jaar rentevast. Hij wil oversluiten. De vergelijkingsrente voor de resterende periode is 3,0%. Hij mag 10% per jaar boetevrij aflossen, dus de vergoeding wordt berekend over € 270.000. Het renteverschil is 1% × € 270.000 = € 2.700 per jaar. Contant gemaakt over 8 jaar tegen 3% is dat ongeveer € 19.000. Elke geldverstrekker heeft eigen rekenregels binnen art. 81c Bgfo; de uitkomst kan daarom per verstrekker verschillen.</div>
+<h3>Verdieping: wat een klant kan doen</h3>
+<ul><li><b>Eerst boetevrij aflossen:</b> gebruik de boetevrije ruimte (vaak per kalenderjaar) voordat je de rest aflost.</li>
+<li><b>Wachten tot de renteherziening:</b> op de renteherzieningsdatum is aflossen vrijwel altijd zonder vergoeding.</li>
+<li><b>Rentemiddeling:</b> de vergoeding wordt verwerkt in een nieuwe, gemiddelde rente. Dat voelt goedkoper, maar kan over de looptijd duurder uitvallen.</li>
+<li><b>Verhuizen:</b> bij verkoop van de woning is aflossen bij veel verstrekkers zonder vergoeding.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Een vergoeding noemen als “boete”: juridisch is het een vergoeding voor het financiële nadeel van de verstrekker.</li>
+<li>De klant niet wijzen op de boetevrije ruimte of de herzieningsdatum.</li>
+<li>Een indicatie geven zonder vermelding dat de definitieve berekening van de verstrekker komt.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe geven wij klanten een indicatie van de vergoeding, en hoe lang is die geldig?</li>
+<li>Hoe leggen we rentemiddeling uit zonder het mooier voor te stellen dan het is?</li></ol>
 <p class="bron">Bronnen: art. 81c Bgfo, AFM-leidraad vergoeding vervroegde aflossing (2017), AFM-sectorbrief (18 april 2023).</p>`,
   begrippen:[["Vergoeding vervroegde aflossing","Compensatie voor het renteverlies van de geldverstrekker; in de volksmond boeterente.","https://wetten.overheid.nl/BWBR0020421"],["Boetevrij aflossen","Deel dat jaarlijks zonder vergoeding mag worden afgelost."],["Contante waarde","Huidige waarde van toekomstige bedragen."],["Vergelijkingsrente","Rente waarmee het renteverschil wordt berekend."]],
   bronnen:[["Bgfo (art. 81c, vergoeding vervroegde aflossing)", "https://wetten.overheid.nl/BWBR0020421"], ["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Een klant heeft 4,5% rente vast en de actuele vergelijkbare rente is 5,0%. Hij lost vervroegd af. Wat geldt voor de vergoeding?", o:["Hij betaalt een hoge vergoeding","Er is geen financieel nadeel voor de geldverstrekker, dus geen vergoeding","Hij betaalt altijd 1%","Hij betaalt de rente voor de hele looptijd"], g:1, u:"De vergoeding mag niet hoger zijn dan het financiële nadeel. Is de actuele rente hoger dan de contractrente, dan is er geen nadeel." } },
 
-{ id:"nhg", titel:"Zekerheid met Nationale Hypotheek Garantie", min:12,
+{ id:"nhg", titel:"Zekerheid met Nationale Hypotheek Garantie", min:22,
   doelen:["uitleggen wat Nationale Hypotheek Garantie is en hoe de borgstelling werkt","de belangrijkste voorwaarden en de kostengrens noemen","beschrijven wat er gebeurt bij een restschuld"],
   html:`<p>Nationale Hypotheek Garantie (NHG) is een borgstelling voor hypotheken op de eigen woning. Kan een klant door een oorzaak buiten zijn schuld (werkloosheid, scheiding, arbeidsongeschiktheid, overlijden partner) zijn woning niet houden en blijft er na verkoop een restschuld over, dan betaalt NHG die onder voorwaarden aan de geldverstrekker. Voor de geldverstrekker is het risico daardoor kleiner, en dat ziet de klant meestal terug in een lagere rente.</p>
 <h3>Wie zit erachter</h3>
@@ -246,12 +388,27 @@ const OPL_BHM_MODULES = [
 <p>Na een gedwongen verkoop betaalt NHG het verlies aan de geldverstrekker en krijgt zelf een vordering op de klant. Die vordering wordt kwijtgescholden als de klant te goeder trouw is en volledig heeft meegewerkt aan een zo hoog mogelijke opbrengst. Heeft de klant inkomen of vermogen, dan betaalt hij mee. De dekking van NHG daalt in 30 jaar mee met een annuïtaire aflossing.</p>
 <h3>Marktaandeel</h3>
 <p>Binnen de kostengrens kreeg 85,8% van de particuliere aankopen van bestaande woningen in 2025 NHG. Volgens NHG's eigen klantonderzoek is de rentekorting de belangrijkste reden om voor NHG te kiezen.</p>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> Sophie (29) koopt in 2027 een woning van € 420.000 en leent € 400.000 met NHG. De borgtochtprovisie is 0,4% van € 400.000 = € 1.600, eenmalig. Die kosten zijn fiscaal aftrekbaar als financieringskosten. Met NHG krijgt ze bij de meeste geldverstrekkers een lagere rente dan zonder. Als ze later door werkloosheid of scheiding haar woning met verlies moet verkopen, kan NHG de restschuld onder voorwaarden overnemen.</div>
+<h3>Verdieping: wanneer NHG niet uitkeert</h3>
+<ul><li>Als de klant niet aan de voorwaarden heeft voldaan, bijvoorbeeld onjuiste informatie bij de aanvraag.</li>
+<li>Als de geldverstrekker zich niet aan de normen heeft gehouden, kan NHG het verlies (gedeeltelijk) weigeren.</li>
+<li>Als de restschuld is ontstaan door verwijtbaar handelen van de klant.</li>
+<li>Bij het buiten de NHG-normen verhogen van de lening.</li></ul>
+<p>Daarom is het voor iedereen in de keten belangrijk om de NHG-normen precies te volgen: een kleine fout bij de aanvraag kan jaren later het verschil maken tussen kwijtschelding en een restschuld voor de klant.</p>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Vergeten dat de kostengrens de hele hypotheek betreft, inclusief eventuele energiebesparende maatregelen tot de hogere grens.</li>
+<li>Een BKR-codering niet toetsen aan de NHG-normen (zie de module over het BKR).</li>
+<li>Klanten beloven dat NHG “altijd” de restschuld overneemt.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe controleren wij of een aanvraag aan alle NHG-normen voldoet?</li>
+<li>Wat is ons rentevoordeel voor NHG, en hoe leggen we dat uit aan de klant?</li></ol>
 <p class="bron">Bronnen: NHG Voorwaarden &amp; Normen 2026, NHG Jaarverslag 2025, Kamerbrief NHG 2027 (1 oktober 2026).</p>`,
   begrippen:[["NHG","Nationale Hypotheek Garantie: borgstelling door de Stichting WEW.","https://www.nhg.nl/"],["Stichting WEW","Stichting Waarborgfonds Eigen Woningen, uitvoerder van NHG.","https://www.nhg.nl/"],["Kostengrens","Maximaal bedrag van de hypotheek waarvoor NHG mogelijk is.","https://www.nhg.nl/voorwaarden-normen/"],["Borgtochtprovisie","Eenmalige vergoeding voor NHG, als percentage van de lening.","https://www.nhg.nl/voorwaarden-normen/"],["Achtervang","Rijk en gemeenten springen bij als het fonds tekort zou schieten."]],
   bronnen:[["NHG", "https://www.nhg.nl/"], ["NHG: voorwaarden en normen", "https://www.nhg.nl/voorwaarden-normen/"]],
   check:{ v:"Wat betekent NHG voor de geldverstrekker?", o:["Een hogere rente","Zekerheid dat een eventueel verlies bij gedwongen verkoop (onder voorwaarden) wordt vergoed","Geen toetsing van het inkomen","Vrijstelling van het BKR"], g:1, u:"NHG staat borg richting de geldverstrekker. Daardoor is het risico lager en is de rente meestal lager." } },
 
-{ id:"bkr", titel:"Kredietregistratie: wat het BKR vastlegt", min:14,
+{ id:"bkr", titel:"Kredietregistratie: wat het BKR vastlegt", min:24,
   doelen:["uitleggen wat het BKR registreert en waarom","de contractsoorten en coderingen A, H en 1 tot en met 5 lezen","de invloed van een codering op de verstrekking (met en zonder NHG) inschatten"],
   html:`<p>Het <b>BKR</b> (Stichting Bureau Krediet Registratie, Tiel) beheert het <b>Centraal Krediet Informatiesysteem (CKI)</b>. Kredietgevers melden daarin leningen en betalingsproblemen, en raadplegen het voordat ze krediet verlenen. Doel: overkreditering voorkomen en consumenten beschermen.</p>
 <h3>Wat staat erin over hypotheken</h3>
@@ -299,12 +456,23 @@ const OPL_BHM_MODULES = [
 <tr><td>Registratie verwijderd door verloop van de bewaartermijn</td><td>Ja</td></tr></table></div>
 <p><b>Zonder NHG</b> bepaalt elke geldverstrekker zijn eigen beleid. In de praktijk vragen ze bij elke codering om een verklaring en bewijsstukken. Een herstelde achterstand (AH) is vaak bespreekbaar; een niet-herstelde achterstand of een opeising of afboeking (2, 3) leidt meestal tot afwijzing. Zo'n beleid is niet openbaar en verschilt per verstrekker: controleer het altijd in het actuele acceptatiebeleid.</p>
 <div class="afm"><b>Let op:</b> consumenten kunnen hun eigen gegevens gratis inzien via het BKR. De Wet stelsel kredietregistratie, die het BKR op termijn vervangt door een wettelijk register, is nog niet in werking.</div>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> bij de toets van Daan staat een doorlopend krediet (RK) met een limiet van € 5.000 en een A-codering uit 2023 met een H erachter. Wat betekent dit?
+<ul><li>Het doorlopend krediet telt mee als maandlast, ook als Daan het niet gebruikt. Wordt het afgelost én opgezegd vóór het passeren, dan kan het buiten de toets blijven (afhankelijk van het beleid).</li>
+<li>De A met H betekent: er was een achterstand, die is hersteld. Bij NHG is dat onder voorwaarden toegestaan. Zonder NHG vraagt de geldverstrekker meestal een verklaring en bewijs.</li></ul></div>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Een klant vragen naar BKR-registraties zonder uit te leggen waarom; klanten schrikken van het woord.</li>
+<li>Een vervallen registratie (na 5 jaar) toch meewegen.</li>
+<li>Denken dat een DUO-schuld in het BKR staat.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Welke uitleg geven wij aan een klant met een codering?</li>
+<li>Wat doen we als een klant zegt dat een registratie onterecht is? (Tip: de klant kan dat zelf bij de kredietgever en het BKR aankaarten.)</li></ol>
 <p class="bron">Bronnen: BKR, Algemeen Reglement CKI (in werking per 20 november 2026, art. 12-15); NHG Voorwaarden &amp; Normen 2026-1 (C.3.4).</p>`,
   begrippen:[["BKR","Stichting Bureau Krediet Registratie in Tiel.","https://www.bkr.nl/"],["CKI","Centraal Krediet Informatiesysteem met krediet- en achterstandsregistraties.","https://www.bkr.nl/"],["Bijzonderheidscodering","Registratie van een betalingsachterstand of probleem bij een krediet."],["Toetsing","Raadpleging van het CKI door een kredietgever voordat hij krediet verleent."],["A-codering","Achterstandsmelding; bij een hypotheek op de eigen woning na 3 volledige maandtermijnen.","https://www.bkr.nl/"],["H-codering","Herstelmelding: de achterstand is ingelopen."],["Finale kwijting","NHG scheldt een restschuld kwijt na gedwongen verkoop, waardoor een nieuwe start mogelijk wordt.","https://www.nhg.nl/voorwaarden-normen/"]],
   bronnen:[["BKR", "https://www.bkr.nl/"], ["BKR: Algemeen Reglement CKI per 20 november 2026 (pdf)", "https://www.bkr.nl/media/sq5frrla/bkr_algemeen-reglement-cki-per-20-november-2026.pdf"], ["NHG: Voorwaarden & Normen 2026 (pdf, C.3.4)", "https://www.nhg.nl/media/gtaickpv/vn-nhg-2026.pdf"], ["NHG: voorwaarden en normen (BKR-registraties)", "https://www.nhg.nl/voorwaarden-normen/"], ["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Waarom toetst een geldverstrekker bij het BKR?", o:["Om de waarde van de woning te bepalen","Om lopende kredieten en betalingsachterstanden mee te nemen in de beoordeling","Om de rente vast te stellen","Om de notaris te kiezen"], g:1, u:"Lopende kredieten verlagen de leencapaciteit en achterstanden zeggen iets over het betaalgedrag; beide horen bij verantwoorde kredietverlening." } },
 
-{ id:"klantreis", titel:"Van eerste gesprek tot sleuteloverdracht", min:12,
+{ id:"klantreis", titel:"Van eerste gesprek tot sleuteloverdracht", min:22,
   doelen:["de stappen van oriëntatie tot passeren benoemen","per stap aangeven welke documenten en partijen een rol spelen","de wettelijke informatiemomenten voor de klant kennen"],
   html:`<p>De klantreis loopt van de eerste oriëntatie tot jaren na het passeren. Iedere stap kent eigen documenten, partijen en wettelijke eisen.</p>
 <ol class="flow"><li>Oriëntatie</li><li>Kennismaking</li><li>Inventarisatie</li><li>Advies</li><li>Aanvraag en offerte</li><li>Acceptatie</li><li>Notaris en passeren</li><li>Nazorg</li></ol>
@@ -324,12 +492,33 @@ const OPL_BHM_MODULES = [
 <p>De notaris ontvangt de opdracht, maakt de akten op en vraagt het geld op bij de geldverstrekker. Bij het passeren worden eigendom en hypotheek ingeschreven in het Kadaster.</p>
 <h3>8. Nazorg</h3>
 <p>Na het passeren begint het beheer: maandbetalingen, renteherziening, levensgebeurtenissen en periodieke updates. Goede nazorg voorkomt problemen en houdt de klant passend gefinancierd.</p>
-<div class="afm"><b>AFM:</b> de zorgplicht stopt niet bij het passeren. Adviseurs en geldverstrekkers moeten klanten met risico's (bijvoorbeeld aflossingsvrij of een dreigende achterstand) tijdig benaderen.</div>`,
+<div class="afm"><b>AFM:</b> de zorgplicht stopt niet bij het passeren. Adviseurs en geldverstrekkers moeten klanten met risico's (bijvoorbeeld aflossingsvrij of een dreigende achterstand) tijdig benaderen.</div>
+<h3>Voorbeeld uit de praktijk: een aankoop in de tijd</h3>
+<div class="tabel"><table><tr><th>Week</th><th>Wat gebeurt er</th><th>Let op</th></tr>
+<tr><td>0</td><td>Bod geaccepteerd, koopovereenkomst getekend</td><td>Koper heeft 3 dagen wettelijke bedenktijd</td></tr>
+<tr><td>0–1</td><td>Adviesgesprek, aanvraag renteaanbod, taxatie</td><td>Datum financieringsvoorbehoud in de agenda</td></tr>
+<tr><td>1–3</td><td>Aanvraag compleet, toets door de geldverstrekker</td><td>Ontbrekende stukken vertragen alles</td></tr>
+<tr><td>3–4</td><td>Bindend aanbod</td><td>De klant heeft minimaal 14 dagen bedenktijd</td></tr>
+<tr><td>vóór de voorbehouddatum</td><td>Financieringsvoorbehoud vervalt</td><td>Daarna is de koper gebonden, ook zonder financiering</td></tr>
+<tr><td>8–12</td><td>Passeren bij de notaris</td><td>Passeerakkoord en geld op tijd bij de notaris</td></tr></table></div>
+<p class="hint">Indicatieve doorlooptijden; elke aankoop is anders.</p>
+<h3>Verdieping: wat moet de klant weten, wanneer</h3>
+<ul><li>Vóór het advies: dienstverleningsdocument en kosten van het advies.</li>
+<li>Bij het advies: onderbouwing, risico's en alternatieven, vastgelegd in een adviesrapport.</li>
+<li>Bij het aanbod: het ESIS (Europees Standaard Informatieblad) met alle kosten en voorwaarden.</li>
+<li>Na het passeren: jaaroverzicht, informatie over de renteherziening, en nazorg als de situatie verandert.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>De datum van het financieringsvoorbehoud niet bewaken.</li>
+<li>Pas na het advies naar studieschuld of lopende kredieten vragen.</li>
+<li>Nazorg zien als verkoopmoment in plaats van als zorgplicht.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Op welk moment in de klantreis ontstaan bij ons de meeste vertragingen?</li>
+<li>Hoe bewaken wij de voorbehouddatum en de passeerdatum?</li></ol>`,
   begrippen:[["Klantprofiel","Vastlegging van situatie, doelen, kennis, ervaring en risicobereidheid."],["ESIS","Europees Standaard Informatieblad bij een hypotheekaanbod.","https://www.afm.nl/nl-nl/consumenten/themas/producten/hypotheek"],["Bindend aanbod","Offerte waaraan de geldverstrekker gebonden is; de klant heeft bedenktijd."],["Passeren","Het tekenen van de akten bij de notaris."],["HDN","Standaard voor berichtenverkeer tussen adviseur en geldverstrekker.","https://www.hdn.nl/"]],
   bronnen:[["AFM: hypotheek (consumenten)", "https://www.afm.nl/nl-nl/consumenten/themas/producten/hypotheek"], ["HDN", "https://www.hdn.nl/"], ["Kadaster", "https://www.kadaster.nl/"]],
   check:{ v:"Welk document krijgt de klant bij een bindend hypotheekaanbod volgens Europese regels?", o:["Een BKR-uittreksel","Het ESIS (Europees Standaard Informatieblad)","Een energielabel","Een taxatierapport"], g:1, u:"Het ESIS maakt hypotheekaanbiedingen vergelijkbaar en is verplicht onder de Europese hypotheekrichtlijn." } },
 
-{ id:"midoffice", titel:"Beoordelen en accepteren (mid office)", min:12,
+{ id:"midoffice", titel:"Beoordelen en accepteren (mid office)", min:22,
   doelen:["de taken van de mid office benoemen","uitleggen hoe acceptatie en dossiervorming verlopen","fraudesignalen en controles herkennen"],
   html:`<p>De mid office zit tussen de klant (of adviseur) en het beheer. Zij beoordeelt aanvragen, vormt het dossier en zorgt dat alles klopt voordat de notaris kan passeren.</p>
 <h3>Hoofdtaken</h3>
@@ -346,12 +535,33 @@ const OPL_BHM_MODULES = [
 <p>Signalen zijn bijvoorbeeld een loonstrook die niet past bij de werkgeversverklaring, een opvallend hoge koopsom, recente doorverkoop van het pand of afwijkende rekeningafschriften. Geldverstrekkers delen fraudesignalen via de incidentenregisters en het Externe Verwijzingsregister van de financiële sector.</p>
 <h3>Passeerakkoord en notaris</h3>
 <p>Zijn alle voorwaarden vervuld, dan volgt het passeerakkoord en gaat de opdracht naar de notaris. De mid office bewaakt de termijnen: geldigheid van de offerte, ontbindende voorwaarden in de koopovereenkomst en de passeerdatum.</p>
-<div class="vb"><b>Doorlooptijd:</b> een snelle mid office is een concurrentievoordeel. Ontbrekende stukken zijn de grootste vertragers; een complete aanvraag bespaart dagen.</div>`,
+<div class="vb"><b>Doorlooptijd:</b> een snelle mid office is een concurrentievoordeel. Ontbrekende stukken zijn de grootste vertragers; een complete aanvraag bespaart dagen.</div>
+<h3>Verdieping: stukken per inkomenssituatie</h3>
+<div class="tabel"><table><tr><th>Situatie</th><th>Gebruikelijke stukken</th></tr>
+<tr><td>Loondienst, vast contract</td><td>Werkgeversverklaring of inkomen via digitale bronnen (zoals het UWV-verzekeringsbericht), salarisstrook</td></tr>
+<tr><td>Flexibel inkomen</td><td>Perspectiefverklaring of inkomen over meerdere jaren</td></tr>
+<tr><td>Ondernemer</td><td>Jaarcijfers, aangiften en aanslagen, of een inkomensverklaring van een erkende rekenexpert</td></tr>
+<tr><td>Pensioen</td><td>Pensioenoverzicht, AOW-gegevens</td></tr>
+<tr><td>Altijd</td><td>Identiteitsbewijs, taxatierapport, BKR-toets, bankafschrift voor eigen geld</td></tr></table></div>
+<p class="hint">Het exacte beleid verschilt per geldverstrekker; volg altijd het actuele acceptatiebeleid.</p>
+<h3>Fraudesignalen</h3>
+<ul><li>Lettertypes, uitlijning of bedragen op een salarisstrook die niet kloppen.</li>
+<li>Een werkgever die niet in het handelsregister staat of geen loonheffing afdraagt.</li>
+<li>Bankafschriften waarvan de saldi niet aansluiten.</li>
+<li>Een taxatiewaarde die ver boven vergelijkbare verkopen ligt.</li>
+<li>Haast en druk van de aanvrager om snel akkoord te geven.</li></ul>
+<p>Twijfel je? Volg de interne procedure en meld het. Bij een ongebruikelijke transactie geldt de meldplicht uit de Wwft.</p>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Afwijkingen goedkeuren zonder vastlegging waarom.</li>
+<li>Op basis van gewoonte beoordelen in plaats van op het actuele beleid.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Welk deel van onze dossiers is eerste keer goed, en welke stukken ontbreken het vaakst?</li>
+<li>Wie mag bij ons afwijken van het beleid, en tot welk bedrag?</li></ol>`,
   begrippen:[["Acceptant","Medewerker die de aanvraag beoordeelt en een besluit neemt."],["Passeerakkoord","Akkoord van de geldverstrekker om de akte te laten passeren."],["Validatie","Controle van het taxatierapport door een validatie-instituut."],["Wwft","Wet ter voorkoming van witwassen en financieren van terrorisme.","https://wetten.overheid.nl/BWBR0024282"],["Vier-ogenprincipe","Beslissing door twee personen om fouten en fraude te voorkomen."]],
   bronnen:[["Wwft", "https://wetten.overheid.nl/BWBR0024282"], ["EBA: richtsnoeren LOM", "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"], ["Tijdelijke regeling hypothecair krediet", "https://wetten.overheid.nl/BWBR0032503"]],
   check:{ v:"Wat is GEEN taak van de mid office?", o:["Stukken controleren","Een passeerakkoord geven","De akte inschrijven in het Kadaster","Fraudesignalen onderzoeken"], g:2, u:"Inschrijving in het Kadaster doet de notaris. De mid office controleert, beoordeelt en geeft het passeerakkoord." } },
 
-{ id:"backoffice", titel:"De lening in beheer (back office)", min:10,
+{ id:"backoffice", titel:"De lening in beheer (back office)", min:20,
   doelen:["de taken van de back office na het passeren benoemen","uitleggen wat er gebeurt bij renteherziening en wijzigingen","de rol van de back office in klantcontact en signalering beschrijven"],
   html:`<p>Na het passeren begint het beheer. De back office administreert de lening gedurende de hele looptijd, vaak dertig jaar.</p>
 <h3>Vaste processen</h3>
@@ -366,11 +576,24 @@ const OPL_BHM_MODULES = [
 <p>Bij scheiding, overlijden of verhuizing komen verzoeken binnen om een partner te ontslaan uit de hoofdelijke aansprakelijkheid, de lening over te nemen of mee te verhuizen. Dat is opnieuw een kredietbeoordeling: kan de achterblijvende partner de lening alleen dragen?</p>
 <h3>Signaleren</h3>
 <p>De back office ziet als eerste dat een betaling mislukt of dat een aflossingsvrije lening de einddatum nadert. Goede signalering en tijdig contact voorkomen dat een klant in bijzonder beheer belandt.</p>
-<div class="afm"><b>AFM:</b> geldverstrekkers moeten klanten met een aflossingsvrije hypotheek actief informeren en benaderen, zodat zij tijdig een oplossing vinden voor de aflossing aan het einde van de looptijd.</div>`,
+<div class="afm"><b>AFM:</b> geldverstrekkers moeten klanten met een aflossingsvrije hypotheek actief informeren en benaderen, zodat zij tijdig een oplossing vinden voor de aflossing aan het einde van de looptijd.</div>
+<h3>Voorbeeld uit de praktijk: de renteherziening</h3>
+<div class="vb"><b>Casus:</b> de rentevaste periode van Linda loopt over vier maanden af. De geldverstrekker stuurt een voorstel met de nieuwe rentes per periode. Linda heeft een paar weken om te kiezen. Doet ze niets, dan gaat de lening vaak over op een standaardkeuze (bijvoorbeeld variabel of een vaste periode, afhankelijk van de voorwaarden). Haar maandlast stijgt van € 1.100 naar € 1.350. De backoffice verwerkt de keuze, stuurt een bevestiging en past de incasso aan.</div>
+<h3>Verdieping: wat de backoffice nog meer doet</h3>
+<ul><li><b>Bouwdepot:</b> facturen controleren en uitbetalen, rente over het depot vergoeden, het depot na de looptijd afsluiten.</li>
+<li><b>Ontslag hoofdelijke aansprakelijkheid:</b> bij een scheiding wil de vertrekkende partner van de lening af. De geldverstrekker toetst of de achterblijvende partner de lening alleen kan dragen.</li>
+<li><b>Verhuizen met meeneemregeling:</b> de bestaande lening en rente meenemen naar een nieuwe woning.</li>
+<li><b>Jaaroverzicht en renseignering:</b> gegevens over schuld en betaalde rente doorgeven aan de Belastingdienst voor de vooraf ingevulde aangifte.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>De klant te laat informeren over de renteherziening.</li>
+<li>Bij een ontslag uit de hoofdelijke aansprakelijkheid alleen naar het inkomen kijken en niet naar de betaalbaarheid op langere termijn.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoeveel maanden van tevoren informeren wij klanten over de renteherziening?</li>
+<li>Welke wijzigingen kosten ons de meeste tijd, en waarom?</li></ol>`,
   begrippen:[["Renteherziening","Nieuwe rente aan het einde van de rentevaste periode."],["Bouwdepot","Deel van de lening dat wordt vastgehouden voor verbouwing of nieuwbouw."],["Hoofdelijke aansprakelijkheid","Elke schuldenaar is voor het hele bedrag aansprakelijk."],["Renseignering","Verplichte gegevensverstrekking aan de Belastingdienst."]],
   check:{ v:"Een klant wil na een scheiding de hypotheek alleen voortzetten. Wat moet de geldverstrekker doen?", o:["Direct akkoord geven","Opnieuw beoordelen of de klant de lening alleen kan dragen","De lening opzeggen","Niets, het is een notariszaak"], g:1, u:"Ontslag uit hoofdelijke aansprakelijkheid is een nieuwe kredietbeslissing: de achterblijvende partner moet de lening zelf kunnen dragen." } },
 
-{ id:"bijzonderbeheer", titel:"Als betalen niet meer lukt", min:12,
+{ id:"bijzonderbeheer", titel:"Als betalen niet meer lukt", min:22,
   doelen:["uitleggen wanneer een klant in bijzonder beheer komt","de stappen van vroegsignalering tot executie beschrijven","de rol van NHG en schuldhulp bij betalingsproblemen benoemen"],
   html:`<p>Bijzonder beheer is de afdeling die klanten met (dreigende) betalingsproblemen begeleidt. Het doel is de klant in de woning te houden als dat verantwoord kan, en de schade te beperken als het niet kan.</p>
 <ol class="flow"><li>Vroegsignalering</li><li>Contact en analyse</li><li>Betalingsregeling of oplossing</li><li>Vrijwillige verkoop</li><li>Executie</li><li>Restschuld</li></ol>
@@ -387,12 +610,33 @@ const OPL_BHM_MODULES = [
 <p>Is de opbrengst lager dan de lening, dan blijft een restschuld over. Bij een hypotheek met NHG kan het fonds het verlies aan de geldverstrekker vergoeden; de klant kan onder voorwaarden kwijtschelding krijgen als hem niets te verwijten valt. Zonder NHG blijft de restschuld bestaan en volgt een betalingsregeling.</p>
 <h3>BKR</h3>
 <p>Een betalingsachterstand op een hypotheek kan leiden tot een bijzonderheidscodering bij het BKR (zie module Kredietregistratie). Dat heeft gevolgen voor toekomstige kredieten.</p>
-<div class="afm"><b>Zorgvuldigheid:</b> geldverstrekkers moeten klanten met betalingsachterstanden zorgvuldig behandelen: tijdig contact, maatwerk en passende oplossingen. De NVB heeft hiervoor ook afspraken gemaakt in de Gedragscode Hypothecaire Financieringen.</div>`,
+<div class="afm"><b>Zorgvuldigheid:</b> geldverstrekkers moeten klanten met betalingsachterstanden zorgvuldig behandelen: tijdig contact, maatwerk en passende oplossingen. De NVB heeft hiervoor ook afspraken gemaakt in de Gedragscode Hypothecaire Financieringen.</div>
+<h3>Voorbeeld uit de praktijk: een tijdlijn</h3>
+<div class="tabel"><table><tr><th>Moment</th><th>Wat gebeurt er</th></tr>
+<tr><td>Eerste gemiste termijn</td><td>Herinnering en zo snel mogelijk persoonlijk contact</td></tr>
+<tr><td>Tweede termijn</td><td>Gesprek over de oorzaak: tijdelijk of structureel? Budgetcoach of schuldhulp aanbieden</td></tr>
+<tr><td>Derde volledige termijn</td><td>BKR-melding (A) bij een hypotheek op de eigen woning, tenzij er een preventieve regeling (code 5) is</td></tr>
+<tr><td>Geen oplossing</td><td>Afspraken over vrijwillige verkoop; bij NHG overleg met het Waarborgfonds</td></tr>
+<tr><td>Laatste stap</td><td>Opeising en eventueel executieveiling via de notaris</td></tr></table></div>
+<h3>Rekenvoorbeeld: restschuld</h3>
+<div class="vb"><b>Illustratief:</b> hypotheek € 320.000, verkoopopbrengst € 300.000, verkoopkosten € 6.000. De restschuld is 320.000 − (300.000 − 6.000) = € 26.000. Met NHG en als aan de voorwaarden is voldaan, kan NHG die restschuld overnemen; zonder NHG blijft de klant de schuld verschuldigd en maakt hij een afbetalingsregeling.</div>
+<h3>Verdieping: het gesprek met een klant met betalingsproblemen</h3>
+<ul><li>Luister eerst: wat is er aan de hand, en wat kan de klant zelf?</li>
+<li>Maak een overzicht van inkomen en uitgaven, eventueel met een budgetcoach.</li>
+<li>Zoek een passende oplossing en leg afspraken schriftelijk vast.</li>
+<li>Wijs op hulp: gemeentelijke schuldhulp, het Nibud, en bij NHG de mogelijkheden van het Waarborgfonds.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Te lang wachten met contact.</li>
+<li>Een regeling afspreken die de klant niet kan volhouden.</li>
+<li>Bij NHG vergeten om tijdig toestemming te vragen voordat er verkocht wordt.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe snel na een gemiste termijn nemen wij persoonlijk contact op?</li>
+<li>Welke hulp kunnen we klanten aanbieden voordat het tot een BKR-melding komt?</li></ol>`,
   begrippen:[["Bijzonder beheer","Afdeling voor klanten met betalingsproblemen."],["Betalingsregeling","Afspraak om een achterstand in termijnen in te lopen."],["Onderhandse verkoop","Vrijwillige verkoop op de vrije markt, met medewerking van de geldverstrekker."],["Executie","Gedwongen verkoop via de notaris."],["Restschuld","Bedrag dat overblijft als de opbrengst lager is dan de lening."]],
   bronnen:[["BKR", "https://www.bkr.nl/"], ["NHG", "https://www.nhg.nl/"], ["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Waarom kiest bijzonder beheer bij voorkeur voor onderhandse verkoop in plaats van een veiling?", o:["Omdat een veiling verboden is","Omdat onderhandse verkoop meestal een hogere opbrengst en dus een lagere restschuld geeft","Omdat de klant dan geen hypotheek meer heeft","Omdat NHG dat verplicht stelt"], g:1, u:"Op de vrije markt is de opbrengst doorgaans hoger, waardoor de restschuld en het verlies voor alle partijen kleiner zijn." } },
 
-{ id:"risico", titel:"Welke risico’s loopt een geldverstrekker?", min:12,
+{ id:"risico", titel:"Welke risico’s loopt een geldverstrekker?", min:22,
   doelen:["de belangrijkste risico's van een hypotheekverstrekker benoemen","het three lines-model uitleggen","het verband tussen risico, kapitaal en prijs beschrijven"],
   html:`<p>Een geldverstrekker leent voor dertig jaar geld uit aan particulieren. Daar horen risico's bij die zorgvuldig moeten worden beheerst, omdat het om veel geld en om de woning van mensen gaat.</p>
 <h3>Risicosoorten</h3>
@@ -412,12 +656,29 @@ const OPL_BHM_MODULES = [
 <h3>Risicobereidheid</h3>
 <p>Het bestuur legt in een <b>risk appetite statement</b> vast hoeveel risico de organisatie wil lopen, bijvoorbeeld een maximum aan leningen met een hoge LTV of een maximaal verlies onder stress. Daaruit volgen limieten, acceptatiebeleid en prijzen.</p>
 <h3>Risico, kapitaal en prijs</h3>
-<p>Een bank moet eigen vermogen aanhouden voor haar risico's. Hoe riskanter de lening, hoe meer kapitaal nodig is en hoe hoger de prijs. Daarom zijn hypotheken met NHG of een lage LTV goedkoper.</p>`,
+<p>Een bank moet eigen vermogen aanhouden voor haar risico's. Hoe riskanter de lening, hoe meer kapitaal nodig is en hoe hoger de prijs. Daarom zijn hypotheken met NHG of een lage LTV goedkoper.</p>
+<h3>Voorbeelden per risicosoort</h3>
+<div class="tabel"><table><tr><th>Risico</th><th>Voorbeeld</th><th>Wie merkt het</th></tr>
+<tr><td>Kredietrisico</td><td>Een klant raakt zijn baan kwijt en kan niet meer betalen</td><td>Bijzonder beheer, risk</td></tr>
+<tr><td>Renterisico</td><td>De rente stijgt snel terwijl er veel offertes uitstaan</td><td>Treasury, prijsstelling</td></tr>
+<tr><td>Liquiditeitsrisico</td><td>Spaarders halen massaal geld weg</td><td>Treasury, bestuur</td></tr>
+<tr><td>Operationeel risico</td><td>Een IT-storing legt de acceptatie twee dagen stil</td><td>Iedereen</td></tr>
+<tr><td>Compliancerisico</td><td>Dossiers voldoen niet aan de leennormen</td><td>Compliance, AFM</td></tr>
+<tr><td>Reputatierisico</td><td>Klachten over een slechte renteherziening gaan viraal</td><td>Communicatie, bestuur</td></tr>
+<tr><td>Klimaatrisico</td><td>Overstroming of funderingsschade verlaagt de woningwaarde</td><td>Risk, acceptatie</td></tr></table></div>
+<h3>Verdieping: jij bent de eerste lijn</h3>
+<p>In het three lines-model hoort bijna iedereen in de organisatie bij de eerste lijn. Dat betekent: jij signaleert risico's in je eigen werk, volgt de procedures en meldt incidenten. De tweede lijn (risk en compliance) stelt kaders en controleert, maar kan alleen ingrijpen als ze weet wat er gebeurt.</p>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Incidenten niet melden omdat ze “toch al zijn opgelost”.</li>
+<li>Risico zien als iets van de risk-afdeling.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Welke drie risico's kom jij het vaakst tegen in je werk?</li>
+<li>Hoe meld je bij ons een incident, en wat gebeurt er daarna?</li></ol>`,
   begrippen:[["Three lines-model","Verdeling van risicoverantwoordelijkheid over business, risk/compliance en audit."],["Risk appetite","Hoeveel risico de organisatie bewust wil lopen."],["Stresstest","Doorrekening van een ongunstig scenario om de weerbaarheid te meten."],["Kapitaalbeslag","Eigen vermogen dat een bank voor een lening moet aanhouden."]],
   bronnen:[["EBA", "https://www.eba.europa.eu/"], ["ECB: SREP", "https://www.bankingsupervision.europa.eu/banking/srep/html/index.en.html"], ["DNB", "https://www.dnb.nl/"]],
   check:{ v:"Welke afdeling hoort bij de tweede lijn?", o:["Acceptatie","Interne audit","Risicomanagement en compliance","Verkoop"], g:2, u:"De tweede lijn stelt kaders en houdt toezicht: risicomanagement en compliance." } },
 
-{ id:"acceptatie", titel:"Wie mag hoeveel lenen: normen en acceptatiebeleid", min:12,
+{ id:"acceptatie", titel:"Wie mag hoeveel lenen: normen en acceptatiebeleid", min:22,
   doelen:["de wettelijke leennormen kennen","uitleggen waarom geldverstrekkers strenger of soepeler mogen zijn","onderpand- en klantrisico's in acceptatie herkennen"],
   html:`<p>Acceptatiebeleid bepaalt welke klanten en woningen een geldverstrekker financiert en onder welke voorwaarden. Het bestaat uit twee lagen: de <b>wettelijke leennormen</b> die voor iedereen gelden, en het <b>eigen beleid</b> van de geldverstrekker daarbovenop.</p>
 <h3>Wettelijke leennormen</h3>
@@ -445,12 +706,28 @@ const OPL_BHM_MODULES = [
 <li><b>Fraude:</b> valse loonstroken of opgeblazen taxaties.</li>
 <li><b>Klimaat en fundering:</b> woningen in risicogebieden kunnen in waarde dalen.</li></ul>
 <div class="afm"><b>Verantwoorde kredietverlening:</b> de geldverstrekker moet de kredietwaardigheid onderzoeken en mag geen krediet verlenen dat niet verantwoord is (overkreditering). Afwijken van de leennormen moet goed gemotiveerd en vastgelegd worden.</div>
+<h3>Rekenvoorbeeld: van inkomen naar maximale hypotheek</h3>
+<div class="vb"><b>Illustratief en vereenvoudigd:</b> een alleenstaande met een toetsinkomen van € 60.000. Stel dat de tabel een financieringslastpercentage (woonquote) van 25% geeft. Dan mag € 15.000 per jaar, € 1.250 per maand, naar rente en aflossing. Bij een toetsrente van 5,0% en een annuïteit van 30 jaar hoort daar een maximale hypotheek van ongeveer € 233.000 bij. Een studieschuld of lopend krediet gaat eerst van die € 1.250 af. Daarnaast geldt dat de lening niet hoger mag zijn dan 100% van de woningwaarde (met uitzonderingen voor energiebesparende maatregelen).</div>
+<p class="hint">De echte woonquote hangt af van het inkomen, de toetsrente en de huishoudsituatie (Tijdelijke regeling hypothecair krediet). Gebruik altijd de actuele tabellen of een rekenprogramma.</p>
+<h3>Verdieping: wat telt als inkomen</h3>
+<ul><li>Vast inkomen uit loondienst, inclusief vaste toeslagen.</li>
+<li>Flexibel inkomen via een perspectiefverklaring of gemiddeld over meerdere jaren.</li>
+<li>Ondernemersinkomen over meerdere jaren.</li>
+<li>Bij twee aanvragers: beide inkomens volgens de regels voor tweeverdieners.</li>
+<li>Pensioen en AOW, en bij een leeftijdsgrens het inkomen na pensionering.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Een maandlast van een lopend krediet of studieschuld vergeten.</li>
+<li>Met de werkelijke rente rekenen bij een korte rentevaste periode, waar de toetsrente geldt.</li>
+<li>De energielabelruimte toepassen zonder de voorwaarden te controleren.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe vaak wijken wij af van de leennormen (explain), en hoe leggen we dat vast?</li>
+<li>Welke rekenprogramma's gebruiken we, en wie controleert de uitkomsten?</li></ol>
 <p class="bron">Bronnen: Wijzigingsregeling hypothecair krediet 2027 (Stcrt. 2026, 38415), Nibud Advies hypotheeknormen 2027, AFM.</p>`,
   begrippen:[["Leennormen","Wettelijke maximale lening op basis van inkomen en woningwaarde.","https://wetten.overheid.nl/BWBR0032503"],["Financieringslastpercentage","Deel van het bruto-inkomen dat aan woonlasten mag worden besteed.","https://wetten.overheid.nl/BWBR0032503"],["Toetsrente","Rente waarmee wordt gerekend als de rentevaste periode kort is.","https://wetten.overheid.nl/BWBR0032503"],["Explain","Gemotiveerd afwijken van de normen in specifieke situaties."]],
   bronnen:[["Tijdelijke regeling hypothecair krediet", "https://wetten.overheid.nl/BWBR0032503"], ["Nibud: hogere hypotheek in 2027", "https://www.nibud.nl/nieuws/hogere-hypotheek-in-2027-maar-daarmee-koopwoning-nog-niet-dichterbij/"], ["AFM: hypotheken (sector)", "https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Wat is de maximale LTV voor een nieuwe hypotheek volgens de wettelijke regels (zonder extra's voor energiebesparing)?", o:["80%","90%","100% van de marktwaarde","106%"], g:2, u:"De lening mag maximaal 100% van de marktwaarde zijn; voor energiebesparende maatregelen geldt een aanvullende ruimte." } },
 
-{ id:"nibud", titel:"Het Nibud: rekenmeester achter de leennormen", min:10,
+{ id:"nibud", titel:"Het Nibud: rekenmeester achter de leennormen", min:20,
   doelen:["de rol van het Nibud in de hypotheekketen uitleggen","beschrijven hoe het Nibud-advies doorwerkt in de maximale hypotheek","de uitkomsten van het advies voor 2027 duiden"],
   html:`<p>Het <b>Nibud</b> (Nationaal Instituut voor Budgetvoorlichting) is een onafhankelijke stichting die onderzoek doet naar de huishoudportemonnee. In de hypotheekketen heeft het Nibud een bijzondere rol: het verstrekt zelf geen geld en adviseert geen klanten, maar het rekent jaarlijks voor <b>hoeveel woonlasten een huishouden verantwoord kan dragen</b>.</p>
 <h3>Plaats in de keten</h3>
@@ -471,12 +748,20 @@ const OPL_BHM_MODULES = [
 <li><b>Voor de klant:</b> het Nibud adviseert consumenten daarnaast om niet automatisch het maximum te lenen, maar te kijken naar het eigen uitgavenpatroon.</li>
 <li><b>Voor de geldverstrekker:</b> wie afwijkt van de normen (explain), moet kunnen onderbouwen dat de lasten verantwoord blijven.</li></ul>
 <div class="afm"><b>Let op (compliance):</b> “meer lenen” is geen argument om meer te lenen. Communiceer extra leenruimte nooit als voordeel zonder de betaalbaarheid te benoemen; de AFM toetst reclame en advies op zorgplicht.</div>
+<h3>Voorbeeld uit de praktijk</h3>
+<div class="vb"><b>Casus:</b> een stel met twee inkomens kan volgens de normen € 420.000 lenen. Hun uitgavenpatroon is hoog (twee auto's, kinderopvang). De adviseur rekent met een Nibud-begroting door wat ze per maand overhouden bij een lening van € 420.000 en bij € 370.000, en bespreekt het verschil. Het stel kiest voor € 370.000 en een buffer. Dat gesprek en die keuze worden vastgelegd in het adviesdossier.</div>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>De maximale hypotheek presenteren als advies.</li>
+<li>De Nibud-normen als “streng” afdoen: ze zijn gebaseerd op wat huishoudens echt uitgeven.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Gebruiken wij een begroting in het adviesgesprek, en wanneer?</li>
+<li>Hoe vertellen we klanten dat de leenruimte in 2027 iets hoger is, zonder dat het een reden wordt om meer te lenen?</li></ol>
 <p class="bron">Bronnen: Nibud, nieuwsbericht “Hogere hypotheek in 2027, maar daarmee koopwoning nog niet dichterbij”; InFinance (2 november 2026, secundair); Tijdelijke regeling hypothecair krediet.</p>`,
   begrippen:[["Nibud","Nationaal Instituut voor Budgetvoorlichting: onafhankelijke stichting voor onderzoek en voorlichting over huishoudfinanciën.","https://www.nibud.nl/"],["Woonquote","Ander woord voor financieringslastpercentage: deel van het bruto-inkomen dat aan hypotheeklasten mag worden besteed.","https://wetten.overheid.nl/BWBR0032503"],["Toetsinkomen","Inkomen waarmee de maximale hypotheek wordt berekend."],["Betaalbaarheid","Of een huishouden na de woonlasten genoeg overhoudt voor andere noodzakelijke uitgaven."]],
   bronnen:[["Nibud: hogere hypotheek in 2027, maar daarmee koopwoning nog niet dichterbij","https://www.nibud.nl/nieuws/hogere-hypotheek-in-2027-maar-daarmee-koopwoning-nog-niet-dichterbij/"],["Tijdelijke regeling hypothecair krediet","https://wetten.overheid.nl/BWBR0032503"],["AFM: hypotheken (sector)","https://www.afm.nl/nl-nl/sector/themas/hypotheken"]],
   check:{ v:"Wat is de rol van het Nibud bij de leennormen?", o:["Het Nibud verstrekt hypotheken","Het Nibud adviseert de minister van Financiën jaarlijks over de financieringslastpercentages","Het Nibud houdt toezicht op adviseurs","Het Nibud stelt de hypotheekrente vast"], g:1, u:"Het Nibud rekent uit welk deel van het inkomen verantwoord naar woonlasten kan en adviseert de minister; die tabellen komen in de Tijdelijke regeling hypothecair krediet." } },
 
-{ id:"studieschuld", titel:"Studieschuld: DUO en overige leningen", min:12,
+{ id:"studieschuld", titel:"Studieschuld: DUO en overige leningen", min:22,
   doelen:["uitleggen hoe een DUO-studieschuld meetelt in de maximale hypotheek","het verschil kennen tussen DUO-schuld en andere studieleningen","de klant helpen met de juiste gegevens en verwachtingen"],
   html:`<p>Veel starters hebben een studieschuld. Die schuld staat niet in het BKR, maar telt wel mee in de hypotheektoets. De klant moet hem dus zelf opgeven, en de adviseur moet hem controleren met een overzicht uit Mijn DUO.</p>
 <h3>Zo telt een DUO-schuld mee</h3>
@@ -509,12 +794,19 @@ const OPL_BHM_MODULES = [
 <li>Extra aflossen bij DUO kan de leenruimte vergroten, maar alleen als DUO daarna het maandbedrag opnieuw vaststelt.</li>
 <li>Een studieschuld kan niet in de hypotheek worden meegefinancierd.</li></ul>
 <div class="afm"><b>Let op (compliance):</b> een studieschuld verzwijgen is geen optie: de klant moet hem opgeven en de adviseur moet ernaar vragen. Adviseer een klant ook niet om een aflosvrije periode te kiezen “voor de hypotheek”: die verandert de toets niet. De regels voor andere dan DUO-leningen verschillen per geldverstrekker; controleer altijd het actuele acceptatiebeleid.</div>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Met het lagere draagkrachtbedrag rekenen in plaats van het normale maandbedrag.</li>
+<li>De bruteringsfactor bij de verkeerde toetsrente kiezen.</li>
+<li>Een buitenlandse of private studielening niet uitvragen omdat die niet in het BKR staat.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Vragen wij altijd een actueel overzicht uit Mijn DUO op?</li>
+<li>Hoe leggen we een klant uit dat extra aflossen bij DUO pas helpt na herberekening van het maandbedrag?</li></ol>
 <p class="bron">Bronnen: Tijdelijke regeling hypothecair krediet, art. 3a; Staatscourant 2024, 35962 (factortabel); DUO (rente 2027, terugbetalingsregels); Rijksoverheid.</p>`,
   begrippen:[["Studieschuld","Lening bij DUO voor studiefinanciering; staat niet in het BKR.","https://duo.nl/particulier/studieschuld-terugbetalen/"],["SF35 / SF15","Terugbetaalregels: in 35 jaar of in 15 jaar.","https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp"],["Bruteringsfactor","Factor waarmee het DUO-maandbedrag wordt verhoogd omdat studierente niet aftrekbaar is.","https://zoek.officielebekendmakingen.nl/stcrt-2024-35962.html"],["Draagkrachtregeling","Lager maandbedrag bij een laag inkomen; telt niet mee in de hypotheektoets."],["Aflosvrije periode","Maximaal 60 maanden niet aflossen bij DUO; de rente loopt door.","https://duo.nl/particulier/minder-of-niets-aflossen/aflosvrije-periode.jsp"]],
   bronnen:[["Rijksoverheid: hoe zwaar telt mijn studieschuld mee voor mijn hypotheek?","https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/hoe-zwaar-telt-mijn-studieschuld-mee-voor-mijn-hypotheek"],["DUO: rentepercentages studiefinanciering 2027","https://duo.nl/organisatie/pers/rentepercentages-studiefinanciering-voor-2027-zijn-bekend.jsp"],["DUO: terugbetalingsregels","https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp"],["Staatscourant 2024, 35962 (factortabel)","https://zoek.officielebekendmakingen.nl/stcrt-2024-35962.html"],["Tijdelijke regeling hypothecair krediet","https://wetten.overheid.nl/BWBR0032503"],["BKR","https://www.bkr.nl/"]],
   check:{ v:"Een klant met een DUO-schuld zit in een aflosvrije periode en betaalt nu € 0. Waarmee rekent de geldverstrekker?", o:["Met € 0","Met het maandbedrag dat de klant zonder aflosvrije periode zou betalen, gebruteerd met de factor","Met 0,75% van de oorspronkelijke schuld","De schuld telt niet mee"], g:1, u:"Bij een aflosvrije periode, aanloopfase of draagkrachtkorting rekent de verstrekker met het normale maandbedrag op basis van actuele schuld, rente en resterende looptijd, verhoogd met de bruteringsfactor." } },
 
-{ id:"kredietrisico", titel:"Kredietrisico: als de klant niet terugbetaalt", min:12,
+{ id:"kredietrisico", titel:"Kredietrisico: als de klant niet terugbetaalt", min:22,
   doelen:["de componenten PD, LGD en EAD uitleggen","beschrijven hoe kredietrisico wordt gemeten en beheerst","de rol van LTV en NHG in het verlies bij wanbetaling uitleggen"],
   html:`<p>Kredietrisico is het risico dat een klant zijn verplichtingen niet nakomt en de geldverstrekker daardoor verlies lijdt. Bij hypotheken is dat risico historisch laag in Nederland, omdat Nederlanders hun hypotheek zelden niet betalen en de woning als onderpand dient.</p>
 <h3>Verwacht verlies</h3>
@@ -534,12 +826,26 @@ const OPL_BHM_MODULES = [
 <li>Vroegsignalering en bijzonder beheer.</li>
 <li>Voorzieningen voor verwachte verliezen (IFRS 9) en kapitaal voor onverwachte verliezen.</li></ul>
 <h3>Kapitaal</h3>
-<p>Grote banken berekenen hun kapitaalbeslag met interne modellen (IRB), kleinere met vaste standaardwegingen. Toezichthouders kunnen ondergrenzen opleggen zodat modellen het risico niet te laag inschatten. DNB had van januari 2022 tot 30 november 2026 een minimale risicoweging voor hypotheken; die maatregel is niet verlengd. Vanaf 2025 geldt daarnaast de output floor uit CRR III: interne modellen mogen het kapitaal niet onder een stijgend percentage van de standaardbenadering laten uitkomen.</p>`,
+<p>Grote banken berekenen hun kapitaalbeslag met interne modellen (IRB), kleinere met vaste standaardwegingen. Toezichthouders kunnen ondergrenzen opleggen zodat modellen het risico niet te laag inschatten. DNB had van januari 2022 tot 30 november 2026 een minimale risicoweging voor hypotheken; die maatregel is niet verlengd. Vanaf 2025 geldt daarnaast de output floor uit CRR III: interne modellen mogen het kapitaal niet onder een stijgend percentage van de standaardbenadering laten uitkomen.</p>
+<h3>Rekenvoorbeeld</h3>
+<div class="vb"><b>Illustratief:</b> een lening van € 300.000 (EAD) met een kans op wanbetaling van 0,5% per jaar (PD) en een verlies bij wanbetaling van 10% (LGD) heeft een verwacht verlies van 0,005 × 0,10 × € 300.000 = € 150 per jaar. Dat lijkt weinig, maar bij een portefeuille van 10.000 leningen is dat € 1,5 mln per jaar. En in een crisis kunnen PD en LGD allebei tegelijk stijgen.</div>
+<h3>Verdieping: wat de kans op problemen vergroot</h3>
+<ul><li>Een hoge lening ten opzichte van inkomen en woningwaarde.</li>
+<li>Een flexibel of onzeker inkomen.</li>
+<li>Een renteherziening met een grote stijging.</li>
+<li>Levensgebeurtenissen zoals scheiding, ziekte of pensionering.</li>
+<li>Een aflossingsvrije lening die afloopt zonder plan voor de aflossing.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Alleen naar het verleden kijken: weinig verlies in goede jaren zegt weinig over slechte jaren.</li>
+<li>De waarde van het onderpand te optimistisch inschatten.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Welke signalen van betalingsproblemen zie jij als eerste?</li>
+<li>Hoe benaderen wij klanten met een aflossingsvrije lening die de komende jaren afloopt?</li></ol>`,
   begrippen:[["PD","Kans op wanbetaling (probability of default)."],["LGD","Verliespercentage bij wanbetaling (loss given default)."],["EAD","Openstaande schuld bij wanbetaling (exposure at default)."],["IFRS 9","Verslaggevingsstandaard voor voorzieningen op verwachte kredietverliezen."],["IRB","Interne modellen voor kapitaalberekening (internal ratings based).","https://eur-lex.europa.eu/eli/reg/2013/575/oj"]],
   bronnen:[["EBA: richtsnoeren LOM", "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring"], ["CRR (kapitaalvereisten)", "https://eur-lex.europa.eu/eli/reg/2013/575/oj"], ["NHG", "https://www.nhg.nl/"]],
   check:{ v:"Welke factor verlaagt vooral de LGD voor de geldverstrekker?", o:["Een hogere rente","Een lage LTV of NHG","Een langere looptijd","Een variabele rente"], g:1, u:"Bij een lage LTV dekt de woning de schuld ruim, en bij NHG vergoedt het fonds het verlies onder voorwaarden." } },
 
-{ id:"renterisico", titel:"Renterisico: als de markt beweegt", min:12,
+{ id:"renterisico", titel:"Renterisico: als de markt beweegt", min:22,
   doelen:["uitleggen waar renterisico ontstaat","de rol van swaps en pijplijnrisico beschrijven","het verband met vervroegde aflossing en boeterente leggen"],
   html:`<p>Een geldverstrekker leent uit met een vaste rente voor bijvoorbeeld tien of twintig jaar, maar financiert zich met geld dat korter of anders rentedragend is. Verandert de marktrente, dan verandert de marge. Dat is <b>renterisico</b>.</p>
 <h3>Bronnen van renterisico</h3>
@@ -554,13 +860,25 @@ const OPL_BHM_MODULES = [
 <li><b>Matchende financiering:</b> covered bonds of RMBS met een vergelijkbare looptijd.</li>
 <li><b>Prijsbeleid:</b> opslag voor rentebedenktijd en lange offertetermijnen.</li>
 <li><b>Vergoeding vervroegde aflossing:</b> compenseert het renteverlies als een klant boven het boetevrije deel aflost.</li></ul>
-<div class="vb"><b>Voorbeeld:</b> een verstrekker heeft € 1 miljard aan hypotheken met 20 jaar rentevast tegen 4%. De rente daalt naar 3%. Klanten met ruimte gaan oversluiten. Zonder vergoeding voor vervroegde aflossing zou de verstrekker de swap die hij voor deze leningen afsloot verliesgevend moeten afbouwen.</div>`,
+<div class="vb"><b>Voorbeeld:</b> een verstrekker heeft € 1 miljard aan hypotheken met 20 jaar rentevast tegen 4%. De rente daalt naar 3%. Klanten met ruimte gaan oversluiten. Zonder vergoeding voor vervroegde aflossing zou de verstrekker de swap die hij voor deze leningen afsloot verliesgevend moeten afbouwen.</div>
+<h3>Voorbeeld uit de praktijk: offertes in een stijgende markt</h3>
+<div class="vb"><b>Illustratief:</b> een geldverstrekker heeft € 500 mln aan uitgebrachte offertes tegen gemiddeld 3,8%. De marktrente stijgt in een maand met 0,5 procentpunt. Klanten passeren tegen de afgesproken 3,8%, terwijl de financiering nu duurder is. Zonder afdekking kost dat de verstrekker over de looptijd miljoenen. Daalt de rente juist, dan kiezen klanten met een rentedaling-in-offerte de lagere rente; ook dat kost geld.</div>
+<h3>Verdieping: waarom jouw werk invloed heeft op renterisico</h3>
+<ul><li>Hoe snel offertes worden verwerkt, bepaalt hoeveel er tegelijk uitstaan.</li>
+<li>Juiste gegevens over aflossingen en rentevaste periodes zijn de basis voor de renterisicomodellen.</li>
+<li>Bij een renteherziening bepaalt de keuze van de klant hoe de portefeuille verandert.</li></ul>
+<h3>Veelgemaakte fouten</h3>
+<ul><li>Denken dat renterisico alleen bij de treasury-afdeling speelt.</li>
+<li>Offertes verlengen zonder te kijken naar de voorwaarden en kosten daarvan.</li></ul>
+<h3>Vragen voor je eigen werk</h3>
+<ol><li>Hoe lang is een offerte bij ons geldig, en wat gebeurt er als de rente daalt in die periode?</li>
+<li>Waar in jouw werk worden gegevens vastgelegd die belangrijk zijn voor het renterisico?</li></ol>`,
   begrippen:[["Renteswap","Contract om vaste en variabele rente te ruilen."],["Pijplijnrisico","Renterisico tussen aanbod en passeren."],["NII","Netto rente-inkomen: rente-inkomsten min rentekosten."],["EVE","Economische waarde van het eigen vermogen bij een renteschok."],["Covered bond","Obligatie met hypotheken als onderpand."]],
   bronnen:[["ECB: officiële rentetarieven", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"], ["EBA", "https://www.eba.europa.eu/"], ["DNB", "https://www.dnb.nl/"]],
   check:{ v:"Waarom vraagt een geldverstrekker een opslag voor een lange offertetermijn of rentebedenktijd?", o:["Om de notaris te betalen","Omdat hij renterisico loopt in de periode tot het passeren","Omdat de AFM dat verplicht","Om de BKR-registratie te betalen"], g:1, u:"Tussen aanbod en passeren beweegt de markt. Dat pijplijnrisico kost geld om af te dekken." } },
 
 { id:"kennistoets", titel:"Kennistoets", min:20, quiz:true,
-  html:`<p>Toets je kennis met 23 vragen over alle modules. Bij 70% of meer goed heb je de training gehaald en kun je een bewijs van deelname printen. Na het nakijken zie je per vraag de uitleg.</p>` }
+  html:`<p>Toets je kennis met 30 vragen over alle modules. Bij 70% of meer goed heb je de training gehaald en kun je een bewijs van deelname printen. Na het nakijken zie je per vraag de uitleg.</p>` }
 ];
 
 const OPL_BHM_QUIZ = [
@@ -587,12 +905,19 @@ const OPL_BHM_QUIZ = [
  ,{ v:"Wie adviseert de minister van Financiën jaarlijks over de financieringslastpercentages?", o:["De AFM","Het Nibud","DNB","Het BKR"], g:1, u:"Het Nibud rekent uit welk deel van het inkomen verantwoord naar woonlasten kan; dat advies komt in de Tijdelijke regeling hypothecair krediet." }
  ,{ v:"Hoe telt een DUO-studieschuld sinds 2024 mee in de hypotheektoets?", o:["Als percentage van de oorspronkelijke schuld","Als het werkelijke maandbedrag, verhoogd met een bruteringsfactor die afhangt van de toetsrente","Helemaal niet, want het staat niet in het BKR","Alleen bij SF15"], g:1, u:"Art. 3a Tijdelijke regeling hypothecair krediet: maandbedrag × factor (1,05 tot 1,40)." }
  ,{ v:"Wat betekent de BKR-codering A3?", o:["Drie maanden achterstand","Achterstand, waarna € 250 of meer is afgeboekt","Achterstand die is hersteld","Preventieve regeling bij een hypotheek"], g:1, u:"A is de achterstandsmelding; bijzonderheidscode 3 betekent een afboeking van € 250 of meer. Met NHG is dan in principe geen hypotheek mogelijk." }
+ ,{ v:"Wat regelt het huurbeding in een hypotheekakte?", o:["De hoogte van de rente","Dat de klant de woning niet zonder toestemming mag verhuren","Dat de bank de woning mag verhuren","De duur van de hypotheek"], g:1, u:"Het huurbeding (art. 3:264 BW) voorkomt dat verhuur de verkoop bij executie bemoeilijkt." }
+ ,{ v:"Hoeveel dagen wettelijke bedenktijd heeft een particuliere koper na het tekenen van de koopovereenkomst?", o:["1 dag","3 dagen","14 dagen","Geen"], g:1, u:"Bij de koop van een woning door een consument geldt 3 dagen bedenktijd." }
+ ,{ v:"Wat is de LTV bij een lening van € 360.000 op een woning van € 400.000?", o:["80%","90%","100%","111%"], g:1, u:"360.000 / 400.000 = 90%." }
+ ,{ v:"Wat is de belangrijkste reden dat de netto maandlast lager is dan de bruto maandlast?", o:["NHG-korting","Hypotheekrenteaftrek, verminderd met het eigenwoningforfait","Lagere rente","Boetevrij aflossen"], g:1, u:"De betaalde rente minus het eigenwoningforfait is aftrekbaar en verlaagt de belasting." }
+ ,{ v:"Waarom kan een kleine fout bij een NHG-aanvraag later grote gevolgen hebben?", o:["Omdat de rente dan stijgt","Omdat NHG bij verlies kan weigeren uit te keren als niet aan de normen is voldaan","Omdat de klant dan een boete krijgt","Het heeft geen gevolgen"], g:1, u:"NHG keert alleen uit als klant en geldverstrekker zich aan de voorwaarden en normen hebben gehouden." }
+ ,{ v:"Wat moet je doen als je een fraudesignaal ziet in een dossier?", o:["Zelf de klant confronteren","De interne procedure volgen en het melden","Het dossier goedkeuren","Niets"], g:1, u:"Volg de interne procedure; bij een ongebruikelijke transactie geldt de Wwft-meldplicht." }
+ ,{ v:"Wat geldt bij de rekenkracht van een klant met een korte rentevaste periode?", o:["Er wordt gerekend met de werkelijke rente","Er wordt gerekend met de toetsrente","Er wordt niet gerekend","Alleen de LTV telt"], g:1, u:"Bij een rentevaste periode korter dan 10 jaar rekent men met de toetsrente." }
 ];
 
 ITEMS.push({ id:"training-basis-hypotheekmarkt", cat:"kantoor", kind:"opleiding", model:"gratis",
   title:"Training Basis Hypotheekmarkt", by:"Blinqx V&H",
   summary:"Gratis online training over hoe de Nederlandse hypotheekmarkt werkt: van hypotheekrecht, NHG, BKR en ECB-toezicht tot klantreis, mid- en backoffice, bijzonder beheer, het Nibud, studieschuld, hypotheekvormen en risicomanagement. 22 modules met toetsvragen en een afsluitende kennistoets.",
-  free:["22 modules, samen ongeveer 4,5 uur","Bronlinks naar AFM, DNB, ECB, EBA, NHG, BKR, Nibud en DUO bij begrippen en per module","Per module leerdoelen, begrippen en een toetsvraag","Afsluitende kennistoets met uitleg per vraag","Certificaat (bewijs van deelname) om te printen","Geen account, er wordt niets opgeslagen"],
+  free:["22 modules, samen ongeveer 8 uur","Per module een verdieping, een voorbeeld uit de praktijk met getallen, veelgemaakte fouten en vragen voor je eigen werk","Bronlinks naar AFM, DNB, ECB, EBA, NHG, BKR, Nibud en DUO bij begrippen en per module","Per module leerdoelen, begrippen en een toetsvraag","Afsluitende kennistoets met uitleg per vraag","Certificaat (bewijs van deelname) om te printen","Geen account, er wordt niets opgeslagen"],
   useCases:["Inwerken van nieuwe collega's op kantoor, in de mid- of backoffice","Opfrissen van de basis voor binnendienst en assistenten","Achtergrond voor marketing, sales en IT-collega's die met hypotheken werken"],
   channels:["Eigen gebruik","Inwerkprogramma","Teamoverleg"],
   tags:["opleiding","cursus","training","e-learning","basis","hypotheekmarkt","hypotheekrecht","nhg","bkr","ecb","srep","eba","ssm","klantreis","mid office","back office","bijzonder beheer","hypotheekvormen","bankgarantie","overbruggingshypotheek","boeterente","vergoeding vervroegde aflossing","risicomanagement","acceptatiebeleid","kredietrisico","renterisico","kennistoets","toets","inwerken"],
