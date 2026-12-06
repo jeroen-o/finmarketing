@@ -11,7 +11,7 @@ t = rd('template.html')
 t = t.replace('__LOGO__', logo).replace('__CONTACT__', 'jeroen.oversteegen@blinqx.tech')
 trhk = json.loads(rd('data/trhk2027.json')); trhk.update({'alleenGrens': 31000, 'alleenBedrag': 18000})
 t = t.replace('/*__TRHK__*/', 'const TRHK = ' + json.dumps(trhk, separators=(',', ':')) + ';')
-for ph, f in [('/*__CAMP__*/', 'camp.js'), ('/*__SCHADE__*/', 'schade.js'), ('/*__FORMS__*/', 'formulieren.js'), ('/*__EXTRA__*/', 'extra.js'), ('/*__EXTRA2__*/', 'extra2.js'), ('/*__OPL__*/', 'opleiding.js'), ('/*__HS__*/', 'huisstijl.js'), ('/*__EXPORT__*/', 'export_woontoekomst.js'), ('/*__EXPORT2__*/', 'export_checks.js'), ('/*__PARTNERS__*/', 'partners.js'), ('/*__NB__*/', 'nb.js'), ('/*__ICONS__*/', 'icons.js'), ('/*__CARDS__*/', 'cards.js'), ('/*__KB__*/', 'kb.js')]:
+for ph, f in [('/*__CAMP__*/', 'camp.js'), ('/*__SCHADE__*/', 'schade.js'), ('/*__FORMS__*/', 'formulieren.js'), ('/*__EXTRA__*/', 'extra.js'), ('/*__EXTRA2__*/', 'extra2.js'), ('/*__CAMP3__*/', 'campagnes3.js'), ('/*__OPL__*/', 'opleiding.js'), ('/*__HS__*/', 'huisstijl.js'), ('/*__EXPORT__*/', 'export_woontoekomst.js'), ('/*__EXPORT2__*/', 'export_checks.js'), ('/*__PARTNERS__*/', 'partners.js'), ('/*__NB__*/', 'nb.js'), ('/*__ICONS__*/', 'icons.js'), ('/*__CARDS__*/', 'cards.js'), ('/*__KB__*/', 'kb.js')]:
     t = t.replace(ph, rd('data/' + f))
 open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(t)
 
@@ -30,7 +30,7 @@ if shutil.which('node'):
 else:
     print('let op: node ontbreekt, SEO-pagina\'s niet bijgewerkt')
 # Oude adressen die zijn hernoemd: doorverwijspagina's
-for oud, nieuw in [('opleiding-basis-hypotheekmarkt', 'training-basis-hypotheekmarkt')]:
+for oud, nieuw in [('opleiding-basis-hypotheekmarkt', 'training-basis-hypotheekmarkt'), ('masterclass-hypotheekindustrie', 'masterclass-hypotheekbranche')]:
     d = os.path.join(R, 'item', oud); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
         '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorverwijzing</title>'

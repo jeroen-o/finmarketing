@@ -1036,6 +1036,7 @@ const ITEMS = [
 /*__FORMS__*/
 /*__EXTRA__*/
 /*__EXTRA2__*/
+/*__CAMP3__*/
 /*__OPL__*/
 /*__PARTNERS__*/
 /*__NB__*/
@@ -3565,13 +3566,13 @@ function viewCampagne(item){
   smallHero([`<a href="#/?cat=campagnes">Campagnes &amp; selecties</a>`, `<b>${esc(c.short)}</b>`], `
     <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">Campagne</span>
       <h1>${esc(c.title)}</h1><p>${esc(c.summary)}</p></div>
-      <div class="btns"><a class="btn btn-k" href="#/item/portefeuillesignalen">Selectie draaien in PortefeuilleSignalen</a></div></div>`);
+      ${c.geenPS?"":`<div class="btns"><a class="btn btn-k" href="#/item/portefeuillesignalen">Selectie draaien in PortefeuilleSignalen</a></div>`}</div>`);
   app.innerHTML = `<div class="wrap">${DISC_SHORT}<div class="layout">
     <aside class="sticky">
       <div class="panel cut"><h2>Voor welke doelgroep?</h2><ul class="feat">${c.doelgroep.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-        <p class="hint">In PortefeuilleSignalen start de campagne na activering automatisch bij klanten die aan deze criteria voldoen (tabblad ‘Voorgestelde campagnes’).</p></div>
+        ${c.geenPS?"":`<p class="hint">In PortefeuilleSignalen start de campagne na activering automatisch bij klanten die aan deze criteria voldoen (tabblad ‘Voorgestelde campagnes’).</p>`}</div>
       <div class="pricing" style="grid-template-columns:1fr;margin-bottom:18px"><div class="pbox free"><b>Gratis</b><div class="p">Campagne-aanpak en sjablonen</div></div>
-        <div class="pbox prem"><b>Met PortefeuilleSignalen</b><div class="p">Op aanvraag</div><ul><li>Selectie automatisch op je portefeuille</li><li>Dagelijks bijgewerkt</li></ul></div></div>
+        ${c.geenPS?"":`<div class="pbox prem"><b>Met PortefeuilleSignalen</b><div class="p">Op aanvraag</div><ul><li>Selectie automatisch op je portefeuille</li><li>Dagelijks bijgewerkt</li></ul></div>`}</div>
       ${c.links?`<div class="panel cut"><h2>Links</h2><div class="links">${c.links.map(l=>`<a href="${esc(l.url)}" ${l.url.startsWith("#")?"":'target="_blank" rel="noopener"'}><span>${esc(l.label)}</span><small>${l.url.startsWith("#")?"→":"↗"}</small></a>`).join("")}</div></div>`:""}
     </aside>
     <section>
@@ -3699,7 +3700,7 @@ function route(){
     if (fa){ fa.hidden = !m; if (m) fa.querySelector("a").href = "#/vraag?item=" + m; } }
   const raw=location.hash.replace(/^#/,"")||"/", [path,qs]=raw.split("?"), params=new URLSearchParams(qs||"");
   if (path.startsWith("/item/")){
-    const OUD={"opleiding-basis-hypotheekmarkt":"training-basis-hypotheekmarkt"}[path.slice(6)];
+    const OUD={"opleiding-basis-hypotheekmarkt":"training-basis-hypotheekmarkt","masterclass-hypotheekindustrie":"masterclass-hypotheekbranche"}[path.slice(6)];
     if (OUD){ location.replace("#/item/"+OUD+(qs?"?"+qs:"")); return; }
     const item=ITEMS.find(i=>i.id===path.slice(6));
     if (!item){ location.hash="#/"; return; }
@@ -3711,6 +3712,7 @@ function route(){
   else if (path==="/kalender"){ viewKalender(); document.title="Kalender · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/kennisbank"){ viewKennisbank(null, params); document.title="Kennisbank · Marketingbieb.nl"; if(!params.get("a")) window.scrollTo(0,0); }
   else if (path==="/huisstijl"){ viewHuisstijl(); document.title="Jouw huisstijl · Marketingbieb.nl"; window.scrollTo(0,0); }
+  else if (path==="/masterclasses"){ viewMasterclasses(params); document.title="Alle NVHP-masterclasses · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/disclaimer"){ viewDisclaimer(); document.title="Disclaimer · Marketingbieb.nl"; window.scrollTo(0,0); }
   else { viewHome(params); document.title="Marketingbieb.nl · de marketingbibliotheek voor de financieel adviseur"; if(!params.get("cat")) window.scrollTo(0,0); }
 }

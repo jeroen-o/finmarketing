@@ -11,7 +11,7 @@ rep('<a href="#/?cat=kantoor">Kantoor, compliance &amp; opleiding</a>', '<a href
 rep('<span class="badge cat">Opleiding</span>', '<span class="badge cat">${item.opl&&item.opl.niveau==="management"?"Masterclass":"Training"}</span>')
 rep('<p>de online opleiding <b>', '<p>de online training <b>')
 rep('''    const item=ITEMS.find(i=>i.id===path.slice(6));
-    if (!item){''', '''    const OUD={"opleiding-basis-hypotheekmarkt":"training-basis-hypotheekmarkt"}[path.slice(6)];
+    if (!item){''', '''    const OUD={"opleiding-basis-hypotheekmarkt":"training-basis-hypotheekmarkt","masterclass-hypotheekindustrie":"masterclass-hypotheekbranche"}[path.slice(6)];
     if (OUD){ location.replace("#/item/"+OUD+(qs?"?"+qs:"")); return; }
     const item=ITEMS.find(i=>i.id===path.slice(6));
     if (!item){''')

@@ -42,7 +42,7 @@ ITEMS.push(
   title:"Masterclasses voor hypotheekadviseurs (NVHP)", by:"NVHP · Hypothecairplanner.nl (partner)", url:HP+"/adviseur/kenniscentrum/masterclasses",
   summary:"Masterclasses van de Nederlandse Vereniging van Hypothecair Planners over actuele onderwerpen in het hypotheekadvies. Erkend Hypothecair Planners volgen er minimaal drie per jaar.",
   contents:["Jaarlijks vastgestelde onderwerpen en docenten (Commissie Masterclasses)","PE-eis 2026: minimaal drie verschillende masterclasses om in 2027 de titel Erkend Hypothecair Planner te voeren","Daarnaast gastcolleges en syllabi in het kenniscentrum"],
-  links:[{label:"Masterclasses", url:HP+"/adviseur/kenniscentrum/masterclasses"},{label:"Gastcolleges", url:HP+"/adviseur/kenniscentrum/gastcolleges"},{label:"Thema's voor het hypotheekadvies", url:HP+"/adviseur/themas"},{label:"Hypothecairplanner.nl", url:HP+"/"}],
+  links:[{label:"Alle masterclasses op een rij (data en plekken)", url:"#/masterclasses"},{label:"Masterclasses", url:HP+"/adviseur/kenniscentrum/masterclasses"},{label:"Gastcolleges", url:HP+"/adviseur/kenniscentrum/gastcolleges"},{label:"Thema's voor het hypotheekadvies", url:HP+"/adviseur/themas"},{label:"Hypothecairplanner.nl", url:HP+"/"}],
   priceLabel:"Per masterclass", price:"€ 162,50 – € 243,50", priceNote:"Tarief 2026, afhankelijk van duur en aantal deelnemers", premium:["Inschrijven via Hypothecairplanner.nl"],
   channels:["Opleiding","PE"], tags:["nvhp","hypothecairplanner","hypothecairplanner.nl","masterclass","masterclasses","opleiding","pe","permanente educatie","erkend hypothecair planner","kenniscentrum","partner"] },
 { id:"nvhp-marketing-generator", cat:"content", kind:"item", model:"aanvraag", logo:"nvhp",
@@ -99,7 +99,36 @@ function vulFooterPartners(){
 /* Roulerende balk met aankomende NVHP-masterclasses. Data: dezelfde lijst als op FINrecht.nl (window.FR_MC), niets opgeslagen. */
 function laadMcBanner(){
   const el = document.getElementById("mcb"); if (!el) return;
-  if (!document.getElementById("mcb-css")) { const st = document.createElement("style"); st.id = "mcb-css"; st.textContent = `
+  laadMcBanner.css();
+
+  const teken = () => {
+    const nu = new Date(); nu.setHours(0,0,0,0);
+    const data = (window.FR_MC||[]).filter(m => new Date(m.d+"T00:00:00") >= nu);
+    const vrij = data.filter(m => m.p > 0), lijst = (vrij.length ? vrij : data).slice(0, 12);
+    if (!lijst.length) { el.hidden = true; return; }
+    const DAG=["zo","ma","di","wo","do","vr","za"], MND=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+    const plek = p => p <= 0 ? "Vol" : p <= 3 ? "Nog " + p + (p === 1 ? " plek" : " plekken") : p + " plekken";
+    el.innerHTML = `<a class="mcb-kop" href="#/item/nvhp-masterclasses">Masterclasses</a>
+      <div class="mcb-vlak" aria-live="polite">${lijst.map((m,i)=>{ const d=new Date(m.d+"T00:00:00");
+        return `<div class="mcb-item${i?"":" on"}"${i?" hidden":""}><span class="mcb-dat"><b>${d.getDate()}</b>${MND[d.getMonth()]}</span>
+        <span class="mcb-txt"><a class="mcb-t" href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a><span class="mcb-m">${DAG[d.getDay()]} ${esc(m.b)}–${esc(m.e)} · ${esc(m.l)} · NVHP</span></span>
+        <span class="mcb-p${m.p<=0?" vol":m.p<=3?" bijna":""}">${plek(m.p)}</span>
+        <a class="mcb-btn" href="${esc(m.u)}" target="_blank" rel="noopener">Inschrijven</a></div>`; }).join("")}</div>
+      <a class="mcb-alle" href="#/masterclasses">Alle masterclasses →</a>
+      ${lijst.length>1?`<div class="mcb-nav"><button type="button" class="mcb-v" aria-label="Vorige masterclass">‹</button><span class="mcb-tel">1/${lijst.length}</span><button type="button" class="mcb-n" aria-label="Volgende masterclass">›</button></div>`:""}`;
+    el.hidden = false;
+    const items = el.querySelectorAll(".mcb-item"), tel = el.querySelector(".mcb-tel"); let i = 0, timer = null;
+    const toon = n => { items[i].classList.remove("on"); items[i].hidden = true; i = (n + items.length) % items.length; items[i].hidden = false; void items[i].offsetWidth; items[i].classList.add("on"); if (tel) tel.textContent = (i+1) + "/" + items.length; };
+    const stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = () => { if (!stil && items.length > 1 && !timer) timer = setInterval(() => { if (!document.body.contains(el)) return clearInterval(timer); toon(i+1); }, 5000); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if (items.length > 1) { el.querySelector(".mcb-v").onclick = () => { stop(); toon(i-1); start(); }; el.querySelector(".mcb-n").onclick = () => { stop(); toon(i+1); start(); }; }
+    el.onmouseenter = stop; el.onmouseleave = start; el.addEventListener("focusin", stop); el.addEventListener("focusout", start);
+    start();
+  };
+  mcData(teken, () => { el.hidden = true; });
+}
+laadMcBanner.css = () => { if (!document.getElementById("mcb-css")) { const st = document.createElement("style"); st.id = "mcb-css"; st.textContent = `
   .mcb{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line-2);border-left:6px solid var(--y);padding:12px 16px;margin:0 0 22px;min-height:66px}
   .mcb-kop{background:var(--k);color:var(--y);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;text-decoration:none;white-space:nowrap}
   .mcb-kop:hover{background:var(--y);color:var(--k)}
@@ -114,37 +143,61 @@ function laadMcBanner(){
   .mcb-p{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--ok-soft,#e8f5ee);color:var(--ok,#1e7a4c);white-space:nowrap}
   .mcb-p.bijna{background:var(--y-soft);color:var(--y-ink)}.mcb-p.vol{background:#eee;color:var(--muted)}
   .mcb-btn{background:var(--k);color:#fff;font-weight:700;font-size:.85rem;padding:8px 14px;text-decoration:none;white-space:nowrap}.mcb-btn:hover{background:var(--y);color:var(--k)}
+  .mcb-alle{font-size:.82rem;font-weight:700;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--y);text-underline-offset:3px}
   .mcb-nav{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
   .mcb-nav button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:#fff;cursor:pointer;font-size:1rem;line-height:1;color:var(--ink)}
   .mcb-nav button:hover{border-color:var(--k)}
-  @media (max-width:760px){.mcb{flex-wrap:wrap;gap:10px}.mcb-vlak{flex-basis:100%;order:3}.mcb-item{flex-wrap:wrap;gap:8px 12px}.mcb-txt{flex-basis:calc(100% - 54px)}.mcb-t{white-space:normal}.mcb-nav{margin-left:auto}}`; document.head.appendChild(st); }
+  @media (max-width:760px){.mcb{flex-wrap:wrap;gap:10px}.mcb-alle{order:4}.mcb-vlak{flex-basis:100%;order:3}.mcb-item{flex-wrap:wrap;gap:8px 12px}.mcb-txt{flex-basis:calc(100% - 54px)}.mcb-t{white-space:normal}.mcb-nav{margin-left:auto}}`; document.head.appendChild(st); } };
+/* Laadt de masterclasslijst (zelfde bron als FINrecht.nl) één keer. */
+let MC_LAAD = null;
+function mcData(ok, fout){
+  if (window.FR_MC) return ok();
+  if (!MC_LAAD) MC_LAAD = new Promise((res, rej) => { const sc = document.createElement("script");
+    sc.src = "https://finrecht.nl/assets/mc-banner-data.js?v=" + new Date().toISOString().slice(0,13).replace(/\D/g,"");
+    sc.async = true; sc.onload = res; sc.onerror = () => { MC_LAAD = null; rej(); }; document.head.appendChild(sc); });
+  MC_LAAD.then(ok, fout||(()=>{}));
+}
+/* Pagina: alle NVHP-masterclasses */
+function viewMasterclasses(params){
+  setNav("");
+  smallHero([`<a href="#/?cat=kantoor">Kantoor, compliance &amp; training</a>`, `<b>Masterclasses</b>`], `
+    <div class="detail-head"><div><span class="badge cat">Masterclasses</span><h1>Alle NVHP-masterclasses</h1>
+      <p>Aankomende masterclasses van de Nederlandse Vereniging van Hypothecair Planners, met datum, locatie en vrije plekken. Inschrijven gaat via Hypothecairplanner.nl.</p></div>
+      <div class="btns"><a class="btn btn-o" href="#/item/nvhp-masterclasses">Over de NVHP-masterclasses</a></div></div>`);
+  app.innerHTML = `<div class="wrap"><div class="panel cut mcl-filter">
+      <label>Zoek op onderwerp<input class="i" id="mcl-q" type="search" placeholder="Bijv. pensioen, senioren, ondernemer" value="${esc(params.get("q")||"")}"></label>
+      <label>Locatie<select class="i" id="mcl-l"><option value="">Alle locaties</option></select></label>
+      <label class="mcl-chk"><input type="checkbox" id="mcl-vrij" checked> Alleen met vrije plekken</label></div>
+    <div id="mcl-lijst"><p class="hint">Masterclasses laden…</p></div>
+    <div class="note"><strong>Let op:</strong> plekken en data veranderen; de actuele stand staat op Hypothecairplanner.nl. Tarief per masterclass: zie de NVHP (indicatie 2026 € 162,50 – € 243,50). Inschrijven doe je zelf bij de NVHP.</div></div>`;
+  if (!document.getElementById("mcl-css")) { const st=document.createElement("style"); st.id="mcl-css"; st.textContent=`
+    .mcl-filter{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+    .mcl-filter label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.85rem;flex:1 1 220px}
+    .mcl-filter .mcl-chk{flex-direction:row;align-items:center;gap:8px;flex:0 0 auto}
+    .mcl-maand{margin:26px 0 10px;font-size:1.15rem}
+    .mcl-rij{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line-2);padding:12px 16px;margin-bottom:8px}
+    .mcl-rij .mcb-txt{flex:1}
+    .mcl-rij .mcb-t{white-space:normal}
+    @media (max-width:760px){.mcl-rij{flex-wrap:wrap;gap:8px 12px}.mcl-rij .mcb-txt{flex-basis:calc(100% - 54px)}}`; document.head.appendChild(st); }
+  laadMcBanner.css && laadMcBanner.css();
   const teken = () => {
     const nu = new Date(); nu.setHours(0,0,0,0);
-    const data = (window.FR_MC||[]).filter(m => new Date(m.d+"T00:00:00") >= nu);
-    const vrij = data.filter(m => m.p > 0), lijst = (vrij.length ? vrij : data).slice(0, 12);
-    if (!lijst.length) { el.hidden = true; return; }
-    const DAG=["zo","ma","di","wo","do","vr","za"], MND=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+    const alle = (window.FR_MC||[]).filter(m => new Date(m.d+"T00:00:00") >= nu).sort((a,b)=>(a.d+a.b).localeCompare(b.d+b.b));
+    const sel = document.getElementById("mcl-l"); if (!sel) return;
+    if (sel.options.length === 1) [...new Set(alle.map(m=>m.l))].sort().forEach(l => sel.insertAdjacentHTML("beforeend", `<option>${esc(l)}</option>`));
+    const q = document.getElementById("mcl-q").value.trim().toLowerCase(), loc = sel.value, vrij = document.getElementById("mcl-vrij").checked;
+    const lijst = alle.filter(m => (!q || m.t.toLowerCase().includes(q)) && (!loc || m.l === loc) && (!vrij || m.p > 0));
+    const DAG=["zo","ma","di","wo","do","vr","za"], MND=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"], MAAND=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
     const plek = p => p <= 0 ? "Vol" : p <= 3 ? "Nog " + p + (p === 1 ? " plek" : " plekken") : p + " plekken";
-    el.innerHTML = `<a class="mcb-kop" href="#/item/nvhp-masterclasses">Masterclasses</a>
-      <div class="mcb-vlak" aria-live="polite">${lijst.map((m,i)=>{ const d=new Date(m.d+"T00:00:00");
-        return `<div class="mcb-item${i?"":" on"}"${i?" hidden":""}><span class="mcb-dat"><b>${d.getDate()}</b>${MND[d.getMonth()]}</span>
-        <span class="mcb-txt"><a class="mcb-t" href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a><span class="mcb-m">${DAG[d.getDay()]} ${esc(m.b)}–${esc(m.e)} · ${esc(m.l)} · NVHP</span></span>
+    let html = "", vorige = "";
+    lijst.forEach(m => { const d = new Date(m.d+"T00:00:00"), k = MAAND[d.getMonth()] + " " + d.getFullYear();
+      if (k !== vorige) { html += `<h2 class="mcl-maand">${k.charAt(0).toUpperCase()+k.slice(1)}</h2>`; vorige = k; }
+      html += `<div class="mcl-rij"><span class="mcb-dat"><b>${d.getDate()}</b>${MND[d.getMonth()]}</span>
+        <span class="mcb-txt"><a class="mcb-t" href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a><span class="mcb-m">${DAG[d.getDay()]} ${esc(m.b)}–${esc(m.e)} · ${esc(m.l)}</span></span>
         <span class="mcb-p${m.p<=0?" vol":m.p<=3?" bijna":""}">${plek(m.p)}</span>
-        <a class="mcb-btn" href="${esc(m.u)}" target="_blank" rel="noopener">Inschrijven</a></div>`; }).join("")}</div>
-      ${lijst.length>1?`<div class="mcb-nav"><button type="button" class="mcb-v" aria-label="Vorige masterclass">‹</button><span class="mcb-tel">1/${lijst.length}</span><button type="button" class="mcb-n" aria-label="Volgende masterclass">›</button></div>`:""}`;
-    el.hidden = false;
-    const items = el.querySelectorAll(".mcb-item"), tel = el.querySelector(".mcb-tel"); let i = 0, timer = null;
-    const toon = n => { items[i].classList.remove("on"); items[i].hidden = true; i = (n + items.length) % items.length; items[i].hidden = false; void items[i].offsetWidth; items[i].classList.add("on"); if (tel) tel.textContent = (i+1) + "/" + items.length; };
-    const stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const start = () => { if (!stil && items.length > 1 && !timer) timer = setInterval(() => { if (!document.body.contains(el)) return clearInterval(timer); toon(i+1); }, 5000); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    if (items.length > 1) { el.querySelector(".mcb-v").onclick = () => { stop(); toon(i-1); start(); }; el.querySelector(".mcb-n").onclick = () => { stop(); toon(i+1); start(); }; }
-    el.onmouseenter = stop; el.onmouseleave = start; el.addEventListener("focusin", stop); el.addEventListener("focusout", start);
-    start();
+        ${m.p>0?`<a class="mcb-btn" href="${esc(m.u)}" target="_blank" rel="noopener">Inschrijven</a>`:`<a class="mcb-btn" style="background:#fff;color:var(--ink);border:1px solid var(--line-2)" href="${esc(m.u)}" target="_blank" rel="noopener">Bekijk</a>`}</div>`; });
+    document.getElementById("mcl-lijst").innerHTML = lijst.length ? `<p class="hint">${lijst.length} van ${alle.length} masterclasses</p>${html}` : `<div class="panel cut"><p>Geen masterclasses gevonden met deze filters. Bekijk ook het <a href="https://mc.hypothecairplanner.nl/" target="_blank" rel="noopener">volledige aanbod bij de NVHP ↗</a>.</p></div>`;
   };
-  if (window.FR_MC) return teken();
-  const sc = document.createElement("script");
-  sc.src = "https://finrecht.nl/assets/mc-banner-data.js?v=" + new Date().toISOString().slice(0,13).replace(/\D/g,"");
-  sc.async = true; sc.onload = teken; sc.onerror = () => { el.hidden = true; };
-  document.head.appendChild(sc);
+  ["mcl-q","mcl-l","mcl-vrij"].forEach(id => document.getElementById(id).addEventListener("input", () => mcData(teken)));
+  mcData(teken, () => { const l=document.getElementById("mcl-lijst"); if (l) l.innerHTML = `<div class="panel cut"><p>De lijst kon niet worden geladen. Bekijk het aanbod direct bij de <a href="https://mc.hypothecairplanner.nl/" target="_blank" rel="noopener">NVHP ↗</a>.</p></div>`; });
 }

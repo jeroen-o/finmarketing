@@ -601,7 +601,7 @@ ITEMS.push({ id:"training-basis-hypotheekmarkt", cat:"kantoor", kind:"opleiding"
     modules:OPL_BHM_MODULES, quiz:OPL_BHM_QUIZ }
 });
 
-/* ============ Masterclass Hypotheekindustrie (voor management). Peildatum december 2026. ============ */
+/* ============ Masterclass Hypotheekbranche (voor management). Peildatum december 2026. ============ */
 const OPL_MC_MODULES = [
 { id:"welkom", titel:"Welkom: opzet van de masterclass", min:5,
   html:`<p>Deze masterclass is bedoeld voor bestuurders, directie en senior management bij geldverstrekkers, serviceproviders, adviesketens en leveranciers in de hypotheekmarkt. Je krijgt in ongeveer vier uur een strategisch overzicht: hoe de markt is opgebouwd, wie er toezicht houdt en waarop, hoe een hypotheekrente en de financiering ervan tot stand komen, welke risico's op bestuursniveau spelen, en wat we kunnen leren van succesvolle spelers in binnen- en buitenland.</p>
@@ -1055,13 +1055,13 @@ const OPL_MC_QUIZ = [
  { v:"Welk element hebben de casussen MUNT en ING gemeen?", o:["Beide financieren met spaargeld","Beide winnen bij het intermediair met scherpe prijs en een goede bediening van de adviseur","Beide hebben eigen bankkantoren","Beide werken zonder servicer"], g:1, u:"Beide groeiden via het intermediair met prijs en gemak voor de adviseur, maar met een heel ander fundingmodel." }
 ];
 
-ITEMS.push({ id:"masterclass-hypotheekindustrie", cat:"kantoor", kind:"opleiding", model:"gratis",
-  title:"Masterclass Hypotheekindustrie voor management", by:"Blinqx V&H",
+ITEMS.push({ id:"masterclass-hypotheekbranche", cat:"kantoor", kind:"opleiding", model:"gratis",
+  title:"Masterclass Hypotheekbranche: strategie voor management", by:"Blinqx V&H",
   summary:"Strategische masterclass voor bestuurders en senior management: marktcijfers, toezicht door AFM, DNB en ECB, de SSM-agenda 2027-2029, EBA en CRR III, klantreis, lessen uit Duitsland, risicomanagement, rentetarief, funding, covered bonds, securitisatie, hypotheekfondsen en de casussen MUNT en ING.",
   free:["20 modules, samen ongeveer 4 uur","Per module leerdoelen, kernbegrippen en een stelling voor je team","Cijfers met peildatum en bron","Afsluitende kennistoets met uitleg per vraag","Certificaat (bewijs van deelname) om te printen"],
   useCases:["Managementsessie of heidag: één module per agendapunt","Inwerken van nieuwe directieleden en toezichthouders (RvC)","Strategische discussie over funding, kanaal en propositie"],
   channels:["Eigen gebruik","Managementteam","Raad van commissarissen"],
-  tags:["masterclass","management","bestuur","directie","hypotheekindustrie","hypotheekmarkt","afm","dnb","ecb","ssm","toezichtsprioriteiten","2027-2029","eba","crr iii","output floor","srep","dora","klantreis","duitsland","europace","interhyp","pfandbrief","risicomanagement","kredietrisico","renterisico","rentetarief","funding","bankbalans","covered bonds","securitisatie","rmbs","hypotheekfondsen","regiepartij","munt","dmfco","ing","kennistoets","opleiding"],
+  tags:["masterclass","management","bestuur","directie","hypotheekbranche","bedrijfstak","hypotheekmarkt","afm","dnb","ecb","ssm","toezichtsprioriteiten","2027-2029","eba","crr iii","output floor","srep","dora","klantreis","duitsland","europace","interhyp","pfandbrief","risicomanagement","kredietrisico","renterisico","rentetarief","funding","bankbalans","covered bonds","securitisatie","rmbs","hypotheekfondsen","regiepartij","munt","dmfco","ing","kennistoets","opleiding"],
   compliance:"Deze masterclass is algemene kennis en analyse, geen beleggings- of strategisch advies en geen erkende PE-activiteit. Casussen zijn gebaseerd op openbare bronnen en geven geen standpunt van de betrokken ondernemingen weer. Cijfers hebben een peildatum; controleer de bron voordat je ze extern gebruikt.",
   opl:{ niveau:"management", afsluiter:"Afsluitende kennistoets",
     compliance:"Algemene kennis en analyse, geen beleggings- of strategisch advies en geen erkende PE-activiteit. Casussen zijn gebaseerd op openbare bronnen en geven geen standpunt van de betrokken ondernemingen weer. Cijfers met ‘secundaire bron’ zijn niet in een primaire bron gecontroleerd.",
