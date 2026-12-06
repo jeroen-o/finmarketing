@@ -1636,7 +1636,7 @@ function viewOpleiding(item, params){
   const totaalMin = M.reduce((a,m)=>a+(m.min||0),0);
   smallHero([`<a href="#/?cat=kantoor">Kantoor, compliance &amp; opleiding</a>`, `<b>${esc(item.title)}</b>`], `
     <div class="detail-head"><div>${badge(item.model)} <span class="badge cat">Opleiding</span><h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p>
-      <div class="opl-meta"><span>${M.length} modules</span><span>± ${Math.round(totaalMin/60*2)/2} uur</span><span>Afsluitende quiz</span><span>Niveau: basis</span></div></div></div>`);
+      <div class="opl-meta"><span>${M.length} modules</span><span>± ${Math.round(totaalMin/60*2)/2} uur</span><span>${esc(O.afsluiter||"Afsluitende kennistoets")}</span><span>Niveau: ${esc(O.niveau||"basis")}</span></div></div></div>`);
   const teken = () => {
     const m = M[k]; st.gelezen.add(m.id);
     const pct = Math.round(st.gelezen.size / M.length * 100);
@@ -1675,7 +1675,7 @@ function quizHtml(Q, st){
     ${r?`<div class="opl-score${r.goed/Q.length>=.7?" gehaald":""}"><b>${r.goed} van ${Q.length} goed (${Math.round(r.goed/Q.length*100)}%)</b>
         <span>${r.goed/Q.length>=.7?"Gehaald: je beheerst de basis van de hypotheekmarkt.":"Nog niet gehaald (minimaal 70% nodig). Lees de modules met foute antwoorden nog eens en probeer opnieuw."}</span>
         <div class="opl-acties">${r.goed/Q.length>=.7?`<input class="i" id="opl-naam" placeholder="Je naam voor het certificaat" maxlength="80"><button type="button" class="btn btn-y" id="opl-cert">${icon("print",16)} Certificaat printen</button>`:""}<button type="button" class="btn btn-o" id="opl-opnieuw">Opnieuw maken</button></div></div>`
-      :`<button type="submit" class="btn btn-k">Quiz nakijken</button><p class="hint" id="opl-mis"></p>`}</form>`;
+      :`<button type="submit" class="btn btn-k">Kennistoets nakijken</button><p class="hint" id="opl-mis"></p>`}</form>`;
 }
 function bindQuiz(item, Q, st, teken){
   const f = $("#opl-quiz"); if (!f) return;
@@ -1700,7 +1700,7 @@ function bindQuiz(item, Q, st, teken){
       @media print{.c{border-width:14px}}</style></head><body><div class="c"><div class="hex"></div>
       <div class="k">Bewijs van deelname · Marketingbieb.nl</div><h1>${esc(item.title)}</h1>
       <p>Hierbij verklaren wij dat</p><div class="n">${esc(naam)}</div>
-      <p>de online opleiding <b>${esc(item.title)}</b> (${Q.length ? `${st.quiz.goed} van ${Q.length} quizvragen goed` : ""}) heeft afgerond op ${d}.</p>
+      <p>de online opleiding <b>${esc(item.title)}</b> (${Q.length ? `${st.quiz.goed} van ${Q.length} toetsvragen goed` : ""}) heeft afgerond op ${d}.</p>
       <p style="font-size:12px;color:#56677c">Dit is een bewijs van deelname aan een kennismodule van Marketingbieb.nl. Het is geen Wft-diploma en levert geen erkende PE-punten op.</p>
       <div class="v"><span>Marketingbieb.nl · een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>${d}</span></div></div>
       <script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
