@@ -6,7 +6,7 @@ import os, shutil, subprocess, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(B, 'bouw', 'vertalen')
 uit = os.path.join(B, 'tools', 'dossier-vertalen')
-if not os.path.isdir(os.path.join(V, 'node_modules')):
+if not os.path.isdir(os.path.join(V, 'node_modules', '@pdf-lib', 'fontkit')):
     subprocess.run(['npm', 'install', '--no-audit', '--no-fund'], cwd=V, check=True)
 subprocess.run([sys.executable, os.path.join(V, 'src', 'build.py')], check=True)
 s = open(os.path.join(V, 'index.html'), encoding='utf-8').read()
@@ -30,7 +30,8 @@ html.mb-skin{--navy:#000;--navy2:#222;--orange:#FFCD00;--bg:#E4EAF1;--ink:#00102
 .mb-skin .drop:hover,.mb-skin .drop.over,.mb-skin .drop:focus{border-color:#000;background:#FFF0B3}
 .mb-skin .drop strong{color:#000;font-weight:800}
 .mb-skin label.lbl{color:#000;font-weight:700}
-.mb-skin textarea,.mb-skin input[type=text]{border-radius:0;border-color:#CAD5E3}
+.mb-skin textarea,.mb-skin input[type=text],.mb-skin select{border-radius:0;border-color:#CAD5E3}
+.mb-skin .steps h4{color:#000}
 .mb-skin textarea:focus,.mb-skin input:focus{outline:2px solid #FFCD00;border-color:#000}
 .mb-skin .btn{border-radius:0;font-weight:800;background:#000;color:#fff}
 .mb-skin .btn:hover{background:#222}
@@ -69,8 +70,16 @@ import hashlib, re
 p = os.path.join(B, 'bouw', 'data', 'extra2.js')
 
 # ---------- motor.js: de rekenkern voor de ingebouwde versie op de itempagina (#/item/dossier-vertalen) ----------
-import json
+import json, base64, glob
 nm = os.path.join(V, 'node_modules')
+# zelfde lettertypen en vertaalgeheugen-aanvullingen als src/build.py
+fonts = {k: base64.b64encode(open(os.path.join(V, 'src', 'fonts', 'OpenSans-%s.ttf' % f), 'rb').read()).decode()
+         for k, f in [('r', '400Regular'), ('sb', '600SemiBold'), ('b', '700Bold'), ('xb', '800ExtraBold')]}
+extra = {}
+for f in sorted(glob.glob(os.path.join(V, 'src', 'tm-aanvullingen', '*.json'))):
+    o = json.load(open(f, encoding='utf-8'))
+    extra.update(o.get('tm', o) if isinstance(o, dict) else {})
+extra = {k: v for k, v in extra.items() if isinstance(v, str) and v.strip()}
 lees = lambda f: open(f, encoding='utf-8').read().replace('//# sourceMappingURL=', '// ')
 app = lees(os.path.join(V, 'src', 'app.js'))
 a1 = "const workerSrc = document.getElementById('pdfjs-worker').textContent;"
@@ -82,8 +91,11 @@ motor = ('/* Dossier vertalen – rekenkern (pdf.js, pdf-lib, vertaalgeheugen). 
     + 'window.VERTAAL_WORKER=' + json.dumps(lees(os.path.join(nm, 'pdfjs-dist/build/pdf.worker.min.js'))) + ';\n'
     + lees(os.path.join(nm, 'pdfjs-dist/build/pdf.min.js')) + '\n;\n'
     + lees(os.path.join(nm, 'pdf-lib/dist/pdf-lib.min.js')) + '\n;\n'
+    + lees(os.path.join(nm, '@pdf-lib/fontkit/dist/fontkit.umd.min.js')) + '\n;\n'
+    + 'window.VFONTS=' + json.dumps(fonts) + ';\n'
     + lees(os.path.join(V, 'src', 'core.js')) + '\n;\n'
     + lees(os.path.join(V, 'src', 'tm.js')) + '\n;\n'
+    + 'VERTAAL_TM = VERTAAL_TM.concat(' + json.dumps(list(extra.items()), ensure_ascii=False) + ');\n'
     + 'window.VertaalStart=function(){\n' + app + '\n};\n')
 open(os.path.join(uit, 'motor.js'), 'w', encoding='utf-8').write(motor)
 mv = hashlib.sha1(motor.encode('utf-8')).hexdigest()[:8]

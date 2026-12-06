@@ -305,7 +305,12 @@
   #missingList textarea{width:100%;padding:8px 10px;border:1px solid var(--line);font:inherit;font-size:.88rem}
   #missingList textarea:focus{outline:2px solid var(--k)}
   .vt-acties{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  @media (max-width:860px){.vt-top,.vt-pv,#missingList .mrow{grid-template-columns:1fr}.vt-stats{grid-template-columns:1fr 1fr}}
+  .vt-pvtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:-4px 0 12px}
+  .vt-pvtools .vt-chk{margin:0}
+  .vt-steps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;border-top:1px solid var(--line-2);padding-top:16px}
+  .vt-steps h3{margin:0 0 6px;font-size:.98rem}
+  .vt-mono{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace!important;min-height:120px}
+  @media (max-width:860px){.vt-top,.vt-pv,.vt-steps,#missingList .mrow{grid-template-columns:1fr}.vt-stats{grid-template-columns:1fr 1fr}}
   .leeg p{margin:0 0 8px}
   .leeg ul{margin:0 0 6px;padding-left:20px;line-height:1.6}
   .leeg .zoek-sug{justify-content:flex-start;margin:16px 0 0}
@@ -3174,7 +3179,7 @@ IDEEEN.push(
 
 /* ---------- Insluitcodes voor de eigen website ---------- */
 ITEMS.push({ id:"dossier-vertalen", cat:"adviseurstools", kind:"item", model:"gratis",
-  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", toolMotor:"tools/dossier-vertalen/motor.js?v=0d781a8f", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
+  title:"Dossier vertalen: adviesrapport naar het Engels", by:"Blinqx V&H", toolMotor:"tools/dossier-vertalen/motor.js?v=a877ca6e", url:"https://marketingbieb.nl/tools/dossier-vertalen/",
   summary:"Upload je Nederlandse hypotheekadviesrapport (PDF) en download direct een Engelse versie met dezelfde opmaak. Bedragen, data en namen blijven ongewijzigd. Alles gebeurt lokaal in je browser: er wordt niets geüpload. Afgestemd op Blinqx-adviesrapporten.",
   links:[{label:"Insluitcode voor je website of intranet", url:"#/item/insluitcodes?tool=dossier-vertalen"}],
   free:["Nederlands → Engels met behoud van opmaak: dezelfde PDF, Engelse tekst","Bedragen, data en namen blijven ongewijzigd; namen die niet vertaald mogen worden stel je zelf in","Pagina's overslaan, bijvoorbeeld bijlagen van derden","Voorvertoning origineel en vertaling naast elkaar","Overzicht van zinnen die niet automatisch vertaald zijn, om zelf aan te vullen","Eigen vertalingen exporteren en importeren (JSON)","Vermelding op pagina 1: de Nederlandse versie is juridisch bindend","100% lokaal in je browser, zonder upload en zonder API","Naar verwachting kan dit in het eerste kwartaal van 2027 ook in de hypotheekadviessoftware van Blinqx"],
@@ -3367,10 +3372,10 @@ const OPL_BHM_MODULES = [
 <li>een prijsstelling die alle kosten en risico's dekt;</li>
 <li>doorlopende monitoring van de leningen en het onderpand.</li></ul>
 <h3>Toezichtsprioriteiten</h3>
-<p>Elk jaar publiceert ECB-Bankentoezicht de prioriteiten voor de komende drie jaar, gebaseerd op de risicobeoordeling en de SREP-uitkomsten. Voor 2027-2029 lijnen ze met de vorige cyclus:</p>
-<ol><li><b>Weerbaarheid tegen geopolitieke en macrofinanciële risico's:</b> gezonde kredietacceptatienormen en degelijk kredietrisicobeheer, toezicht op de verwevenheid met niet-bancaire financiële instellingen, voldoende kapitaal en de invoering van CRR III.</li>
-<li><b>Operationele weerbaarheid en ICT:</b> sterke kaders voor operationeel en ICT-risico (waaronder DORA), het oplossen van tekortkomingen, en betrouwbare risicodata en -rapportage.</li></ol>
-<p>Daarnaast blijft er aandacht voor digitale strategie, AI, governance en klimaat- en natuurrisico's. Voor hypotheken betekent dit: scherp toezicht op acceptatie, prijsstelling en onderpandwaardering.</p>
+<p>Elk jaar publiceert ECB-Bankentoezicht de prioriteiten voor de komende drie jaar, gebaseerd op de risicobeoordeling en de SREP-uitkomsten. Voor 2027-2029 (gepubliceerd op 19 november 2026) zijn dat er twee:</p>
+<ol><li><b>Financiële weerbaarheid tegen geopolitieke risico's en macrofinanciële schokken:</b> verantwoorde risico's en gezonde kredietnormen (met gerichte reviews van de kredietwaardigheidstoets bij woninghypotheken en van blootstellingen aan niet-bancaire financiële instellingen), voldoende kapitaal en een consistente invoering van CRR III, en beheersing van klimaat- en natuurrisico's, met meer nadruk op fysieke risico's zoals water.</li>
+<li><b>Operationele weerbaarheid en sterke ICT:</b> weerbaarheid tegen technologierisico's (ICT-beveiliging, derde partijen en cloud, DORA, AI-strategie en -governance, voorbereiding op quantumcomputers) en betrouwbare risicorapportage en informatiesystemen.</li></ol>
+<p>De ECB stelt dat hypotheekportefeuilles weerbaar zijn gebleken, maar kijkt wel scherp naar acceptatie, prijsstelling en onderpandwaardering.</p>
 <p class="bron">Bronnen: ECB-lijst van significante instellingen (1 september 2026), EBA/GL/2020/06, ECB-Bankentoezicht, Toezichtsprioriteiten 2026-2028 en 2027-2029.</p>`,
   begrippen:[["SSM","Single Supervisory Mechanism: Europees bankentoezicht door ECB en nationale toezichthouders."],["SREP","Supervisory Review and Evaluation Process: jaarlijkse beoordeling van een bank."],["P2R / P2G","Pijler 2-vereiste (bindend) en pijler 2-richtsnoer (verwachting) bovenop de minimumkapitaaleis."],["EBA","European Banking Authority: maakt Europese regels en richtsnoeren voor banken."],["LOM","EBA-richtsnoeren voor kredietverlening en -monitoring (Loan Origination and Monitoring)."]],
   check:{ v:"Wat is het directe gevolg van een zwakke SREP-score voor een bank?", o:["Een lagere hypotheekrente","Een hogere pijler 2-kapitaaleis of extra maatregelen","Geen toezicht meer door DNB","Automatische NHG op alle leningen"], g:1, u:"De SREP-uitkomst bepaalt onder meer de pijler 2-kapitaaleis. Een zwakke score betekent meer kapitaal of maatregelen, wat ook de prijs en het beleid voor hypotheken kan raken." } },
@@ -3637,7 +3642,7 @@ const OPL_BHM_MODULES = [
 <li>Vroegsignalering en bijzonder beheer.</li>
 <li>Voorzieningen voor verwachte verliezen (IFRS 9) en kapitaal voor onverwachte verliezen.</li></ul>
 <h3>Kapitaal</h3>
-<p>Grote banken berekenen hun kapitaalbeslag met interne modellen (IRB), kleinere met vaste standaardwegingen. Toezichthouders zetten ondergrenzen, zoals de minimale risicoweging die DNB voor hypotheken heeft ingesteld, zodat modellen het risico niet te laag inschatten.</p>`,
+<p>Grote banken berekenen hun kapitaalbeslag met interne modellen (IRB), kleinere met vaste standaardwegingen. Toezichthouders kunnen ondergrenzen opleggen zodat modellen het risico niet te laag inschatten. DNB had van januari 2022 tot 30 november 2026 een minimale risicoweging voor hypotheken; die maatregel is niet verlengd. Vanaf 2025 geldt daarnaast de output floor uit CRR III: interne modellen mogen het kapitaal niet onder een stijgend percentage van de standaardbenadering laten uitkomen.</p>`,
   begrippen:[["PD","Kans op wanbetaling (probability of default)."],["LGD","Verliespercentage bij wanbetaling (loss given default)."],["EAD","Openstaande schuld bij wanbetaling (exposure at default)."],["IFRS 9","Verslaggevingsstandaard voor voorzieningen op verwachte kredietverliezen."],["IRB","Interne modellen voor kapitaalberekening (internal ratings based)."]],
   check:{ v:"Welke factor verlaagt vooral de LGD voor de geldverstrekker?", o:["Een hogere rente","Een lage LTV of NHG","Een langere looptijd","Een variabele rente"], g:1, u:"Bij een lage LTV dekt de woning de schuld ruim, en bij NHG vergoedt het fonds het verlies onder voorwaarden." } },
 
@@ -4038,9 +4043,15 @@ function vertaalTool(){
       <label class="f" for="entities">Namen die niet vertaald worden</label>
       <textarea class="i vt-ta" id="entities" rows="4" placeholder="Wordt automatisch gevuld na upload (klanten en adviseur)"></textarea>
       <div class="hint">Eén volledige naam per regel. Varianten zoals “Case, J.” worden automatisch herkend.</div>
+      <label class="f" for="glossary">Woordenlijst: eigen voorkeurstermen (optioneel)</label>
+      <textarea class="i vt-ta" id="glossary" rows="3" placeholder="assessed charge = housing cost test&#10;responsible mortgage amount = maximum responsible mortgage"></textarea>
+      <div class="hint">Eén term per regel: <em>standaard Engelse term = jouw voorkeur</em>. Geldt voor de hele vertaling en gaat mee in de prompt.</div>
       <label class="f" for="skipPages">Pagina’s niet vertalen (optioneel)</label>
       <input class="i" type="text" id="skipPages" placeholder="bijv. 72-79 (renteblad en voorwaarden)">
       <div class="hint">Handig voor bijlagen van derden. Komma’s en streepjes: 3, 10-12.</div>
+      <label class="f" for="fontSel">Lettertype van de vertaling</label>
+      <select class="i" id="fontSel"><option value="auto">Automatisch (Open Sans als het rapport dat gebruikt, anders Helvetica)</option><option value="opensans">Altijd Open Sans</option><option value="helvetica">Altijd Helvetica</option></select>
+      <label class="vt-chk"><input type="checkbox" id="stripNl" checked> <span>Nederlandse tekst ook uit het PDF-bestand verwijderen (zoeken en kopiëren geeft dan alleen Engels)</span></label>
       <label class="vt-chk"><input type="checkbox" id="addNote" checked> <span>Vermelding op pagina 1: <em>“English translation for information purposes only. The Dutch original is legally binding.”</em></span></label>
       <button type="button" class="btn btn-o btn-sm" id="btnRebuild" style="margin-top:12px">Opnieuw vertalen</button>
     </div>
@@ -4058,6 +4069,8 @@ function vertaalTool(){
     <div class="panel cut" id="previewCard">
       <div class="vt-kop"><h2>Voorvertoning</h2>
         <div class="vt-nav"><button type="button" class="btn btn-o btn-sm" id="prev">‹ Vorige</button><span id="pageNo"></span><button type="button" class="btn btn-o btn-sm" id="next">Volgende ›</button></div></div>
+      <div class="vt-pvtools"><label class="vt-chk"><input type="checkbox" id="markOpen" checked> <span>Onvertaalde tekst oranje markeren</span></label><span id="pageInfo" class="hint" style="margin:0"></span>
+        <div class="vt-nav"><button type="button" class="btn btn-o btn-sm" id="prevOpen" title="Vorige pagina met onvertaalde tekst">‹ Onvertaald</button><button type="button" class="btn btn-o btn-sm" id="nextOpen" title="Volgende pagina met onvertaalde tekst">Onvertaald ›</button></div></div>
       <div class="vt-pv">
         <figure><figcaption>Origineel (NL)</figcaption><div class="vt-cw"><canvas id="cvSrc"></canvas></div></figure>
         <figure><figcaption>Vertaling (EN)</figcaption><div class="vt-cw"><canvas id="cvOut"></canvas></div></figure>
@@ -4070,12 +4083,25 @@ function vertaalTool(){
       <div id="missingList"></div>
       <div class="vt-acties">
         <button type="button" class="btn btn-k btn-sm" id="btnApply">Toepassen</button>
-        <button type="button" class="btn btn-o btn-sm" id="btnCopy">Kopieer als prompt</button>
-        <button type="button" class="btn btn-o btn-sm" id="btnImport">Importeer JSON</button>
-        <button type="button" class="btn btn-o btn-sm" id="btnExport">Exporteer eigen vertalingen</button>
+        <button type="button" class="btn btn-o btn-sm" id="btnImport" title="Een of meer vertaalgeheugen-bestanden (.json) inlezen, bijv. van collega’s">Importeer vertaalgeheugen</button>
+        <button type="button" class="btn btn-o btn-sm" id="btnExport" title="Alle eigen vertalingen opslaan als bestand, geanonimiseerd">Exporteer vertaalgeheugen</button>
         <span id="importMsg" class="hint" style="margin:0"></span>
       </div>
-      <input type="file" id="importInput" accept=".json,application/json" hidden>
+      <input type="file" id="importInput" accept=".json,application/json" multiple hidden>
+      <div class="vt-steps">
+        <div>
+          <h3>Snel alles laten vertalen door een AI-assistent</h3>
+          <p class="hint" style="margin-top:0">1. Kopieer de prompt. Namen, bedragen en data worden vervangen door {0}, {1}… zodat ze het rapport niet verlaten. Controleer wel op andere persoonsgegevens (werkgever, adres) en gebruik alleen een AI-dienst die je organisatie heeft goedgekeurd.</p>
+          <button type="button" class="btn btn-o btn-sm" id="btnCopy">Kopieer prompt</button>
+          <div id="promptBox" hidden style="margin-top:10px"><textarea id="promptOut" class="i vt-mono" rows="6" readonly></textarea></div>
+        </div>
+        <div>
+          <h3>Antwoord terugzetten</h3>
+          <p class="hint" style="margin-top:0">2. Plak het antwoord (JSON) hieronder. De vertalingen worden direct toegepast en tellen mee in de export.</p>
+          <textarea id="answerIn" class="i vt-mono" rows="6" placeholder='{ "Nederlandse zin {0}": "English sentence {0}" }'></textarea>
+          <div class="vt-acties" style="margin-top:8px"><button type="button" class="btn btn-k btn-sm" id="btnAnswer">Verwerk antwoord</button><span id="answerMsg" class="hint" style="margin:0"></span></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>`;

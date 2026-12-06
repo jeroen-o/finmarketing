@@ -81,9 +81,15 @@ textarea:focus,input:focus{outline:2px solid #ffd49a;border-color:var(--orange)}
 .mpg{display:inline-block;background:#fff1de;color:var(--warn);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-right:6px;cursor:pointer}
 #missingList{max-height:520px;overflow:auto;margin:8px 0 12px}
 .note{border-left:4px solid var(--orange);background:#fff8ef;padding:10px 14px;border-radius:6px;font-size:13.5px}
+.pvtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:-2px 0 10px;font-size:13px;color:var(--muted)}
+.pvtools .chk{margin:0}
+select{border:1px solid #c7d3df;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);width:100%}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.steps h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
+textarea.mono{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
 .err{border-left:4px solid #c0392b;background:#fdecea;padding:10px 14px;border-radius:6px;margin-top:14px}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 40px}
-@media (max-width:760px){.grid2,.pv,.mrow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.grid2,.pv,.mrow,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -117,11 +123,17 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 4
         <label class="lbl" for="entities">Namen die niet vertaald worden</label>
         <textarea id="entities" rows="4" placeholder="Wordt automatisch gevuld na upload (klanten en adviseur)"></textarea>
         <div class="hint">Eén volledige naam per regel. Voornaam, achternaam en varianten (bijv. “Case, J.”) worden automatisch herkend.</div>
+        <label class="lbl" for="glossary" style="margin-top:14px">Woordenlijst: eigen voorkeurstermen (optioneel)</label>
+        <textarea id="glossary" rows="3" placeholder="assessed charge = housing cost test&#10;responsible mortgage amount = maximum responsible mortgage"></textarea>
+        <div class="hint">Eén term per regel: <em>standaard Engelse term = jouw voorkeur</em>. Wordt toegepast op de hele vertaling en meegegeven in de prompt.</div>
       </div>
       <div>
         <label class="lbl" for="skipPages">Pagina’s niet vertalen (optioneel)</label>
         <input type="text" id="skipPages" placeholder="bijv. 72-79 (renteblad en voorwaarden geldverstrekker)">
         <div class="hint">Handig voor bijlagen van derden. Gebruik komma’s en streepjes: 3, 10-12.</div>
+        <label class="lbl" for="fontSel" style="margin-top:14px">Lettertype van de vertaling</label>
+        <select id="fontSel"><option value="auto">Automatisch (Open Sans als het rapport dat gebruikt, anders Helvetica)</option><option value="opensans">Altijd Open Sans</option><option value="helvetica">Altijd Helvetica</option></select>
+        <label class="chk"><input type="checkbox" id="stripNl" checked> <span>Nederlandse tekst ook uit het PDF-bestand verwijderen (zoeken en kopiëren geeft dan alleen Engels)</span></label>
         <label class="chk"><input type="checkbox" id="addNote" checked> <span>Vermelding op pagina 1: <em>“English translation for information purposes only. The Dutch original is legally binding.”</em></span></label>
         <div class="row" style="margin-top:12px"><button class="btn ghost" id="btnRebuild">Opnieuw vertalen</button></div>
       </div>
@@ -143,6 +155,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 4
     <section class="card" id="previewCard">
       <div class="prevhead"><h3 style="margin:0">Voorvertoning</h3>
         <div class="row"><button class="btn ghost" id="prev">‹ Vorige</button><span id="pageNo" style="min-width:130px;text-align:center;font-size:14px"></span><button class="btn ghost" id="next">Volgende ›</button></div></div>
+      <div class="pvtools"><label class="chk"><input type="checkbox" id="markOpen" checked> <span>Onvertaalde tekst oranje markeren</span></label><span id="pageInfo"></span>
+        <div class="row"><button class="btn ghost" id="prevOpen" title="Vorige pagina met onvertaalde tekst">‹ Onvertaald</button><button class="btn ghost" id="nextOpen" title="Volgende pagina met onvertaalde tekst">Onvertaald ›</button></div></div>
       <div class="pv">
         <figure><figcaption>Origineel (NL)</figcaption><div class="cw"><canvas id="cvSrc"></canvas></div></figure>
         <figure><figcaption>Vertaling (EN)</figcaption><div class="cw"><canvas id="cvOut"></canvas></div></figure>
@@ -156,12 +170,25 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 4
       <div id="missingList"></div>
       <div class="row">
         <button class="btn" id="btnApply">Toepassen</button>
-        <button class="btn ghost" id="btnCopy" title="Kopieer de ontbrekende zinnen als opdracht voor Claude">Kopieer als prompt</button>
-        <button class="btn ghost" id="btnImport">Importeer JSON</button>
-        <button class="btn ghost" id="btnExport">Exporteer eigen vertalingen</button>
+        <button class="btn ghost" id="btnImport" title="Een of meer vertaalgeheugen-bestanden (.json) inlezen, bijv. van collega’s">Importeer vertaalgeheugen</button>
+        <button class="btn ghost" id="btnExport" title="Alle eigen vertalingen opslaan als bestand, geanonimiseerd">Exporteer vertaalgeheugen</button>
         <span id="importMsg" class="hint"></span>
       </div>
-      <input type="file" id="importInput" accept=".json,application/json" hidden>
+      <input type="file" id="importInput" accept=".json,application/json" multiple hidden>
+      <div class="steps">
+        <div>
+          <h4>Snel alles laten vertalen door een AI-assistent</h4>
+          <p class="hint" style="margin-top:0">1. Kopieer de prompt. Namen, bedragen en data worden vervangen door {0}, {1}… zodat ze het rapport niet verlaten. Controleer wel op andere persoonsgegevens (werkgever, adres) en gebruik alleen een AI-dienst die je organisatie heeft goedgekeurd.</p>
+          <button class="btn ghost" id="btnCopy">Kopieer prompt</button>
+          <div id="promptBox" hidden style="margin-top:10px"><textarea id="promptOut" class="mono" rows="6" readonly></textarea></div>
+        </div>
+        <div>
+          <h4>Antwoord terugzetten</h4>
+          <p class="hint" style="margin-top:0">2. Plak het antwoord (JSON) hieronder. De vertalingen worden direct toegepast en tellen mee in de export.</p>
+          <textarea id="answerIn" class="mono" rows="6" placeholder='{ "Nederlandse zin {0}": "English sentence {0}" }'></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn" id="btnAnswer">Verwerk antwoord</button><span id="answerMsg" class="hint"></span></div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -169,13 +196,16 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 16px 4
     <b>Let op:</b> de vertaling is een hulpmiddel. Het Nederlandstalige adviesrapport blijft het juridisch geldende document. Controleer de Engelse versie voordat je deze aan een klant verstrekt.
   </section>
 </main>
-<footer>Werkt volledig offline: de PDF wordt in je browser verwerkt en nergens naartoe gestuurd. · Vertaalgeheugen afgestemd op Blinqx-adviesrapporten.</footer>
+<footer>Werkt volledig offline: de PDF wordt in je browser verwerkt en nergens naartoe gestuurd. · Vertaalgeheugen afgestemd op Blinqx-adviesrapporten. · Lettertype Open Sans (SIL Open Font License).</footer>
 
 <script type="text/plain" id="pdfjs-worker">/*PDFJS_WORKER*/</script>
 <script>/*PDFJS*/</script>
 <script>/*PDFLIB*/</script>
 <script>/*CORE*/</script>
+<script>/*FONTKIT*/</script>
+<script>/*FONTS*/</script>
 <script>/*TM*/</script>
+<script>/*TMEXTRA*/</script>
 <script>/*APP*/</script>
 </body>
 </html>

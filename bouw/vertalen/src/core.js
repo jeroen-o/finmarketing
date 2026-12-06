@@ -212,7 +212,8 @@
     const { key, vals } = toKey(s, this.tokRe);
     if (key.replace(/\{\d+\}/g, '').replace(/[\s\-–+*()/:|&,.]/g, '') === '') return { en: s, src: 'num' };
     if (this.tm[key] !== undefined) return { en: fill(this.tm[key], vals), src: 'tm' };
-    for (const r of this.rules) {
+    const multi = splitSentences(s).length > 1; // regels nooit op een hele alinea toepassen
+    for (const r of (multi ? [] : this.rules)) {
       const m = s.match(r.re);
       if (m) {
         const self = this;
@@ -231,7 +232,8 @@
       if (L && L.src !== 'num') {
         if (!lm[2]) return { en: L.en + ':', src: 'tm' };
         const V = this.lookupSentence(lm[2]);
-        return { en: L.en + ': ' + (V ? V.en : lm[2]), src: 'tm' };
+        if (V) return { en: L.en + ': ' + V.en, src: 'tm' };
+        if (!multi && lm[2].split(' ').length <= 3) return { en: L.en + ': ' + lm[2], src: 'tm' }; // korte waarde (naam, plaats)
       }
     }
     // rij met losse waarden ("Ja Nee Ja", "Beperkt Volledig Niet")

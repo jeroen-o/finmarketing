@@ -72,7 +72,7 @@ var VERTAAL_TM = [
 ["Restschuld", "Outstanding debt"],
 ["Rentelast", "Interest"],
 ["Aflossing", "Repayment"],
-["Blijven wonen", "Staying in the home"],
+["Blijven wonen", "Stay in home"],
 ["Bij het bepalen van de netto maandlasten, is geen rekening gehouden met de kortingen die je krijgt op belastingen, zoals de algemene heffingskorting, arbeidskorting, inkomensafhankelijke combinatiekorting en ouderenkorting.", "The net monthly costs do not take into account the tax credits you receive, such as the general tax credit, employed person's tax credit, income-related combination tax credit and elderly person's tax credit."],
 ["Aan dit overzicht kunnen geen rechten worden ontleend.", "No rights can be derived from this overview."],
 ["Besteedbaar inkomen", "Disposable income"],
@@ -210,8 +210,8 @@ var VERTAAL_TM = [
 ["Bij het huidige inkomen, de lopende financiële verplichtingen en de toetsrente, hoort een toetslast van {0}.", "The current income, existing financial obligations and test interest rate correspond to an assessed charge of {0}."],
 ["De berekende toetslast bedraagt {0}.", "The calculated assessed charge is {0}."],
 ["De hoogte van de hypotheek {0} wordt als verantwoord beschouwd.", "A mortgage of {0} is considered responsible."],
-["Huidige toetslast", "Current assessed charge"],
-["Verantwoorde toetslast", "Responsible assessed charge"],
+["Huidige toetslast", "Current charge"],
+["Verantwoorde toetslast", "Responsible charge"],
 ["Verantwoorde hypotheekbedrag", "Responsible mortgage amount"],
 ["Datum", "Date"],
 ["Op {0} bedraagt de hoogte van de hypotheek {1}.", "On {0} the mortgage amounts to {1}."],
@@ -362,7 +362,7 @@ var VERTAAL_TM = [
 ["Gegarandeerd inkomen", "Guaranteed income"],
 ["Premieduur", "Premium term"],
 ["Looptijd verzekering", "Insurance term"],
-["Premie totale looptijd", "Premium over total term"],
+["Premie totale looptijd", "Premium full term"],
 ["Wat als je arbeidsongeschikt wordt?", "What if you become unable to work?"],
 ["Niemand staat graag stil bij arbeidsongeschiktheid, maar het is goed om te weten wat het voor jullie betekent.", "Nobody likes to think about becoming unable to work, but it is good to know what it would mean for you."],
 ["Daarom hebben we twee situaties voor je doorgerekend.", "That is why we have calculated two scenarios for you."],
@@ -1377,12 +1377,12 @@ VERTAAL_TM = VERTAAL_TM.concat([
 ["bedrag WW", "unemployment"],
 ["bedrag AO", "disability"],
 ["Eigen risico AO in mnd", "Waiting period disability in mths"],
-["Eigen risico AO in", "Waiting period disability in"],
+["Eigen risico AO in", "Disability deferral in"],
 ["mnd", "mths"],
 ["Uitkering bij WW in maanden", "Unemployment benefit in months"],
 ["Uitkering bij", "Benefit for"],
 ["WW in maanden", "unemployment in months"],
-["Keuring AO", "Disability assessment"],
+["Keuring AO", "Disability exam"],
 ["Premie AO", "Disability premium"],
 ["Premie WW", "Unemployment premium"],
 ["Kenmerken Woonlastenverzekering Verzekerd", "Housing cost insurance features Sum insured"],
@@ -1445,3 +1445,8 @@ VERTAAL_KEEP = VERTAAL_KEEP.concat(["Jessie {0}","Jesse {0}","Jessie Floor","Jes
   });
   VERTAAL_TM = VERTAAL_TM.concat(add);
 })();
+VERTAAL_TM = VERTAAL_TM.concat([
+["toegevoegd aan de eigen middelen via een overbruggingshypotheek.", "is added to your own funds through a bridging mortgage."],
+["De korting op de hypotheekrente is van toepassing vanwege Actieve Betaalrekening: -{0} en Energielabel A: -{1} .", "The mortgage interest discount applies because of Active current account: -{0} and Energy label A: -{1} ."],
+["De korting op de hypotheekrente is van toepassing vanwege {0}.", "The mortgage interest discount applies because of {0}."]
+]);
