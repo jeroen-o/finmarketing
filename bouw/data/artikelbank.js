@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -517,7 +517,30 @@ function viewArtikelbank(item){
       "**Post van uw verzekeraar.** Veranderen premies of voorwaarden per 1 januari? Lees de brief en kijk of uw dekking nog past."] },
     slot:{ je:"Fijne feestdagen en een gezond en goed 2027 gewenst!", u:"Wij wensen u fijne feestdagen en een gezond en goed 2027." },
     post:{ je:"Het jaar is bijna om. Extra aflossen, schenken of je pensioen aanvullen? Dat moet vaak vóór 31 december. In onze decembernieuwsbrief staat een korte checklist, plus tips voor een veilige winter.",
-           u:"Het jaar is bijna om. Extra aflossen, schenken of uw pensioen aanvullen? Dat moet vaak vóór 31 december. In onze decembernieuwsbrief staat een korte checklist, plus tips voor een veilige winter." } } };
+           u:"Het jaar is bijna om. Extra aflossen, schenken of uw pensioen aanvullen? Dat moet vaak vóór 31 december. In onze decembernieuwsbrief staat een korte checklist, plus tips voor een veilige winter." } },
+    januari: {
+    naam:"Januari 2027",
+    sel:["administratie","pensioengat","onderverzekering","auto-winter"],
+    onderwerp:{ je:"Een goed begin van 2027", u:"Een goed begin van 2027" },
+    preheader:{ je:"Vijf kleine dingen waarmee je het jaar goed begint, plus tips bij gladheid.", u:"Vijf kleine zaken waarmee u het jaar goed begint, plus tips bij gladheid." },
+    intro:{ je:["Hoi,","De beste wensen voor 2027! Een nieuw jaar is een mooi moment om je geldzaken op een rij te zetten. Geen grote voornemens, wel een paar kleine dingen die je nu regelt en waar je de rest van het jaar plezier van hebt."],
+            u:["Beste lezer,","De beste wensen voor 2027! Een nieuw jaar is een mooi moment om uw geldzaken op een rij te zetten. Geen grote voornemens, wel een paar kleine zaken die u nu regelt en waar u de rest van het jaar plezier van heeft."] },
+    lijstKop:"Goed beginnen aan 2027",
+    lijst:{ je:[
+      "**Jaaroverzichten.** In januari en februari komen de jaaroverzichten van je bank, hypotheek en pensioen binnen. Bewaar ze: je hebt ze nodig voor je belastingaangifte.",
+      "**Voorlopige aanslag.** Krijg je elke maand geld terug van de Belastingdienst, of betaal je bij? Kijk of de voorlopige aanslag voor 2027 nog past bij je inkomen en hypotheek.",
+      "**Je budget.** Per 1 januari veranderen vaak belastingen, toeslagen en premies. Kijk of je maandbudget nog klopt.",
+      "**Buffer.** Laat elke maand na je salaris automatisch een vast bedrag naar je spaarrekening gaan. Dan spaar je zonder erover na te denken.",
+      "**Veranderingen doorgeven.** Ander werk, een verbouwing, gezinsuitbreiding of een nieuwe auto? Geef het door, zodat je verzekeringen en je hypotheek blijven passen."],
+      u:[
+      "**Jaaroverzichten.** In januari en februari komen de jaaroverzichten van uw bank, hypotheek en pensioen binnen. Bewaar ze: u heeft ze nodig voor uw belastingaangifte.",
+      "**Voorlopige aanslag.** Krijgt u elke maand geld terug van de Belastingdienst, of betaalt u bij? Kijk of de voorlopige aanslag voor 2027 nog past bij uw inkomen en hypotheek.",
+      "**Uw budget.** Per 1 januari veranderen vaak belastingen, toeslagen en premies. Kijk of uw maandbudget nog klopt.",
+      "**Buffer.** Laat elke maand na uw salaris automatisch een vast bedrag naar uw spaarrekening gaan. Dan spaart u zonder erover na te denken.",
+      "**Veranderingen doorgeven.** Ander werk, een verbouwing, gezinsuitbreiding of een nieuwe auto? Geef het door, zodat uw verzekeringen en uw hypotheek blijven passen."] },
+    slot:{ je:"Een goed en gezond 2027 gewenst!", u:"Wij wensen u een goed en gezond 2027." },
+    post:{ je:"Nieuw jaar, frisse start. Jaaroverzichten bewaren, je voorlopige aanslag checken en automatisch sparen: in onze januarinieuwsbrief staan vijf kleine dingen om het jaar goed te beginnen.",
+           u:"Nieuw jaar, frisse start. Jaaroverzichten bewaren, uw voorlopige aanslag controleren en automatisch sparen: in onze januarinieuwsbrief staan vijf kleine zaken om het jaar goed te beginnen." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
@@ -542,24 +565,25 @@ ${e ? `<tr><td style="padding:0 28px 8px;font-size:15px;line-height:1.5">${e.int
 <tr><td style="padding:18px 28px;border-top:1px solid #e5e5e5;font-size:15px;line-height:1.5">${e?`<p style="margin:0 0 10px;font-weight:bold">${esc(e.slot[vk()])}</p>`:""}${esc(cta())}</td></tr>
 <tr><td style="padding:0 28px 24px;font-size:12px;color:#777777">Algemene informatie, stand van zaken december 2026. Geen persoonlijk advies.</td></tr>
 </table></td></tr></table>`; };
-  const kies = () => { ab.editie="december"; ab.sel=[...EDITIES.december.sel]; ab.thema="Alle"; $$("#ab-f [data-th]").forEach(x=>{x.classList.toggle("btn-k",x.dataset.th==="Alle");x.classList.toggle("btn-o",x.dataset.th!=="Alle");}); draw(); $("#ab-nb").scrollIntoView({behavior:"smooth"}); };
+  const edKnoppen = huidig => Object.entries(EDITIES).filter(([k])=>k!==huidig).map(([k,e])=>`<button class="btn btn-y btn-sm" data-ed="${k}">Kant-en-klaar: ${esc(e.naam.toLowerCase())}</button>`).join("");
+  const kies = k => { ab.editie=k; ab.sel=[...EDITIES[k].sel]; ab.thema="Alle"; $$("#ab-f [data-th]").forEach(x=>{x.classList.toggle("btn-k",x.dataset.th==="Alle");x.classList.toggle("btn-o",x.dataset.th!=="Alle");}); draw(); $("#ab-nb").scrollIntoView({behavior:"smooth"}); };
   const nb = () => { const l = gekozen(), el = $("#ab-nb");
-    if(!l.length){ el.innerHTML = `<h2>Nieuwsbrief en social posts</h2><p class="hint" style="margin:0">Vink bij de artikelen hieronder <b>In nieuwsbrief</b> aan (3 tot 5 werkt goed). Dan maak je hier in één keer de nieuwsbrief, een aankondigingspost en social posts per kanaal.</p><div style="margin-top:10px"><button class="btn btn-y btn-sm" id="ab-nb-dec">Kant-en-klaar: nieuwsbrief december 2026</button></div>`; $("#ab-nb-dec").onclick=kies; return; }
+    if(!l.length){ el.innerHTML = `<h2>Nieuwsbrief en social posts</h2><p class="hint" style="margin:0">Vink bij de artikelen hieronder <b>In nieuwsbrief</b> aan (3 tot 5 werkt goed). Dan maak je hier in één keer de nieuwsbrief, een aankondigingspost en social posts per kanaal.</p><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${edKnoppen(null)}</div>`; $$("[data-ed]",el).forEach(b=>b.onclick=()=>kies(b.dataset.ed)); return; }
     const blok = (titel, key, tekst) => `<div style="border:1px solid var(--line,#ddd);padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:.9rem">${esc(titel)}</b><button class="btn btn-o btn-sm" data-nb="${key}">Kopieer</button></div><pre style="white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0 0;max-height:220px;overflow:auto">${esc(tekst)}</pre></div>`;
     const T = {}; let socialHtml = ""; const e = ed();
     if(e){ T.ond = e.onderwerp[vk()]; T.pre = e.preheader[vk()]; }
     T.html = nbHtml(l); T.txt = nbTekst(l); T.aank = aankondiging(l);
     l.forEach((a,i)=>{ const sp = socials(a); socialHtml += `<details ${i===0?"open":""} style="margin:6px 0"><summary style="cursor:pointer;font-weight:700">${esc(a.t)}</summary>` + Object.entries(sp).map(([k,v])=>{ T[`${k}-${i}`]=v; return blok(k, `${k}-${i}`, v); }).join("") + `</details>`; });
     el.innerHTML = `<h2>Nieuwsbrief en social posts <span class="badge cat">${l.length} artikel${l.length>1?"en":""}</span>${e?` <span class="badge cat">Editie ${esc(e.naam)}</span>`:""}</h2>
-      ${e?`<p class="hint">Kant-en-klare editie met intro, checklist ‘${esc(e.lijstKop)}’ en vier winterartikelen. Vink gerust artikelen aan of uit.</p>${blok("Onderwerpregel","ond",T.ond)}${blok("Preheader (voorbeeldtekst in de inbox)","pre",T.pre)}`:""}
+      ${e?`<p class="hint">Kant-en-klare editie met intro, checklist ‘${esc(e.lijstKop)}’ en een selectie passende artikelen. Vink gerust artikelen aan of uit.</p>${blok("Onderwerpregel","ond",T.ond)}${blok("Preheader (voorbeeldtekst in de inbox)","pre",T.pre)}`:""}
       <p class="hint">Volgorde = volgorde van aanvinken. Vul hierboven je website in; vervang daarna <b>[link naar artikel]</b> door de link naar het artikel op je eigen site.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn btn-k btn-sm" data-nb="html">Kopieer nieuwsbrief (HTML)</button><button class="btn btn-o btn-sm" data-nb="txt">Kopieer nieuwsbrief (tekst)</button><button class="btn btn-o btn-sm" id="ab-nb-voorbeeld">Voorbeeld</button><button class="btn btn-o btn-sm" id="ab-nb-leeg">Selectie wissen</button>${e?"":`<button class="btn btn-y btn-sm" id="ab-nb-dec">Kant-en-klaar: december 2026</button>`}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn btn-k btn-sm" data-nb="html">Kopieer nieuwsbrief (HTML)</button><button class="btn btn-o btn-sm" data-nb="txt">Kopieer nieuwsbrief (tekst)</button><button class="btn btn-o btn-sm" id="ab-nb-voorbeeld">Voorbeeld</button><button class="btn btn-o btn-sm" id="ab-nb-leeg">Selectie wissen</button>${edKnoppen(ab.editie)}</div>
       ${blok("Aankondigingspost: nieuwe nieuwsbrief (LinkedIn/Facebook)", "aank", T.aank)}
       <h3 style="margin:14px 0 4px">Social posts per artikel</h3>${socialHtml}
       <p class="hint" style="margin-top:8px">Instagram toont geen klikbare links in posts; zet de link in je bio. Plaats posts gespreid, bijvoorbeeld één per werkdag na verzending van de nieuwsbrief.</p>`;
     $$("[data-nb]",el).forEach(b=>b.onclick=async()=>toast(await copyText(T[b.dataset.nb])?"Gekopieerd":"Kopiëren lukte niet"));
     $("#ab-nb-leeg").onclick=()=>{ ab.sel=[]; ab.editie=null; draw(); };
-    if($("#ab-nb-dec")) $("#ab-nb-dec").onclick=kies;
+    $$("[data-ed]",el).forEach(b=>b.onclick=()=>kies(b.dataset.ed));
     $("#ab-nb-voorbeeld").onclick=()=>{ const w=window.open("","_blank"); if(!w){ toast("Pop-up geblokkeerd"); return; } w.document.write(`<!doctype html><meta charset="utf-8"><title>Voorbeeld nieuwsbrief</title><body style="margin:0">${T.html}</body>`); w.document.close(); };
   };
   [["ab-k","kantoor"],["ab-t","tel"],["ab-w","web"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{ ab[k]=e.target.value; draw(); }));
