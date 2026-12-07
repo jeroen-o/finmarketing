@@ -50,6 +50,12 @@ Krabsporen op de bank of een aangevreten deur vallen vaak buiten je inboedel- of
 ## Dierenartskosten
 Een operatie kan honderden tot duizenden euro's kosten. Een dierenziektekostenverzekering kan helpen. Let op wachttijden, uitsluitingen voor bestaande aandoeningen en leeftijdsgrenzen.
 
+## Mee op vakantie
+Je aansprakelijkheidsverzekering geldt meestal ook in het buitenland. Een dierenziektekostenverzekering niet altijd; kijk in de voorwaarden. Voor reizen naar het buitenland heeft je hond of kat een paspoort, chip en geldige vaccinaties nodig.
+
+## Huren of een appartement
+In een huurcontract of het reglement van de VvE kunnen regels staan over huisdieren. Lees die voordat je een dier neemt. Laat het dier schade achter in een huurwoning, dan kan de verhuurder die bij je verhalen.
+
 ## Oppas en uitlaatservice
 Laat je je hond uit door een ander, of past iemand op? Vraag na hoe de aansprakelijkheid dan geregeld is.`,
     post:"Bijt je hond iemand of rent hij een fietser omver? Als eigenaar ben je aansprakelijk. Een AVP dekt dat meestal, maar krabsporen in je eigen huis vaak niet." },
@@ -63,6 +69,12 @@ Krabsporen op de bank of een aangevreten deur vallen vaak buiten uw inboedel- of
 
 ## Dierenartskosten
 Een operatie kan honderden tot duizenden euro's kosten. Een dierenziektekostenverzekering kan helpen. Let op wachttijden, uitsluitingen voor bestaande aandoeningen en leeftijdsgrenzen.
+
+## Mee op vakantie
+Uw aansprakelijkheidsverzekering geldt meestal ook in het buitenland. Een dierenziektekostenverzekering niet altijd; kijk in de voorwaarden. Voor reizen naar het buitenland heeft uw hond of kat een paspoort, chip en geldige vaccinaties nodig.
+
+## Huren of een appartement
+In een huurcontract of het reglement van de VvE kunnen regels staan over huisdieren. Lees die voordat u een dier neemt. Laat het dier schade achter in een huurwoning, dan kan de verhuurder die bij u verhalen.
 
 ## Oppas en uitlaatservice
 Laat u uw hond uit door een ander, of past iemand op? Vraag na hoe de aansprakelijkheid dan geregeld is.`,

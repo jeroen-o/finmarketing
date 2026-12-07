@@ -95,6 +95,12 @@ Onderhoud van dak, gevel, lift en trappenhuis, de opstalverzekering van het gebo
 ## Wat betekent het voor je hypotheek?
 Een te lage VvE-bijdrage lijkt gunstig, maar kan later een flinke extra rekening betekenen. Neem de bijdrage mee in je maandlasten en vraag je adviseur hoe je ruimte houdt voor onverwachte kosten.
 
+## Verplicht sparen
+Een VvE moet elk jaar geld opzij zetten voor groot onderhoud. Dat bedrag is gebaseerd op het onderhoudsplan, of op minimaal 0,5% van de herbouwwaarde van het gebouw. Is het reservefonds klein, terwijl er grote klussen aankomen? Dan kan de VvE de bijdrage verhogen of een extra bijdrage vragen.
+
+## Lees de splitsingsakte en het reglement
+Daarin staat wat van jou is en wat gezamenlijk, en welke regels gelden. Bijvoorbeeld over huisdieren, verhuur, het leggen van een harde vloer of het plaatsen van zonnepanelen. Zo kom je na de koop niet voor verrassingen te staan.
+
 ## Verzekering
 De opstal is via de VvE verzekerd. Je inboedel en je eigen verbeteringen, zoals een nieuwe keuken, verzeker je zelf.`,
   post:"Appartement op het oog? Vraag het onderhoudsplan en de stand van het reservefonds op. Een lage VvE-bijdrage is niet altijd een voordeel." },
@@ -142,6 +148,14 @@ Plan je te verkopen? Laat dan vooraf uitrekenen wat je huis ongeveer oplevert, w
 - Een lege accu of bevroren motor.
 - Schade door slecht onderhoud, zoals versleten banden.
 
+## Goed voorbereid de weg op
+- Winterbanden zijn in Nederland niet verplicht, maar geven bij kou en sneeuw veel meer grip. In een aantal landen, zoals Duitsland en Oostenrijk, gelden wel regels bij winterse omstandigheden.
+- Maak je ruiten helemaal vrij voordat je wegrijdt. Rijden met een klein kijkgaatje is gevaarlijk en kan een boete opleveren.
+- Vul je ruitensproeier met antivriesvloeistof.
+
+## Op wintersport met de auto
+Kijk of je pechhulp ook in het buitenland geldt, en neem sneeuwkettingen mee als je de bergen in gaat. Zijn ze verplicht en heb je ze niet bij je, dan kan dat bij schade gevolgen hebben.
+
 ## Na schade
 Maak foto's, vul samen met de andere partij een schadeformulier in en meld het op tijd. Bij allrisk: denk na of je de schade claimt of zelf betaalt vanwege je schadevrije jaren.`,
   post:"Van de weg geglibberd? Alleen met allrisk wordt schade aan je eigen auto meestal vergoed. Check je dekking voordat het vriest." },
@@ -156,6 +170,12 @@ Veel verzekeraars bieden die garantie als je de waarde hebt vastgesteld met hun 
 
 ## Let op limieten
 Voor sieraden, kunst, audio- en computerapparatuur gelden vaak maximale bedragen. Heb je meer, kijk dan of je dat apart kunt verzekeren.
+
+## Wat telt allemaal mee?
+Meer dan je denkt: meubels, kleding, keukenspullen, boeken, fietsen in de schuur en tuinmeubels. Huur je je woning en heb je zelf een keuken of vloer laten plaatsen? Dan valt dat vaak onder het ‘huurdersbelang’, dat je ook moet meeverzekeren.
+
+## En je opstal?
+Heb je een koophuis, controleer dan ook de opstalverzekering. Die gaat uit van de herbouwwaarde, niet van de verkoopwaarde. Na een uitbouw, dakkapel of verduurzaming kan die herbouwwaarde flink hoger zijn. Bouwkosten zijn de laatste jaren bovendien sterk gestegen.
 
 ## Doe dit nu
 - Vul de inboedelwaardemeter opnieuw in.
@@ -174,6 +194,12 @@ Je inboedelverzekering dekt vaak alleen schade door brand, inbraak of water. Een
 ## Zzp'er
 Gebruik je je laptop voor je bedrijf? Dan kan je inboedelverzekering zakelijk gebruik uitsluiten. Kijk naar een zakelijke inventarisverzekering.
 
+## Je thuiswerkplek
+Een goede bureaustoel, een extra scherm en een printer: samen al snel een paar duizend euro. Heb je die zelf gekocht, dan horen ze bij je inboedel. Tel ze mee als je de waarde van je inboedel bepaalt. Heeft je werkgever ze betaald, dan blijven ze vaak van de werkgever.
+
+## Gegevens op je laptop
+Wordt je laptop gestolen, dan ben je niet alleen het apparaat kwijt. Staan er gegevens van klanten op, dan kan dat een datalek zijn. Werk je als zelfstandige, kijk dan of een cyberverzekering past. Voor iedereen geldt: zet een wachtwoord op je laptop en maak back-ups.
+
 ## Schade aan andermans spullen
 Laat je koffie omvallen over de laptop van een ander, dan kan je aansprakelijkheidsverzekering helpen. Spullen die je leent, zijn vaak uitgesloten.`,
   post:"Koffie over je laptop? Gewoon ‘thuis verzekerd’ is niet genoeg: alleen met allrisk wordt een ongelukje vaak gedekt. En de laptop van de zaak valt er meestal niet onder." },
@@ -185,6 +211,14 @@ Laat je koffie omvallen over de laptop van een ander, dan kan je aansprakelijkhe
 - Fotografeer dure spullen apart, met merk en serienummer.
 - Scan of fotografeer aankoopbonnen en garantiebewijzen.
 - Bewaar alles in de cloud of op een plek buiten je huis.
+
+## Extra aandacht voor waardevolle spullen
+- Laat sieraden, kunst en verzamelingen taxeren. Met een taxatierapport is bij schade de waarde duidelijk.
+- Noteer het framenummer van je fiets en e-bike, en bewaar de aankoopnota.
+- Fotografeer ook wat je niet zo snel mist: gereedschap in de schuur, de inhoud van de zolder, tuinmeubels.
+
+## Handig voor je verzekerde bedrag
+Met een overzicht van je spullen kun je ook beter inschatten of je verzekerde bedrag nog klopt. Gebruik het als je de inboedelwaardemeter van je verzekeraar invult.
 
 ## Elk jaar bijwerken
 Kies een vast moment, bijvoorbeeld na de feestdagen, om nieuwe spullen toe te voegen.
@@ -220,6 +254,13 @@ Veel platforms bieden een eigen verzekering tijdens de verhuur. Lees goed wat di
 - Een woonverzekering dekt schade door huurders vaak niet, of alleen beperkt.
 - Je hypotheekvoorwaarden en de VvE kunnen verhuur verbieden of beperken.
 
+## Gemeente en belasting
+- Veel gemeenten hebben regels voor vakantieverhuur, zoals een registratienummer, een meldplicht of een maximum aantal nachten per jaar. Vaak moet je ook toeristenbelasting afdragen.
+- Inkomsten uit verhuur kunnen belast zijn. Hoe, hangt af van wat je verhuurt en hoe vaak. Kijk op de website van de Belastingdienst of vraag je adviseur.
+
+## Als er iets misgaat
+Spreek vooraf een borg af en leg de staat van je spullen vast met foto's en een checklist. Meld schade direct bij het platform; daarvoor gelden vaak korte termijnen.
+
 ## Voordat je verhuurt
 - Lees de voorwaarden van je verzekeraar en geldverstrekker.
 - Vraag je adviseur of je een aanvulling nodig hebt.
@@ -233,6 +274,15 @@ Reis je naar een gebied met code oranje of rood, dan kan je reisverzekering bepa
 
 ## Annuleren
 Verandert het reisadvies na het boeken naar oranje of rood? Dan kun je met een annuleringsverzekering soms annuleren. Kijk in de voorwaarden welke situaties zijn gedekt. Vaak moet de verzekering al zijn afgesloten voordat de situatie ontstond.
+
+## Kijk ook naar je dekkingsgebied
+Een reisverzekering geldt vaak standaard in Europa. Ga je verder weg, dan heb je soms een werelddekking nodig. Controleer dat vóór vertrek, zeker bij een verre reis die je last minute boekt.
+
+## Wintersport en avontuur
+Skiën, duiken of een trektocht in de bergen: voor zulke activiteiten is vaak een aanvullende dekking nodig. Zonder die dekking kunnen kosten voor bijvoorbeeld een helikoptertransport of je beschadigde ski's voor eigen rekening komen.
+
+## Doorlopend of per reis?
+Ga je meerdere keren per jaar weg, dan is een doorlopende reisverzekering vaak voordeliger. Let op de maximale reisduur per reis; die is vaak 60 of 180 dagen.
 
 ## Tips
 - Download de app Reisadvies of kijk op nederlandwereldwijd.nl voordat je boekt en vlak voor vertrek.
@@ -314,6 +364,12 @@ Gebruik je de lening voor je eigen huis? Dan kan de rente aftrekbaar zijn, mits 
 ## Combineren met schenken
 Ouders kunnen elk jaar een deel van de lening of de rente kwijtschelden binnen de schenkvrijstelling. Leg ook dat vast.
 
+## De hypotheekverstrekker kijkt mee
+Leen je naast je hypotheek ook van je ouders? Dan telt de geldverstrekker de maandlasten van de familielening meestal mee bij de vraag hoeveel je kunt lenen. Bespreek de familielening dus vooraf met je adviseur.
+
+## Wat als je ouders overlijden?
+De lening loopt dan niet zomaar af. Het bedrag dat je nog schuldig bent, hoort bij de nalatenschap. Vaak wordt het verrekend met jouw erfdeel. Hebben je ouders in hun testament iets anders geregeld, dan geldt dat. Een notaris kan helpen om dit vooraf goed vast te leggen.
+
 ## Praat erover
 Bespreek het met broers en zussen. Duidelijkheid voorkomt later onbegrip.`,
   post:"Lenen van je ouders voor een huis? Leg het schriftelijk vast, met zakelijke rente en een aflosschema. Dan blijft het fiscaal en in de familie goed geregeld." },
@@ -334,6 +390,12 @@ De Belastingdienst kan tot vijf jaar terug een aanslag aanpassen. Bewaar je aang
 - Loonstroken en jaaropgaven.
 - Facturen van verbouwingen (voor de waarde en voor je verzekering).
 
+## Ondernemer? Zeven jaar
+Heb je een eigen bedrijf, dan geldt een wettelijke bewaarplicht van zeven jaar voor je administratie. Voor sommige stukken over onroerend goed is dat zelfs tien jaar.
+
+## Denk aan je naasten
+Maak een overzicht van je rekeningen, polissen, pensioenen, abonnementen en de plek waar belangrijke papieren liggen. Vertel iemand die je vertrouwt waar dat overzicht te vinden is. Bij ziekte of overlijden scheelt dat je naasten veel zoekwerk.
+
 ## Digitaal of op papier?
 Digitaal mag, als de stukken goed leesbaar zijn. Zet ze in een beveiligde omgeving en maak een back-up.`,
   post:"Hypotheekakte, polisbladen en testament: altijd bewaren. Aangiftes en bewijsstukken: minstens vijf jaar. Tijd om je map op orde te brengen?" },
@@ -347,6 +409,12 @@ Reiskosten, boodschappen en minder uren werken tellen op. Minder werken betekent
 - Je gemeente kan ondersteuning bieden, zoals respijtzorg en een mantelzorgwaardering.
 - Veel werkgevers hebben regelingen, zoals zorgverlof of flexibele uren.
 - Een volmacht of levenstestament van degene voor wie je zorgt, maakt het makkelijker om zaken te regelen.
+
+## Verlof van je werk
+Werknemers hebben recht op kortdurend zorgverlof: per jaar maximaal twee keer het aantal uren dat je per week werkt, met doorbetaling van 70% van je loon. Voor langere zorg is er langdurend zorgverlof, dat meestal onbetaald is. Bespreek met je werkgever wat mogelijk is.
+
+## Samen wonen of een mantelzorgwoning
+Gaat je naaste bij je inwonen, of komt er een mantelzorgwoning in de tuin? Dat kan gevolgen hebben voor uitkeringen en toeslagen, en voor je woonverzekeringen. Een mantelzorgwoning mag vaak zonder vergunning worden geplaatst, maar wel onder voorwaarden. Vraag het na bij je gemeente.
 
 ## Jouw hypotheek en pensioen
 Ga je minder werken? Laat dan uitrekenen of je hypotheek betaalbaar blijft en wat het betekent voor je pensioen. Dan kun je zorgen zonder je eigen toekomst te vergeten.`,
