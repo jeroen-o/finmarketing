@@ -1,0 +1,421 @@
+/* ============ Artikelbank: eigen nieuwsartikelen voor website en nieuwsbrief. Peildatum december 2026. ============ */
+const ARTIKELEN = [
+{ id:"oversluiten-rekensom", thema:"Hypotheek", t:"Oversluiten: eerst rekenen, dan beslissen",
+  intro:"Een lagere rente bij een andere bank klinkt aantrekkelijk. Maar of oversluiten loont, hangt af van wat je eerst moet betalen om over te stappen.",
+  body:`## Drie kostenposten
+- **Vergoeding voor vervroegde aflossing** (boeterente) als je rentevaste periode nog loopt. Veel hypotheken hebben een boetevrij deel per jaar.
+- **Notaris en taxatie** voor de nieuwe hypotheek.
+- **Advies en bemiddeling** voor de nieuwe hypotheek.
+
+## Zo reken je het na
+Tel de kosten bij elkaar op en deel ze door wat je per maand bespaart. De uitkomst is het aantal maanden dat het duurt voordat je de kosten hebt terugverdiend. Ligt dat punt ver weg, of ga je binnen die tijd misschien verhuizen, dan levert oversluiten weinig op.
+
+## Alternatieven
+- Rentemiddeling bij je huidige bank: de boete wordt in de nieuwe rente verwerkt.
+- Een lagere risico-opslag aanvragen als je woning meer waard is geworden of je hebt afgelost.
+- Het boetevrije deel gebruiken om extra af te lossen.
+
+Een adviseur zet de varianten naast elkaar, inclusief de fiscale gevolgen.`,
+  post:"Lagere rente bij een andere bank? Reken eerst uit hoe lang het duurt voordat je de overstapkosten hebt terugverdiend. Soms is rentemiddeling of een lagere risico-opslag bij je eigen bank slimmer." },
+
+{ id:"annuiteit-lineair", thema:"Hypotheek", t:"Annuïtair of lineair: wat past bij jou?",
+  intro:"Bij allebei los je de hele hypotheek af in de looptijd. Het verschil zit in het verloop van je maandlasten.",
+  body:`## Annuïtair
+Je bruto maandlast blijft gelijk zolang de rente gelijk blijft. In het begin betaal je vooral rente en weinig aflossing; dat draait in de loop van de jaren om. Je netto maandlast stijgt langzaam, omdat je renteaftrek afneemt.
+
+## Lineair
+Je lost elke maand hetzelfde bedrag af. Daardoor daalt de rente elke maand. Je begint met hogere maandlasten, maar die worden steeds lager. Je bouwt sneller eigen geld in je huis op en betaalt in totaal minder rente.
+
+## Waar kies je op?
+- Wil je in het begin lage lasten, bijvoorbeeld omdat je net begint of kinderen krijgt? Dan past annuïtair vaak beter.
+- Kun je de hogere startlasten makkelijk dragen en wil je sneller schuld afbouwen? Dan is lineair interessant.
+- Je kunt ook combineren: een deel annuïtair en een deel lineair.
+
+Voor de hypotheekrenteaftrek moet je annuïtair of lineair aflossen. Laat je adviseur beide uitrekenen met jouw cijfers.`,
+  post:"Annuïtair of lineair? Allebei los je volledig af, maar het verloop van je maandlasten verschilt flink. Laat beide doorrekenen met jouw inkomen en plannen." },
+
+{ id:"bouwdepot", thema:"Hypotheek", t:"Verbouwen met een bouwdepot: zo werkt het",
+  intro:"Ga je bij de aankoop verbouwen of verduurzamen? Dan kun je het geld daarvoor meenemen in je hypotheek. Het staat dan in een bouwdepot.",
+  body:`## Wat is een bouwdepot?
+Een aparte rekening bij je geldverstrekker. Het geld voor de verbouwing wordt daar bewaard en pas uitbetaald als je facturen of nota's indient.
+
+## Rente betalen én ontvangen
+Over het hele hypotheekbedrag betaal je rente, ook over het geld dat nog in het depot staat. Over het depot krijg je zelf rente vergoed, meestal ongeveer even hoog als je hypotheekrente. Netto scheelt dat dus veel.
+
+## Let op de looptijd
+Een bouwdepot heeft een maximale looptijd, vaak 12 tot 24 maanden. Wat er daarna nog in staat, wordt meestal gebruikt om af te lossen.
+
+## Tips
+- Vraag offertes op tijd aan; de taxateur rekent met de waarde na verbouwing.
+- Bewaar alle facturen.
+- Verbouw je een huis dat je al hebt? Dan kun je je hypotheek verhogen met een bouwdepot.`,
+  post:"Verbouwen of verduurzamen bij aankoop? Met een bouwdepot zit het geld in je hypotheek en betaal je het pas uit als de rekeningen binnen zijn. Let wel op de maximale looptijd." },
+
+{ id:"overbrugging", thema:"Hypotheek", t:"Nieuw huis gekocht, oude nog niet verkocht",
+  intro:"Heb je al een nieuwe woning, maar is je huidige huis nog niet verkocht? Een overbruggingskrediet kan dan helpen.",
+  body:`## Zo werkt het
+Met een overbruggingskrediet leen je tijdelijk de overwaarde van je huidige huis. Zo kun je dat geld al gebruiken voor je nieuwe woning.
+
+## Waar let de geldverstrekker op?
+- Meestal moet je huidige huis al verkocht zijn, of er moet een taxatie liggen.
+- De looptijd is beperkt, vaak tot twee jaar.
+- Je moet de dubbele woonlasten kunnen betalen zolang beide huizen van jou zijn.
+
+## Dubbele lasten
+Zolang je oude huis niet verkocht is, betaal je twee hypotheken. De rente op je oude hypotheek blijft onder voorwaarden nog maximaal drie jaar aftrekbaar.
+
+## Alternatieven
+Wacht met kopen tot je huis verkocht is, of neem een ontbindende voorwaarde op. Een adviseur rekent uit welk risico past bij jouw situatie.`,
+  post:"Nieuw huis, oude nog niet verkocht? Een overbruggingskrediet maakt de overwaarde vrij. Reken wel met dubbele woonlasten." },
+
+{ id:"rente-meenemen", thema:"Hypotheek", t:"Je lage rente meenemen naar je volgende huis",
+  intro:"Veel mensen hebben een lage rente die nog jaren vaststaat. Bij verhuizen kun je die rente soms meenemen. Dat hangt af van je voorwaarden.",
+  body:`## Check deze vier punten
+- **Staat de meeneemregeling in je voorwaarden?** Kijk in je offerte of de algemene voorwaarden van je geldverstrekker.
+- **Hoe lang heb je ervoor?** Vaak moet je binnen een bepaalde periode na verkoop de nieuwe hypotheek afsluiten.
+- **Leen je meer?** Over het extra bedrag betaal je meestal de rente van dat moment.
+- **Je inkomen telt opnieuw.** De geldverstrekker kijkt of de nieuwe hypotheek past bij je inkomen van nu.
+
+## Waarom het telt
+Een lagere rente op een groot deel van je hypotheek kan je honderden euro's per maand schelen. Een adviseur rekent uit wat de mix van oude en nieuwe rente betekent voor je maandlasten.`,
+  post:"Verhuizen met een lage rente? Kijk of je die mag meenemen. De voorwaarden verschillen per geldverstrekker." },
+
+{ id:"vve-kosten", thema:"Wonen", t:"Appartement kopen: reken de VvE mee",
+  intro:"Bij een appartement betaal je naast je hypotheek ook een maandelijkse bijdrage aan de Vereniging van Eigenaars (VvE). Die hoort in je woonlasten.",
+  body:`## Waarvoor betaal je?
+Onderhoud van dak, gevel, lift en trappenhuis, de opstalverzekering van het gebouw en een spaarpot voor groot onderhoud.
+
+## Kijk verder dan de bijdrage
+- Vraag het meerjarenonderhoudsplan (MJOP) op.
+- Kijk hoeveel er in het reservefonds zit.
+- Lees de notulen van de laatste vergaderingen: staan er grote projecten aan te komen?
+
+## Wat betekent het voor je hypotheek?
+Een te lage VvE-bijdrage lijkt gunstig, maar kan later een flinke extra rekening betekenen. Neem de bijdrage mee in je maandlasten en vraag je adviseur hoe je ruimte houdt voor onverwachte kosten.
+
+## Verzekering
+De opstal is via de VvE verzekerd. Je inboedel en je eigen verbeteringen, zoals een nieuwe keuken, verzeker je zelf.`,
+  post:"Appartement op het oog? Vraag het onderhoudsplan en de stand van het reservefonds op. Een lage VvE-bijdrage is niet altijd een voordeel." },
+
+{ id:"zzp-hypotheek", thema:"Hypotheek", t:"Hypotheek als zelfstandige: zo kijkt de bank naar je inkomen",
+  intro:"Als zzp'er een huis kopen kan prima. Je moet je inkomen wel goed kunnen laten zien.",
+  body:`## Welke stukken?
+Meestal vraagt de geldverstrekker de cijfers van de afgelopen drie jaar: jaarcijfers en aangiftes inkomstenbelasting. Soms een inkomensverklaring van een erkende rekenexpert.
+
+## Hoe wordt je inkomen berekend?
+Er wordt een gemiddelde over meerdere jaren genomen. Is je winst gestegen, dan telt het hogere jaar meestal niet volledig mee. Is het gedaald, dan kijkt de bank naar het lagere bedrag.
+
+## Korter dan drie jaar zelfstandig?
+Dat hoeft geen probleem te zijn. Sommige geldverstrekkers accepteren een korter verleden, bijvoorbeeld met een prognose of als je eerder in hetzelfde vak in loondienst werkte.
+
+## Denk ook aan
+- Wat er gebeurt met je woonlasten als je ziek wordt.
+- Een buffer voor rustige maanden.
+- Pensioen, want dat bouw je niet vanzelf op.`,
+  post:"Zzp'er en een huis kopen? Met drie jaar cijfers kom je meestal ver, en soms kan het ook met minder. Laat je inkomen vooraf goed berekenen." },
+
+{ id:"restschuld", thema:"Hypotheek", t:"Huis verkopen met verlies: wat nu?",
+  intro:"Levert je huis minder op dan je hypotheek, dan houd je een restschuld over. Dat komt niet vaak voor, maar het kan, bijvoorbeeld bij een snelle verkoop of een daling van de prijzen.",
+  body:`## Wat gebeurt er?
+De geldverstrekker wil dat het tekort wordt aangevuld. Dat kan met spaargeld, of met een regeling om het tekort in termijnen af te lossen.
+
+## Met NHG
+Moet je je huis verkopen door een scheiding, werkloosheid, arbeidsongeschiktheid of overlijden van je partner? Dan kan NHG onder voorwaarden de restschuld overnemen.
+
+## Restschuld meefinancieren
+Koop je een nieuw huis, dan kun je een restschuld onder voorwaarden meefinancieren. De rente daarover is nog een beperkte periode aftrekbaar als de restschuld is ontstaan in de periode waarvoor de overgangsregeling geldt. Laat dat goed uitzoeken.
+
+## Vooraf rekenen
+Plan je te verkopen? Laat dan vooraf uitrekenen wat je huis ongeveer oplevert, wat je nog moet aflossen en welke kosten erbij komen.`,
+  post:"Houd je bij verkoop een restschuld over? Met NHG kan die onder voorwaarden worden overgenomen. Reken vooraf, niet achteraf." },
+
+{ id:"auto-winter", thema:"Verzekeren", t:"Gladheid en je autoverzekering: dit moet je weten",
+  intro:"Glij je in de winter van de weg, dan hangt het van je dekking af of de schade aan je eigen auto wordt vergoed.",
+  body:`## WA, beperkt casco of allrisk
+- **WA** vergoedt schade die je anderen toebrengt, niet je eigen schade.
+- **Beperkt casco** dekt onder meer storm, hagel, brand, diefstal en ruitschade. Schade door slippen of zelf ergens tegenaan rijden valt daar niet onder.
+- **Allrisk** dekt ook schade die je zelf veroorzaakt, met een eigen risico.
+
+## Vaak niet gedekt
+- Een lege accu of bevroren motor.
+- Schade door slecht onderhoud, zoals versleten banden.
+
+## Na schade
+Maak foto's, vul samen met de andere partij een schadeformulier in en meld het op tijd. Bij allrisk: denk na of je de schade claimt of zelf betaalt vanwege je schadevrije jaren.`,
+  post:"Van de weg geglibberd? Alleen met allrisk wordt schade aan je eigen auto meestal vergoed. Check je dekking voordat het vriest." },
+
+{ id:"onderverzekering", thema:"Verzekeren", t:"Is je inboedel nog goed verzekerd?",
+  intro:"Een nieuwe bank, een verbouwde keuken, dure apparaten: je inboedel is vaak meer waard dan je denkt. Is de verzekerde som te laag, dan krijg je bij schade minder uitgekeerd.",
+  body:`## Onderverzekering
+Is je inboedel meer waard dan het verzekerde bedrag, dan ben je onderverzekerd. Bij grote schade krijg je dan maar een deel vergoed, zelfs bij kleinere schades.
+
+## Garantie tegen onderverzekering
+Veel verzekeraars bieden die garantie als je de waarde hebt vastgesteld met hun inboedelwaardemeter. Vul die meter opnieuw in na een verbouwing, verhuizing of grote aankoop.
+
+## Let op limieten
+Voor sieraden, kunst, audio- en computerapparatuur gelden vaak maximale bedragen. Heb je meer, kijk dan of je dat apart kunt verzekeren.
+
+## Doe dit nu
+- Vul de inboedelwaardemeter opnieuw in.
+- Maak een fotolijst van je spullen en bewaar bonnetjes digitaal.
+- Laat je adviseur je dekking checken.`,
+  post:"Na de verbouwing of verhuizing de inboedelwaardemeter opnieuw ingevuld? Wie onderverzekerd is, krijgt bij schade minder uitgekeerd." },
+
+{ id:"thuiswerken", thema:"Verzekeren", t:"Thuiswerken: is je laptop verzekerd?",
+  intro:"Koffie over je laptop of een gevallen scherm: thuis zijn die ongelukjes snel gebeurd. Of je verzekering betaalt, hangt af van van wie het apparaat is en hoe je verzekerd bent.",
+  body:`## Laptop van de zaak
+Spullen van je werkgever vallen meestal niet onder je eigen inboedelverzekering. Vraag je werkgever hoe het geregeld is.
+
+## Eigen laptop
+Je inboedelverzekering dekt vaak alleen schade door brand, inbraak of water. Een ongelukje, zoals iets laten vallen, is alleen gedekt als je een allriskdekking hebt. Daar zit vaak een maximum aan voor apparatuur.
+
+## Zzp'er
+Gebruik je je laptop voor je bedrijf? Dan kan je inboedelverzekering zakelijk gebruik uitsluiten. Kijk naar een zakelijke inventarisverzekering.
+
+## Schade aan andermans spullen
+Laat je koffie omvallen over de laptop van een ander, dan kan je aansprakelijkheidsverzekering helpen. Spullen die je leent, zijn vaak uitgesloten.`,
+  post:"Koffie over je laptop? Gewoon ‘thuis verzekerd’ is niet genoeg: alleen met allrisk wordt een ongelukje vaak gedekt. En de laptop van de zaak valt er meestal niet onder." },
+
+{ id:"inboedel-vastleggen", thema:"Verzekeren", t:"In tien minuten je inboedel vastleggen",
+  intro:"Na een inbraak of brand moet je laten zien wat je kwijt bent. Met een paar foto's en een map met bonnetjes gaat dat veel sneller.",
+  body:`## Zo pak je het aan
+- Loop met je telefoon door elke kamer en film rustig alle kasten en hoeken.
+- Fotografeer dure spullen apart, met merk en serienummer.
+- Scan of fotografeer aankoopbonnen en garantiebewijzen.
+- Bewaar alles in de cloud of op een plek buiten je huis.
+
+## Elk jaar bijwerken
+Kies een vast moment, bijvoorbeeld na de feestdagen, om nieuwe spullen toe te voegen.
+
+## Na schade
+Meld de schade snel, doe bij diefstal aangifte en lever je foto's en bonnetjes aan. Gooi beschadigde spullen niet weg voordat de verzekeraar akkoord geeft.`,
+  post:"Tip voor vanavond: loop met je telefoon door je huis en film je spullen. Bij inbraak of brand toon je dan snel aan wat je kwijt bent." },
+
+{ id:"fatbike", thema:"Verzekeren", t:"Fatbike of e-bike voor je kind: denk aan de aansprakelijkheid",
+  intro:"Fatbikes zijn populair bij jongeren. Maar niet elke fatbike is een fiets in de zin van de wet, en dat heeft gevolgen voor de verzekering.",
+  body:`## Fiets of bromfiets?
+Een elektrische fiets met trapondersteuning tot 25 km per uur is een fiets. Is de fatbike opgevoerd, heeft hij een gashendel of gaat hij harder, dan is het wettelijk een bromfiets. Daarvoor zijn een kenteken, rijbewijs, helm en WA-verzekering verplicht.
+
+## Aansprakelijkheid
+Voor kinderen jonger dan 14 jaar zijn de ouders aansprakelijk. Bij 14- en 15-jarigen meestal ook. Een aansprakelijkheidsverzekering (AVP) dekt schade met een fiets, maar niet met een bromfiets of een opgevoerde fatbike.
+
+## Wat betekent dat?
+Rijdt je kind met een opgevoerde fatbike iemand aan, dan kan de schade voor eigen rekening komen. Dat kan om grote bedragen gaan.
+
+## Wat kun je doen?
+- Check of de fatbike origineel is en niet is opgevoerd.
+- Lees de voorwaarden van je AVP.
+- Bespreek de risico's met je kind.`,
+  post:"Opgevoerde fatbike? Dan is het wettelijk een bromfiets en dekt je aansprakelijkheidsverzekering de schade meestal niet. Check het, zeker voor je kind." },
+
+{ id:"deelplatform", thema:"Verzekeren", t:"Je auto, camper of huis verhuren via een platform",
+  intro:"Verhuur je je auto, camper of woning af en toe via een deelplatform? Dan is je eigen verzekering daar vaak niet op ingericht.",
+  body:`## Wat de platforms regelen
+Veel platforms bieden een eigen verzekering tijdens de verhuur. Lees goed wat die dekt, wat het eigen risico is en wat er niet onder valt.
+
+## Je eigen polis
+- Een autoverzekering sluit verhuur aan derden vaak uit.
+- Een woonverzekering dekt schade door huurders vaak niet, of alleen beperkt.
+- Je hypotheekvoorwaarden en de VvE kunnen verhuur verbieden of beperken.
+
+## Voordat je verhuurt
+- Lees de voorwaarden van je verzekeraar en geldverstrekker.
+- Vraag je adviseur of je een aanvulling nodig hebt.
+- Maak foto's van de staat van je auto of huis vóór de verhuur.`,
+  post:"Auto, camper of huis verhuren via een platform? Je eigen verzekering sluit dat vaak uit. Check het vooraf." },
+
+{ id:"reisadvies", thema:"Verzekeren", t:"Code oranje of rood voor je bestemming: wat betekent dat?",
+  intro:"Het reisadvies van Buitenlandse Zaken kan invloed hebben op je reis- en annuleringsverzekering.",
+  body:`## Reisadvies en dekking
+Reis je naar een gebied met code oranje of rood, dan kan je reisverzekering bepaalde schade uitsluiten. Medische kosten worden vaak wel vergoed via je zorgverzekering, maar niet altijd volledig.
+
+## Annuleren
+Verandert het reisadvies na het boeken naar oranje of rood? Dan kun je met een annuleringsverzekering soms annuleren. Kijk in de voorwaarden welke situaties zijn gedekt. Vaak moet de verzekering al zijn afgesloten voordat de situatie ontstond.
+
+## Tips
+- Download de app Reisadvies of kijk op nederlandwereldwijd.nl voordat je boekt en vlak voor vertrek.
+- Sluit een annuleringsverzekering af binnen de termijn die de verzekeraar stelt.
+- Bewaar de alarmnummers van je verzekeraar in je telefoon.`,
+  post:"Verandert het reisadvies voor je bestemming naar oranje of rood? Dat kan gevolgen hebben voor je dekking. Check het voor vertrek." },
+
+{ id:"samenwonen-erven", thema:"Erven & nalaten", t:"Samenwonen zonder testament: je partner erft niet automatisch",
+  intro:"Ben je niet getrouwd en heb je geen geregistreerd partnerschap? Dan erft je partner volgens de wet niets van jou. Ook niet als jullie samen een huis hebben.",
+  body:`## Wat de wet regelt
+Zonder testament gaat je erfenis naar je kinderen, of als je die niet hebt naar je ouders, broers en zussen. Een samenwonende partner staat niet in dat rijtje.
+
+## Wat betekent dat voor je huis?
+Je partner houdt zijn of haar eigen deel van het huis. Jouw deel gaat naar je erfgenamen. Je partner kan dan moeilijk in het huis blijven wonen.
+
+## Wat kun je regelen?
+- Een testament bij de notaris.
+- Een notarieel samenlevingscontract, eventueel met een verblijvingsbeding.
+- Een overlijdensrisicoverzekering, zodat je partner de hypotheek kan blijven betalen.
+
+## Erfbelasting
+Samenwoners kunnen onder voorwaarden dezelfde vrijstelling krijgen als getrouwde partners, bijvoorbeeld met een notarieel samenlevingscontract. Laat je adviseren door een notaris.`,
+  post:"Samenwonend en niet getrouwd? Zonder testament erft je partner volgens de wet niets, ook niet van het huis. Regel het op tijd bij de notaris." },
+
+{ id:"overlijden-bank", thema:"Erven & nalaten", t:"Overlijden en de bank: wat gebeurt er met de rekening?",
+  intro:"Na een overlijden blokkeert de bank vaak de rekeningen van de overledene. Dat kan lastig zijn voor de nabestaanden.",
+  body:`## Rekening op één naam
+De bank zet de rekening meestal op een blokkade tot duidelijk is wie de erfgenamen zijn. Daarvoor is vaak een verklaring van erfrecht van de notaris nodig.
+
+## En/of-rekening
+De andere rekeninghouder kan meestal gewoon bij het geld. De bank kan wel tijdelijk extra controles doen.
+
+## Hypotheek
+De hypotheek loopt door. Heb je een overlijdensrisicoverzekering, dan wordt die uitgekeerd. Neem contact op met je adviseur, die helpt bij het melden en kijkt naar de gevolgen.
+
+## Nu al regelen
+- Een en/of-rekening voor vaste lasten.
+- Een levenstestament met een volmacht.
+- Een overzicht van rekeningen, verzekeringen en wachtwoorden op een veilige plek.`,
+  post:"Na een overlijden blokkeert de bank vaak de rekening. Een en/of-rekening en een overzicht van je zaken maken het voor je naasten veel makkelijker." },
+
+{ id:"bankhelpdeskfraude", thema:"Geld & veiligheid", t:"Belt ‘de bank’? Hang op en bel zelf terug",
+  intro:"Oplichters doen zich steeds vaker voor als medewerker van de bank, de politie of een helpdesk. Ze klinken overtuigend en zetten je onder druk.",
+  body:`## Zo herken je het
+- Er is haast: ‘je rekening wordt nu leeggehaald’.
+- Je moet geld overmaken naar een ‘veilige rekening’.
+- Er wordt gevraagd om codes, je pincode of om een app te installeren.
+- Het nummer lijkt echt, maar is nagebootst.
+
+## Wat doet je bank nooit?
+Je bank vraagt nooit om je pincode, inlogcodes of om geld over te maken naar een andere rekening. En ze komen nooit je bankpas ophalen.
+
+## Wat moet je doen?
+- Hang op en bel zelf je bank via het nummer op je pas of de website.
+- Twijfel je achteraf? Bel direct je bank en doe aangifte.
+- Vertel het aan ouders en grootouders: zij zijn vaak doelwit.`,
+  post:"Je bank vraagt nooit om je pincode, codes of om geld over te maken naar een ‘veilige rekening’. Twijfel? Hang op en bel zelf terug." },
+
+{ id:"pensioengat", thema:"Pensioen", t:"De drie pijlers van je pensioen: waar zit jouw gat?",
+  intro:"Je pensioen bestaat uit drie delen. Wie ze alle drie bekijkt, ziet snel of er een gat is.",
+  body:`## Pijler 1: AOW
+De basis van de overheid. Hoeveel je krijgt, hangt af van de jaren dat je in Nederland woonde of werkte en of je samenwoont.
+
+## Pijler 2: pensioen via je werk
+Hoeveel dit oplevert, hangt af van je salaris, je pensioenregeling en hoe lang je ergens werkte. De nieuwe pensioenwet verandert de manier waarop dit pensioen wordt opgebouwd; je fonds informeert je daarover.
+
+## Pijler 3: wat je zelf regelt
+Lijfrente, banksparen of vermogen. Vooral belangrijk voor zelfstandigen en voor wie een pensioengat heeft.
+
+## Zo check je het
+- Kijk op mijnpensioenoverzicht.nl hoeveel AOW en pensioen je ongeveer krijgt.
+- Vergelijk dat met wat je later nodig hebt. Denk aan je woonlasten na je pensioen.
+- Laat een adviseur kijken of aanvullen nodig is, en hoe dat fiscaal het gunstigst kan.`,
+  post:"AOW, pensioen via je werk en wat je zelf regelt: drie pijlers. Op mijnpensioenoverzicht.nl zie je de eerste twee. Is er een gat? Dan is het tijd voor pijler drie." },
+
+{ id:"familielening", thema:"Erven & nalaten", t:"Geld lenen van je ouders: zet het op papier",
+  intro:"Lenen van je ouders voor een huis kan gunstig zijn. Maar zonder goede afspraken kan het ruzie of problemen met de Belastingdienst opleveren.",
+  body:`## Wat moet erin staan?
+- Het bedrag en de datum.
+- De rente, die zakelijk moet zijn (vergelijkbaar met een bank).
+- Hoe en wanneer je aflost.
+- Wat er gebeurt bij verkoop van de woning, scheiding of overlijden.
+
+## De Belastingdienst
+Gebruik je de lening voor je eigen huis? Dan kan de rente aftrekbaar zijn, mits je annuïtair of lineair aflost binnen 30 jaar en de lening in je aangifte opgeeft. Je ouders geven de vordering op in box 3.
+
+## Combineren met schenken
+Ouders kunnen elk jaar een deel van de lening of de rente kwijtschelden binnen de schenkvrijstelling. Leg ook dat vast.
+
+## Praat erover
+Bespreek het met broers en zussen. Duidelijkheid voorkomt later onbegrip.`,
+  post:"Lenen van je ouders voor een huis? Leg het schriftelijk vast, met zakelijke rente en een aflosschema. Dan blijft het fiscaal en in de familie goed geregeld." },
+
+{ id:"administratie", thema:"Geld & veiligheid", t:"Welke papieren bewaar je, en hoe lang?",
+  intro:"Een goed geordende map scheelt tijd bij je belastingaangifte, een hypotheekaanvraag of een schade.",
+  body:`## Altijd bewaren
+- Hypotheekakte en hypotheekofferte.
+- Koopakte en leveringsakte van je huis.
+- Testament en levenstestament.
+- Polisbladen van je verzekeringen.
+
+## Minimaal vijf jaar
+De Belastingdienst kan tot vijf jaar terug een aanslag aanpassen. Bewaar je aangiftes en de bewijsstukken daarom minstens vijf jaar.
+
+## Handig
+- Jaaroverzichten van je hypotheek, bank en pensioen.
+- Loonstroken en jaaropgaven.
+- Facturen van verbouwingen (voor de waarde en voor je verzekering).
+
+## Digitaal of op papier?
+Digitaal mag, als de stukken goed leesbaar zijn. Zet ze in een beveiligde omgeving en maak een back-up.`,
+  post:"Hypotheekakte, polisbladen en testament: altijd bewaren. Aangiftes en bewijsstukken: minstens vijf jaar. Tijd om je map op orde te brengen?" },
+
+{ id:"mantelzorg", thema:"Geld & veiligheid", t:"Mantelzorg en je eigen financiën",
+  intro:"Zorg je voor een ouder of partner? Dan kost dat vaak meer dan tijd. Zorg dat je eigen geldzaken niet in de knel komen.",
+  body:`## Verborgen kosten
+Reiskosten, boodschappen, minder uren werken: het telt op. Minder werken kan ook gevolgen hebben voor je pensioenopbouw.
+
+## Wat kun je regelen?
+- Vraag bij je gemeente naar de mantelzorgwaardering en ondersteuning.
+- Kijk of je werkgever regelingen heeft, zoals zorgverlof.
+- Regel samen met degene voor wie je zorgt een volmacht of levenstestament, zodat je zaken kunt regelen als dat nodig is.
+
+## Houd je eigen situatie in beeld
+- Past je hypotheek nog als je minder gaat werken?
+- Hoe zit het met je pensioen en je verzekeringen?
+Een adviseur kan meekijken, zodat je zorg kunt geven zonder je eigen toekomst uit het oog te verliezen.`,
+  post:"Mantelzorger? Denk ook aan je eigen geldzaken: minder werken raakt je inkomen en pensioen. Vraag je gemeente en werkgever wat er mogelijk is." },
+
+{ id:"ai-of-adviseur", thema:"Advies", t:"ChatGPT of een adviseur: wat is het verschil?",
+  intro:"AI-chatbots geven snel antwoord op financiële vragen. Handig om je te oriënteren. Maar bij grote beslissingen mis je iets belangrijks.",
+  body:`## Wat AI goed kan
+Begrippen uitleggen, een eerste idee geven, vragen helpen voorbereiden.
+
+## Waar het tekortschiet
+- AI kent jouw volledige situatie niet: je inkomen, plannen, gezin en risico's.
+- Antwoorden kunnen verouderd of onjuist zijn, vooral bij regels en bedragen die elk jaar veranderen.
+- Een chatbot is niet verantwoordelijk voor het advies. Een erkende adviseur wel, en die staat onder toezicht van de AFM.
+
+## Wanneer kies je voor een adviseur?
+Bij een hypotheek, een scheiding, pensioen, een erfenis of als je ondernemer wordt. Dan wil je iemand die alles samen bekijkt en die je kunt bellen als er iets verandert.
+
+## De beste combinatie
+Gebruik AI om je voor te bereiden en je vragen op een rij te zetten. Neem ze mee naar je adviseur.`,
+  post:"AI helpt je om je vragen voor te bereiden. Maar bij een hypotheek, pensioen of scheiding wil je advies dat past bij jouw hele situatie, van iemand die er verantwoordelijk voor is." }
+];
+ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis",
+  title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
+  summary:"Ruim twintig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven en veilig bankieren. Met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website, en met een social post per artikel.",
+  channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
+  tags:["artikelen","nieuws","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
+
+function viewArtikelbank(item){
+  setNav("content");
+  smallHero([`<a href="#/?cat=content">${esc(catOf("content").title)}</a>`, `<b>Artikelbank</b>`],
+    `<div class="detail-head"><div>${badge(item.model)} <span class="badge cat">Website &amp; nieuwsbrief</span><h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p></div></div>`);
+  const ab = viewArtikelbank.s || (viewArtikelbank.s = {kantoor:"", tel:"", web:"", thema:"Alle"});
+  const themas = ["Alle", ...new Set(ARTIKELEN.map(a=>a.thema))];
+  app.innerHTML = `<div class="wrap">
+    <div class="panel cut"><h2>Jouw gegevens onder elk artikel</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px">
+        <div><label class="f" for="ab-k">Kantoornaam</label><input class="i" id="ab-k" value="${esc(ab.kantoor)}" placeholder="Jouw kantoor"></div>
+        <div><label class="f" for="ab-t">Telefoon</label><input class="i" id="ab-t" value="${esc(ab.tel)}" placeholder="010 123 45 67"></div>
+        <div><label class="f" for="ab-w">Website of afspraaklink</label><input class="i" id="ab-w" value="${esc(ab.web)}" placeholder="www.jouwkantoor.nl"></div>
+      </div>
+      <p class="hint">Kopieer als tekst voor je mailprogramma of als HTML voor je website. Pas gerust aan in je eigen woorden; dat is ook beter voor je vindbaarheid (zie de <a href="#/item/training-seo-geo">training SEO en GEO</a>).</p></div>
+    <div class="ac-f" id="ab-f" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px">${themas.map(t=>`<button type="button" class="btn btn-sm ${t===ab.thema?"btn-k":"btn-o"}" data-th="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="grid" id="ab-grid"></div>
+    <div class="note" style="margin-top:18px"><strong>Let op, AFM/compliance:</strong> ${esc(item.compliance)} Vermeld geen rente of bedragen over krediet zonder de verplichte informatie.</div>
+  </div>`;
+  const cta = () => { const k=ab.kantoor.trim()||"[kantoornaam]", t=ab.tel.trim(), w=ab.web.trim(); return `Vragen over je eigen situatie? ${k} denkt graag met je mee.${t?` Bel ${t}`:""}${w?`${t?" of kijk op":" Kijk op"} ${w}`:""}${t||w?".":""}`; };
+  const plat = a => `${a.t}\n\n${a.intro}\n\n${a.body.replace(/\*\*/g,"").replace(/^## /gm,"").replace(/^- /gm,"• ")}\n\n${cta()}\n\nAlgemene informatie, stand van zaken december 2026. Geen persoonlijk advies.`;
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  const naarHtml = a => { let h=`<h2>${esc(a.t)}</h2>\n<p><strong>${esc(a.intro)}</strong></p>\n`, inLijst=false;
+    a.body.split("\n").forEach(r=>{ if(/^- /.test(r)){ if(!inLijst){h+="<ul>\n";inLijst=true;} h+=`<li>${inl(r.slice(2))}</li>\n`; return; } if(inLijst){h+="</ul>\n";inLijst=false;} if(/^## /.test(r)) h+=`<h3>${esc(r.slice(3))}</h3>\n`; else if(r.trim()) h+=`<p>${inl(r)}</p>\n`; });
+    if(inLijst) h+="</ul>\n"; return h+`<p>${esc(cta())}</p>\n<p><small>Algemene informatie, stand van zaken december 2026. Geen persoonlijk advies.</small></p>`; };
+  const post = a => `${a.post}\n\n${ab.web.trim()?`👉 ${ab.web.trim()}`:"👉 [link naar je website]"}${ab.kantoor.trim()?`\n\n${ab.kantoor.trim()}`:""}`;
+  const draw = () => { const lijst = ARTIKELEN.filter(a=>ab.thema==="Alle"||a.thema===ab.thema);
+    $("#ab-grid").innerHTML = lijst.map(a=>`<article class="card cut"><div class="meta"><span class="badge cat">${esc(a.thema)}</span></div>
+      <h3>${esc(a.t)}</h3><p style="font-size:.9rem">${esc(a.intro)}</p>
+      <details><summary style="cursor:pointer;font-weight:700">Lees het artikel</summary><div style="font-size:.88rem">${naarHtml(a)}</div></details>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn btn-k btn-sm" data-ab="t:${a.id}">Kopieer tekst</button><button class="btn btn-o btn-sm" data-ab="h:${a.id}">Kopieer HTML</button><button class="btn btn-y btn-sm" data-ab="p:${a.id}">Kopieer social post</button></div></article>`).join("");
+    $$("[data-ab]").forEach(b=>b.onclick=async()=>{ const [s,id]=b.dataset.ab.split(":"), a=ARTIKELEN.find(x=>x.id===id); const tx = s==="t"?plat(a):s==="h"?naarHtml(a):post(a); toast(await copyText(tx)?(s==="p"?"Post gekopieerd":s==="h"?"HTML gekopieerd":"Artikel gekopieerd"):"Kopiëren lukte niet"); }); };
+  [["ab-k","kantoor"],["ab-t","tel"],["ab-w","web"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{ ab[k]=e.target.value; draw(); }));
+  $("#ab-f").addEventListener("click", e=>{ const b=e.target.closest("[data-th]"); if(!b) return; ab.thema=b.dataset.th; $$("#ab-f [data-th]").forEach(x=>{x.classList.toggle("btn-k",x===b);x.classList.toggle("btn-o",x!==b);}); draw(); });
+  draw();
+}
