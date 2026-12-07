@@ -8095,10 +8095,12 @@ function deelInfo(){
 }
 function deelKnoppen(){
   const { url, titel } = deelInfo(), u = encodeURIComponent(url), t = encodeURIComponent(titel + " | Marketingbieb.nl");
+  const mailBody = encodeURIComponent(titel + "\n\n" + url);
   return `<div class="deelbalk" aria-label="Deel deze pagina"><span>Delen:</span>
-    <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp">WhatsApp</a>
     <a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener" aria-label="Deel op LinkedIn">LinkedIn</a>
     <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Deel op Facebook">Facebook</a>
+    <a href="mailto:?subject=${t}&amp;body=${mailBody}" aria-label="Deel via e-mail">E-mail</a>
+    <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp">WhatsApp</a>
     <button type="button" data-deel-kopie="${url}" aria-label="Kopieer de link">Link kopiëren</button></div>`;
 }
 document.addEventListener("click", async e => { const b = e.target.closest("[data-deel-kopie]"); if (!b) return; toast(await copyText(b.dataset.deelKopie) ? "Link gekopieerd" : "Kopiëren lukte niet"); });
@@ -8114,7 +8116,7 @@ function viewHome(params){
   setNav(["content","campagnes","klanttools","adviseurstools"].includes(state.cat) ? state.cat : "home");
   const n = m => ITEMS.filter(i=>i.model===m).length;
   hero.innerHTML = `<section class="hero"><div class="wrap">
-    <div class="crumb"><a href="#/">Home</a> / <b>Marketingbieb.nl: de marketingbibliotheek voor de financieel adviseur</b></div>
+    <div class="crumb-rij"><div class="crumb"><a href="#/">Home</a> / <b>Marketingbieb.nl: de marketingbibliotheek voor de financieel adviseur</b></div>${deelKnoppen()}</div>
     <div class="hero-grid">
       <div>
         <h1>Gratis marketing voor adviseurs die <span class="hl">vooruit denken</span></h1>
