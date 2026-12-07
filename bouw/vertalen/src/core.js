@@ -145,7 +145,28 @@
       const g = t.match(/^(?:Beste|Geachte) (.+?),/);
       if (g) g[1].split(/\s+en\s+|\s*&\s*/).forEach(n => { n = n.trim(); if (/^[A-ZÀ-Ý]/.test(n) && n.split(' ').length <= 4) ents.add(n); });
     }
+    // waarden achter vaste labels in de persoons-, werk- en woninggegevens (staan los in het rapport)
+    const LBL = { 'Voornamen': 'naam', 'Roepnaam': 'naam', 'Achternaam': 'naam', 'Geboorteplaats': 'naam',
+      'Werkgever': 'naam', 'Bedrijfsnaam': 'naam', 'Adres': 'straat', 'Postcode & woonplaats': 'plaats' };
+    const skipWaarde = /^(Nee|Ja|Onbekend|Geen|-|n\.v\.t\.)$/i;
+    for (const pg of pages) for (let i = 0; i < pg.length - 1; i++) {
+      const soort = LBL[pg[i]]; if (!soort) continue;
+      let v = (pg[i + 1] || '').trim();
+      if (!v || LBL[v] || v.length > 50 || skipWaarde.test(v) || isNumberish(v)) continue;
+      if (soort === 'straat') { const m = v.match(/^(.+?)\s+\d/); v = m ? m[1] : ''; }
+      if (soort === 'plaats') { const m = v.match(/,\s*(.+)$/); v = m ? m[1].trim() : ''; }
+      if (v.length > 2 && /^[A-ZÀ-Ýa-zà-ÿ]/.test(v)) ents.add(v);
+    }
     return [...ents].filter(e => e.length > 1);
+  }
+  // Tekst die al Engels is (gemengde rapporten): niet vertalen en niet als 'te controleren' tellen
+  const EN_W = new Set('the and of to you your is are this that with for will be have we it which on by an as not or can may if our their would should been has from at when they these those there any such than into must also only'.split(' '));
+  const NL_W = new Set('de het een en van je jij jullie u uw zijn wordt worden niet met voor op aan bij als dat die deze dit er naar ook om te kan nog heb hebben ons onze wat waar hoe wij mijn maar dan tot door over na'.split(' '));
+  function isEnglish(s) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    if (w.length < 3) return false;
+    let en = 0, nl = 0; for (const x of w) { if (EN_W.has(x)) en++; if (NL_W.has(x)) nl++; }
+    return en >= 2 && en >= 3 * nl + 2;
   }
   function expandNames(people) {
     const ents = new Set(people);
@@ -244,6 +265,7 @@
     }
     // codes zonder spaties (polis-/rekeningnummers, IBAN, kenmerken)
     if (!/\s/.test(s) && /\d|\{\d+\}/.test(s) && !/[a-z]{4,}/.test(s.replace(/\{\d+\}/g, ''))) return { en: s, src: 'num' };
+    if (isEnglish(s)) return { en: s, src: 'num', lang: 'en' };
     // adresregels (postcode / straatnaam + huisnummer) ongewijzigd laten
     if (s.split(' ').length <= 8 && (/\b\d{4} ?[A-Z]{2}\b/.test(s) || /[a-zà-ÿ](straat|weg|laan|plein|gracht|kade|singel|dijk|steeg|hof|park|dreef|pad)\s+\d+/i.test(s))) return { en: s, src: 'num' };
     return null;
@@ -278,6 +300,6 @@
     return r;
   };
 
-  const api = { detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
+  const api = { isEnglish, detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VCore = api;
 })(typeof self !== 'undefined' ? self : this);
