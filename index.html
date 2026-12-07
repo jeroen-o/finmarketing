@@ -4453,7 +4453,7 @@ Voor de hypotheekrenteaftrek moet je annuïtair of lineair aflossen. Laat je adv
 Een aparte rekening bij je geldverstrekker. Het geld voor de verbouwing wordt daar bewaard en pas uitbetaald als je facturen of nota's indient.
 
 ## Rente over het depot
-Over het hele hypotheekbedrag betaal je rente, ook over het geld dat nog in het depot staat. Over het depot krijg je zelf rente vergoed, meestal ongeveer even hoog als je hypotheekrente. Netto scheelt dat dus veel.
+Over het hele hypotheekbedrag betaal je rente, ook over het geld dat nog in het depot staat. Over het depot krijg je zelf rente vergoed, meestal ongeveer even hoog als je hypotheekrente. Per saldo kost het geld in het depot je dus weinig rente zolang het er staat.
 
 ## Let op de looptijd
 Een bouwdepot heeft een maximale looptijd, vaak 12 tot 24 maanden. Wat er daarna nog in staat, wordt meestal gebruikt om af te lossen.
@@ -4562,7 +4562,7 @@ Maak foto's, vul samen met de andere partij een schadeformulier in en meld het o
 { id:"onderverzekering", thema:"Verzekeren", t:"Is je inboedel nog goed verzekerd?",
   intro:"Een nieuwe bank, een verbouwde keuken, dure apparaten: je inboedel is vaak meer waard dan je denkt. Is de verzekerde som te laag, dan krijg je bij schade minder uitgekeerd.",
   body:`## Onderverzekering
-Is je inboedel meer waard dan het verzekerde bedrag, dan ben je onderverzekerd. Bij grote schade krijg je dan maar een deel vergoed, zelfs bij kleinere schades.
+Is je inboedel meer waard dan het verzekerde bedrag, dan ben je onderverzekerd. Bij schade krijg je dan naar verhouding minder vergoed, ook bij een kleine schade.
 
 ## Garantie tegen onderverzekering
 Veel verzekeraars bieden die garantie als je de waarde hebt vastgesteld met hun inboedelwaardemeter. Vul die meter opnieuw in na een verbouwing, verhuizing of grote aankoop.
@@ -4784,9 +4784,9 @@ Gebruik AI om je voor te bereiden en je vragen op een rij te zetten. Neem ze mee
 ];
 ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis",
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
-  summary:"Ruim twintig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven en veilig bankieren. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website, en met een social post per artikel.",
+  summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -4794,6 +4794,7 @@ function viewArtikelbank(item){
   smallHero([`<a href="#/?cat=content">${esc(catOf("content").title)}</a>`, `<b>Artikelbank</b>`],
     `<div class="detail-head"><div>${badge(item.model)} <span class="badge cat">Website &amp; nieuwsbrief</span><h1>${esc(item.title)}</h1><p>${esc(item.summary)}</p></div></div>`);
   const ab = viewArtikelbank.s || (viewArtikelbank.s = {kantoor:"", tel:"", web:"", thema:"Alle", vorm:"je"});
+  if(!ab.sel) ab.sel = [];
   const themas = ["Alle", ...new Set(ARTIKELEN.map(a=>a.thema))];
   app.innerHTML = `<div class="wrap">
     <div class="panel cut"><h2>Jouw gegevens onder elk artikel</h2>
@@ -4802,9 +4803,10 @@ function viewArtikelbank(item){
         <div><label class="f" for="ab-t">Telefoon</label><input class="i" id="ab-t" value="${esc(ab.tel)}" placeholder="010 123 45 67"></div>
         <div><label class="f" for="ab-w">Website of afspraaklink</label><input class="i" id="ab-w" value="${esc(ab.web)}" placeholder="www.jouwkantoor.nl"></div>
       </div>
-      <p class="hint">Kopieer als tekst voor je mailprogramma of als HTML voor je website. Pas gerust aan in je eigen woorden; dat is ook beter voor je vindbaarheid (zie de <a href="#/item/training-seo-geo">training SEO en GEO</a>).</p></div>
+      <p class="hint">Gebruik de artikelen zoals ze zijn, of als inspiratie voor een eigen versie. Kopieer als tekst voor je mailprogramma of als HTML voor je website. Pas gerust aan in je eigen woorden; dat is ook beter voor je vindbaarheid (zie de <a href="#/item/training-seo-geo">training SEO en GEO</a>).</p></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><b style="font-size:.85rem;margin-right:4px">Aanspreekvorm:</b><button type="button" class="btn btn-sm ${ab.vorm==="je"?"btn-k":"btn-o"}" data-vorm="je">je / jij</button><button type="button" class="btn btn-sm ${ab.vorm==="u"?"btn-k":"btn-o"}" data-vorm="u">u</button></div>
     <div class="ac-f" id="ab-f" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px">${themas.map(t=>`<button type="button" class="btn btn-sm ${t===ab.thema?"btn-k":"btn-o"}" data-th="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="panel cut" id="ab-nb"></div>
     <div class="grid" id="ab-grid"></div>
     <div class="note" style="margin-top:18px"><strong>Let op, AFM/compliance:</strong> ${esc(item.compliance)} Vermeld geen rente of bedragen over krediet zonder de verplichte informatie.</div>
   </div>`;
@@ -4820,8 +4822,57 @@ function viewArtikelbank(item){
     $("#ab-grid").innerHTML = lijst.map(a=>`<article class="card cut"><div class="meta"><span class="badge cat">${esc(a.thema)}</span></div>
       <h3>${esc(a.t)}</h3><p style="font-size:.9rem">${esc(a.intro)}</p>
       <details><summary style="cursor:pointer;font-weight:700">Lees het artikel</summary><div style="font-size:.88rem">${naarHtml(a)}</div></details>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn btn-k btn-sm" data-ab="t:${a.id}">Kopieer tekst</button><button class="btn btn-o btn-sm" data-ab="h:${a.id}">Kopieer HTML</button><button class="btn btn-y btn-sm" data-ab="p:${a.id}">Kopieer social post</button></div></article>`).join("");
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn btn-k btn-sm" data-ab="t:${a.id}">Kopieer tekst</button><button class="btn btn-o btn-sm" data-ab="h:${a.id}">Kopieer HTML</button><button class="btn btn-y btn-sm" data-ab="p:${a.id}">Kopieer social post</button></div>
+      <label style="display:flex;gap:6px;align-items:center;font-size:.85rem;margin-top:8px;cursor:pointer"><input type="checkbox" data-sel="${a.id}" ${ab.sel.includes(a.id)?"checked":""}> In nieuwsbrief</label></article>`).join("");
+    $$("[data-sel]").forEach(c=>c.onchange=()=>{ const id=c.dataset.sel; ab.sel = c.checked ? [...ab.sel.filter(x=>x!==id), id] : ab.sel.filter(x=>x!==id); nb(); });
+    nb();
     $$("[data-ab]").forEach(b=>b.onclick=async()=>{ const [s,id]=b.dataset.ab.split(":"), a=V(ARTIKELEN.find(x=>x.id===id)); const tx = s==="t"?plat(a):s==="h"?naarHtml(a):post(a); toast(await copyText(tx)?(s==="p"?"Post gekopieerd":s==="h"?"HTML gekopieerd":"Artikel gekopieerd"):"Kopiëren lukte niet"); }); };
+  const TAGS = {"Hypotheek":"#hypotheek #wonen","Wonen":"#wonen #woning","Verzekeren":"#verzekeren #schadeverzekering","Erven & nalaten":"#erven #nalaten","Geld & veiligheid":"#fraude #veiligbankieren","Pensioen":"#pensioen #financieleplanning","Advies":"#financieeladvies","Zakelijk":"#ondernemen #mkb"};
+  const link = () => ab.web.trim() || "[link naar artikel]";
+  const kn = () => ab.kantoor.trim() || "[kantoornaam]";
+  const u = () => ab.vorm==="u";
+  const gekozen = () => ab.sel.map(id=>ARTIKELEN.find(x=>x.id===id)).filter(Boolean).map(V);
+  const socials = a => {
+    const tg = `${TAGS[a.thema]||""} #financieeladvies`.trim();
+    return {
+      LinkedIn: `${a.t}\n\n${a.intro}\n\n${a.post}\n\n📖 ${u()?"Lees het hele artikel":"Lees het hele artikel"}: ${link()}\n\n${tg}`,
+      Facebook: `${a.post}\n\n👉 ${link()}`,
+      Instagram: `${a.t}\n\n${a.post}\n\n🔗 Link in bio\n\n${tg} #geldzaken`
+    };
+  };
+  const aankondiging = l => { const lijst = l.map(a=>`• ${a.t}`).join("\n");
+    return u()
+      ? `Onze nieuwe nieuwsbrief is verschenen. Dit keer onder meer:\n\n${lijst}\n\nNog geen abonnee? Meld u aan via ${link()}.\n\n${kn()}`
+      : `Onze nieuwe nieuwsbrief staat klaar. Dit keer onder andere:\n\n${lijst}\n\nNog niet aangemeld? Dat kan via ${link()}.\n\n${kn()}`; };
+  const nbTekst = l => `${u()?"Beste lezer,":"Hoi,"}\n\n${u()?"In deze nieuwsbrief leest u":"In deze nieuwsbrief lees je"} meer over:\n\n` + l.map(a=>`${a.t.toUpperCase()}\n${a.intro}\n${u()?"Lees verder":"Lees verder"}: ${link()}`).join("\n\n") + `\n\n${cta()}\n\nAlgemene informatie, stand van zaken december 2026. Geen persoonlijk advies.`;
+  const nbHtml = l => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#222222">
+<tr><td style="padding:24px 28px 8px;font-size:20px;font-weight:bold">${esc(kn())}</td></tr>
+<tr><td style="padding:0 28px 8px;font-size:15px;line-height:1.5">${u()?"Beste lezer, in deze nieuwsbrief leest u meer over de volgende onderwerpen.":"Hoi, in deze nieuwsbrief lees je meer over de volgende onderwerpen."}</td></tr>
+` + l.map(a=>`<tr><td style="padding:16px 28px;border-top:1px solid #e5e5e5">
+<p style="margin:0 0 4px;font-size:12px;text-transform:uppercase;color:#777777">${esc(a.thema)}</p>
+<h2 style="margin:0 0 8px;font-size:18px;line-height:1.3">${esc(a.t)}</h2>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.5">${esc(a.intro)}</p>
+<a href="${esc(link())}" style="font-size:15px;font-weight:bold;color:#0b5cad">Lees verder &rarr;</a></td></tr>`).join("\n") + `
+<tr><td style="padding:18px 28px;border-top:1px solid #e5e5e5;font-size:15px;line-height:1.5">${esc(cta())}</td></tr>
+<tr><td style="padding:0 28px 24px;font-size:12px;color:#777777">Algemene informatie, stand van zaken december 2026. Geen persoonlijk advies.</td></tr>
+</table></td></tr></table>`;
+  const nb = () => { const l = gekozen(), el = $("#ab-nb");
+    if(!l.length){ el.innerHTML = `<h2>Nieuwsbrief en social posts</h2><p class="hint" style="margin:0">Vink bij de artikelen hieronder <b>In nieuwsbrief</b> aan (3 tot 5 werkt goed). Dan maak je hier in één keer de nieuwsbrief, een aankondigingspost en social posts per kanaal.</p>`; return; }
+    const blok = (titel, key, tekst) => `<div style="border:1px solid var(--line,#ddd);padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:.9rem">${esc(titel)}</b><button class="btn btn-o btn-sm" data-nb="${key}">Kopieer</button></div><pre style="white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0 0;max-height:220px;overflow:auto">${esc(tekst)}</pre></div>`;
+    const T = {}; let socialHtml = "";
+    T.html = nbHtml(l); T.txt = nbTekst(l); T.aank = aankondiging(l);
+    l.forEach((a,i)=>{ const sp = socials(a); socialHtml += `<details ${i===0?"open":""} style="margin:6px 0"><summary style="cursor:pointer;font-weight:700">${esc(a.t)}</summary>` + Object.entries(sp).map(([k,v])=>{ T[`${k}-${i}`]=v; return blok(k, `${k}-${i}`, v); }).join("") + `</details>`; });
+    el.innerHTML = `<h2>Nieuwsbrief en social posts <span class="badge cat">${l.length} artikel${l.length>1?"en":""}</span></h2>
+      <p class="hint">Volgorde = volgorde van aanvinken. Vul hierboven je website in; vervang daarna <b>[link naar artikel]</b> door de link naar het artikel op je eigen site.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn btn-k btn-sm" data-nb="html">Kopieer nieuwsbrief (HTML)</button><button class="btn btn-o btn-sm" data-nb="txt">Kopieer nieuwsbrief (tekst)</button><button class="btn btn-o btn-sm" id="ab-nb-voorbeeld">Voorbeeld</button><button class="btn btn-o btn-sm" id="ab-nb-leeg">Selectie wissen</button></div>
+      ${blok("Aankondigingspost: nieuwe nieuwsbrief (LinkedIn/Facebook)", "aank", T.aank)}
+      <h3 style="margin:14px 0 4px">Social posts per artikel</h3>${socialHtml}
+      <p class="hint" style="margin-top:8px">Instagram toont geen klikbare links in posts; zet de link in je bio. Plaats posts gespreid, bijvoorbeeld één per werkdag na verzending van de nieuwsbrief.</p>`;
+    $$("[data-nb]",el).forEach(b=>b.onclick=async()=>toast(await copyText(T[b.dataset.nb])?"Gekopieerd":"Kopiëren lukte niet"));
+    $("#ab-nb-leeg").onclick=()=>{ ab.sel=[]; draw(); };
+    $("#ab-nb-voorbeeld").onclick=()=>{ const w=window.open("","_blank"); if(!w){ toast("Pop-up geblokkeerd"); return; } w.document.write(`<!doctype html><meta charset="utf-8"><title>Voorbeeld nieuwsbrief</title><body style="margin:0">${T.html}</body>`); w.document.close(); };
+  };
   [["ab-k","kantoor"],["ab-t","tel"],["ab-w","web"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{ ab[k]=e.target.value; draw(); }));
   $("#ab-f").addEventListener("click", e=>{ const b=e.target.closest("[data-th]"); if(!b) return; ab.thema=b.dataset.th; $$("#ab-f [data-th]").forEach(x=>{x.classList.toggle("btn-k",x===b);x.classList.toggle("btn-o",x!==b);}); draw(); });
   $$("[data-vorm]").forEach(b=>b.onclick=()=>{ ab.vorm=b.dataset.vorm; $$("[data-vorm]").forEach(x=>{x.classList.toggle("btn-k",x===b);x.classList.toggle("btn-o",x!==b);}); draw(); });
@@ -4870,7 +4921,7 @@ Voor de hypotheekrenteaftrek moet u annuïtair of lineair aflossen. Laat uw advi
 Een aparte rekening bij uw geldverstrekker. Het geld voor de verbouwing wordt daar bewaard en pas uitbetaald als u facturen of nota's indient.
 
 ## Rente over het depot
-Over het hele hypotheekbedrag betaalt u rente, ook over het geld dat nog in het depot staat. Over het depot krijgt u zelf rente vergoed, meestal ongeveer even hoog als uw hypotheekrente. Netto scheelt dat dus veel.
+Over het hele hypotheekbedrag betaalt u rente, ook over het geld dat nog in het depot staat. Over het depot krijgt u zelf rente vergoed, meestal ongeveer even hoog als uw hypotheekrente. Per saldo kost het geld in het depot u dus weinig rente zolang het er staat.
 
 ## Let op de looptijd
 Een bouwdepot heeft een maximale looptijd, vaak 12 tot 24 maanden. Wat er daarna nog in staat, wordt meestal gebruikt om af te lossen.

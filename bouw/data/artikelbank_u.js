@@ -40,7 +40,7 @@ Voor de hypotheekrenteaftrek moet u annuïtair of lineair aflossen. Laat uw advi
 Een aparte rekening bij uw geldverstrekker. Het geld voor de verbouwing wordt daar bewaard en pas uitbetaald als u facturen of nota's indient.
 
 ## Rente over het depot
-Over het hele hypotheekbedrag betaalt u rente, ook over het geld dat nog in het depot staat. Over het depot krijgt u zelf rente vergoed, meestal ongeveer even hoog als uw hypotheekrente. Netto scheelt dat dus veel.
+Over het hele hypotheekbedrag betaalt u rente, ook over het geld dat nog in het depot staat. Over het depot krijgt u zelf rente vergoed, meestal ongeveer even hoog als uw hypotheekrente. Per saldo kost het geld in het depot u dus weinig rente zolang het er staat.
 
 ## Let op de looptijd
 Een bouwdepot heeft een maximale looptijd, vaak 12 tot 24 maanden. Wat er daarna nog in staat, wordt meestal gebruikt om af te lossen.
