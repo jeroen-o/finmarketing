@@ -168,6 +168,24 @@
     let en = 0, nl = 0; for (const x of w) { if (EN_W.has(x)) en++; if (NL_W.has(x)) nl++; }
     return en >= 2 && en >= 3 * nl + 2;
   }
+  const EN_SUF = /(tion|sion|ship|ity|ities|ness|ance|ence|ally|ies)$/;
+  const NL_PAT = /ij|oe|ui|aa|uu|sch|heid|lijk|isch/;
+  function isShortEnglish(s, V, N) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    if (!w.length || w.length > 5) return false;
+    if (w.some(x => NL_W.has(x) || NL_PAT.test(x))) return false;
+    if (!w.every(x => V.has(x) || (x.length > 5 && EN_SUF.test(x)))) return false;
+    return w.some(x => !N.has(x)); // minstens één woord dat in de Nederlandse tekst niet voorkomt
+  }
+  const EN_STERK = new Set('the your with and for by which this will must our between before after during'.split(' '));
+  function isShortEnglishPhrase(s) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    return w.length >= 2 && w.length <= 8 && w.some(x => EN_STERK.has(x)) && !w.some(x => NL_W.has(x) || NL_PAT.test(x));
+  }
+  function looksNotDutch(s) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    return w.length > 0 && w.length <= 6 && !w.some(x => NL_W.has(x) || NL_PAT.test(x));
+  }
   function expandNames(people) {
     const ents = new Set(people);
     for (const full of people) {
@@ -221,9 +239,27 @@
     }
   };
   Translator.prototype.addKeep = function (arr) { for (const k of arr) { const kk = /\{\d+\}/.test(k) ? k : toKey(k).key; this.tm[kk] = kk; } };
-  Translator.prototype.setEntities = function (ents) {
+  Translator.prototype.setEntities = function (ents, brands) {
     this.entities = ents.slice();
-    this.tokRe = makeTokenRe(ents);
+    this.tokRe = makeTokenRe(ents.concat(brands || []));
+    if (brands && brands.length && !this._brandsDone) { this._brandsDone = true; this.rekeyBrands(brands); }
+  };
+  // TM-items waarin een merknaam letterlijk staat ook onder de getokeniseerde sleutel registreren
+  Translator.prototype.rekeyBrands = function (brands) {
+    const alt = brands.slice().sort((a, b) => b.length - a.length).map(escRe).join('|');
+    const re = new RegExp('\\{(\\d+)\\}|(?<![\\wÀ-ÿ])(?:' + alt + ')(?![\\wÀ-ÿ])', 'g');
+    const test = new RegExp('(?<![\\wÀ-ÿ])(?:' + alt + ')(?![\\wÀ-ÿ])');
+    for (const k of Object.keys(this.tm)) {
+      if (!test.test(k)) continue;
+      const v = this.tm[k]; let n = 0; const map = {}, slots = [];
+      const nk = k.replace(re, (m, d) => { if (d !== undefined) { map[d] = n; return '{' + (n++) + '}'; } slots.push([m, n]); return '{' + (n++) + '}'; });
+      let nv = v.replace(/\{(\d+)\}/g, (m, d) => map[d] !== undefined ? '{#' + map[d] + '}' : m);
+      let ok = true;
+      for (const [b, i] of slots) { if (nv.includes(b)) nv = nv.replace(b, '{#' + i + '}'); else ok = false; }
+      if (!ok) continue;
+      nv = nv.replace(/\{#(\d+)\}/g, '{$1}');
+      if (this.tm[nk] === undefined) this.tm[nk] = nv;
+    }
   };
   Translator.prototype.key = function (s) { return toKey(s, this.tokRe); };
   Translator.prototype.lookupSentence = function (s) {
@@ -250,11 +286,11 @@
     const lm = s.match(/^([^:]{2,60}):(?:\s+(.*))?$/);
     if (lm) {
       const L = this.lookupSentence(lm[1]);
-      if (L && L.src !== 'num') {
-        if (!lm[2]) return { en: L.en + ':', src: 'tm' };
+      if (L && (L.src !== 'num' || L.lang === 'en')) {
+        if (!lm[2]) return L.lang === 'en' ? { en: s, src: 'num', lang: 'en' } : { en: L.en + ':', src: 'tm' };
         const V = this.lookupSentence(lm[2]);
-        if (V) return { en: L.en + ': ' + V.en, src: 'tm' };
-        if (!multi && lm[2].split(' ').length <= 3) return { en: L.en + ': ' + lm[2], src: 'tm' }; // korte waarde (naam, plaats)
+        if (V) return (L.lang === 'en' && V.src === 'num') ? { en: s, src: 'num', lang: 'en' } : { en: L.en + ': ' + V.en, src: 'tm' };
+        if (!multi && lm[2].split(' ').length <= 3 && L.lang !== 'en') return { en: L.en + ': ' + lm[2], src: 'tm' }; // korte waarde (naam, plaats)
       }
     }
     // rij met losse waarden ("Ja Nee Ja", "Beperkt Volledig Niet")
@@ -265,7 +301,9 @@
     }
     // codes zonder spaties (polis-/rekeningnummers, IBAN, kenmerken)
     if (!/\s/.test(s) && /\d|\{\d+\}/.test(s) && !/[a-z]{4,}/.test(s.replace(/\{\d+\}/g, ''))) return { en: s, src: 'num' };
-    if (isEnglish(s)) return { en: s, src: 'num', lang: 'en' };
+    if (isEnglish(s) || isShortEnglishPhrase(s) || (this.enVocab && isShortEnglish(s, this.enVocab, this.nlVocab))) return { en: s, src: 'num', lang: 'en' };
+    // voorletters ("A.", "J.M.") en bedrijfsnamen met rechtsvorm ongewijzigd laten
+    if (/^(?:[A-Z]\.\s?){1,4}$/.test(s) || (s.split(' ').length <= 6 && /(?:^|\s)(?:B\.V\.|N\.V\.|BV|NV)(?:\s|$|\))/.test(s))) return { en: s, src: 'num' };
     // adresregels (postcode / straatnaam + huisnummer) ongewijzigd laten
     if (s.split(' ').length <= 8 && (/\b\d{4} ?[A-Z]{2}\b/.test(s) || /[a-zà-ÿ](straat|weg|laan|plein|gracht|kade|singel|dijk|steeg|hof|park|dreef|pad)\s+\d+/i.test(s))) return { en: s, src: 'num' };
     return null;
@@ -300,6 +338,6 @@
     return r;
   };
 
-  const api = { isEnglish, detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
+  const api = { isEnglish, isShortEnglish, looksNotDutch, detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VCore = api;
 })(typeof self !== 'undefined' ? self : this);

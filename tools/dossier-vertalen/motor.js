@@ -215,6 +215,24 @@ window.VFONTS={"r": "AAEAAAASAQAABAAgR0RFRgPpA/YAAHFwAAAAQEdQT1NEdkx1AABxsAAAACB
     let en = 0, nl = 0; for (const x of w) { if (EN_W.has(x)) en++; if (NL_W.has(x)) nl++; }
     return en >= 2 && en >= 3 * nl + 2;
   }
+  const EN_SUF = /(tion|sion|ship|ity|ities|ness|ance|ence|ally|ies)$/;
+  const NL_PAT = /ij|oe|ui|aa|uu|sch|heid|lijk|isch/;
+  function isShortEnglish(s, V, N) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    if (!w.length || w.length > 5) return false;
+    if (w.some(x => NL_W.has(x) || NL_PAT.test(x))) return false;
+    if (!w.every(x => V.has(x) || (x.length > 5 && EN_SUF.test(x)))) return false;
+    return w.some(x => !N.has(x)); // minstens één woord dat in de Nederlandse tekst niet voorkomt
+  }
+  const EN_STERK = new Set('the your with and for by which this will must our between before after during'.split(' '));
+  function isShortEnglishPhrase(s) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    return w.length >= 2 && w.length <= 8 && w.some(x => EN_STERK.has(x)) && !w.some(x => NL_W.has(x) || NL_PAT.test(x));
+  }
+  function looksNotDutch(s) {
+    const w = s.toLowerCase().replace(/\{\d+\}/g, ' ').match(/[a-zà-ÿ']+/g) || [];
+    return w.length > 0 && w.length <= 6 && !w.some(x => NL_W.has(x) || NL_PAT.test(x));
+  }
   function expandNames(people) {
     const ents = new Set(people);
     for (const full of people) {
@@ -268,9 +286,27 @@ window.VFONTS={"r": "AAEAAAASAQAABAAgR0RFRgPpA/YAAHFwAAAAQEdQT1NEdkx1AABxsAAAACB
     }
   };
   Translator.prototype.addKeep = function (arr) { for (const k of arr) { const kk = /\{\d+\}/.test(k) ? k : toKey(k).key; this.tm[kk] = kk; } };
-  Translator.prototype.setEntities = function (ents) {
+  Translator.prototype.setEntities = function (ents, brands) {
     this.entities = ents.slice();
-    this.tokRe = makeTokenRe(ents);
+    this.tokRe = makeTokenRe(ents.concat(brands || []));
+    if (brands && brands.length && !this._brandsDone) { this._brandsDone = true; this.rekeyBrands(brands); }
+  };
+  // TM-items waarin een merknaam letterlijk staat ook onder de getokeniseerde sleutel registreren
+  Translator.prototype.rekeyBrands = function (brands) {
+    const alt = brands.slice().sort((a, b) => b.length - a.length).map(escRe).join('|');
+    const re = new RegExp('\\{(\\d+)\\}|(?<![\\wÀ-ÿ])(?:' + alt + ')(?![\\wÀ-ÿ])', 'g');
+    const test = new RegExp('(?<![\\wÀ-ÿ])(?:' + alt + ')(?![\\wÀ-ÿ])');
+    for (const k of Object.keys(this.tm)) {
+      if (!test.test(k)) continue;
+      const v = this.tm[k]; let n = 0; const map = {}, slots = [];
+      const nk = k.replace(re, (m, d) => { if (d !== undefined) { map[d] = n; return '{' + (n++) + '}'; } slots.push([m, n]); return '{' + (n++) + '}'; });
+      let nv = v.replace(/\{(\d+)\}/g, (m, d) => map[d] !== undefined ? '{#' + map[d] + '}' : m);
+      let ok = true;
+      for (const [b, i] of slots) { if (nv.includes(b)) nv = nv.replace(b, '{#' + i + '}'); else ok = false; }
+      if (!ok) continue;
+      nv = nv.replace(/\{#(\d+)\}/g, '{$1}');
+      if (this.tm[nk] === undefined) this.tm[nk] = nv;
+    }
   };
   Translator.prototype.key = function (s) { return toKey(s, this.tokRe); };
   Translator.prototype.lookupSentence = function (s) {
@@ -297,11 +333,11 @@ window.VFONTS={"r": "AAEAAAASAQAABAAgR0RFRgPpA/YAAHFwAAAAQEdQT1NEdkx1AABxsAAAACB
     const lm = s.match(/^([^:]{2,60}):(?:\s+(.*))?$/);
     if (lm) {
       const L = this.lookupSentence(lm[1]);
-      if (L && L.src !== 'num') {
-        if (!lm[2]) return { en: L.en + ':', src: 'tm' };
+      if (L && (L.src !== 'num' || L.lang === 'en')) {
+        if (!lm[2]) return L.lang === 'en' ? { en: s, src: 'num', lang: 'en' } : { en: L.en + ':', src: 'tm' };
         const V = this.lookupSentence(lm[2]);
-        if (V) return { en: L.en + ': ' + V.en, src: 'tm' };
-        if (!multi && lm[2].split(' ').length <= 3) return { en: L.en + ': ' + lm[2], src: 'tm' }; // korte waarde (naam, plaats)
+        if (V) return (L.lang === 'en' && V.src === 'num') ? { en: s, src: 'num', lang: 'en' } : { en: L.en + ': ' + V.en, src: 'tm' };
+        if (!multi && lm[2].split(' ').length <= 3 && L.lang !== 'en') return { en: L.en + ': ' + lm[2], src: 'tm' }; // korte waarde (naam, plaats)
       }
     }
     // rij met losse waarden ("Ja Nee Ja", "Beperkt Volledig Niet")
@@ -312,7 +348,9 @@ window.VFONTS={"r": "AAEAAAASAQAABAAgR0RFRgPpA/YAAHFwAAAAQEdQT1NEdkx1AABxsAAAACB
     }
     // codes zonder spaties (polis-/rekeningnummers, IBAN, kenmerken)
     if (!/\s/.test(s) && /\d|\{\d+\}/.test(s) && !/[a-z]{4,}/.test(s.replace(/\{\d+\}/g, ''))) return { en: s, src: 'num' };
-    if (isEnglish(s)) return { en: s, src: 'num', lang: 'en' };
+    if (isEnglish(s) || isShortEnglishPhrase(s) || (this.enVocab && isShortEnglish(s, this.enVocab, this.nlVocab))) return { en: s, src: 'num', lang: 'en' };
+    // voorletters ("A.", "J.M.") en bedrijfsnamen met rechtsvorm ongewijzigd laten
+    if (/^(?:[A-Z]\.\s?){1,4}$/.test(s) || (s.split(' ').length <= 6 && /(?:^|\s)(?:B\.V\.|N\.V\.|BV|NV)(?:\s|$|\))/.test(s))) return { en: s, src: 'num' };
     // adresregels (postcode / straatnaam + huisnummer) ongewijzigd laten
     if (s.split(' ').length <= 8 && (/\b\d{4} ?[A-Z]{2}\b/.test(s) || /[a-zà-ÿ](straat|weg|laan|plein|gracht|kade|singel|dijk|steeg|hof|park|dreef|pad)\s+\d+/i.test(s))) return { en: s, src: 'num' };
     return null;
@@ -347,7 +385,7 @@ window.VFONTS={"r": "AAEAAAASAQAABAAgR0RFRgPpA/YAAHFwAAAAQEdQT1NEdkx1AABxsAAAACB
     return r;
   };
 
-  const api = { isEnglish, detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
+  const api = { isEnglish, isShortEnglish, looksNotDutch, detectEntities, detectPeople, expandNames, makeTokenRe, buildLines, buildBlocks, isNumberish, toKey, fill, splitSentences, Translator, NUM_RE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VCore = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -1805,8 +1843,15 @@ VERTAAL_TM = VERTAAL_TM.concat([
 ["De korting op de hypotheekrente is van toepassing vanwege {0}.", "The mortgage interest discount applies because of {0}."]
 ]);
 
+/* Banken, geldverstrekkers en verzekeraars: worden als variabele behandeld (niet vertaald, niet in prompt/export). */
+var VERTAAL_MERKEN = ["ABN AMRO","ASN Bank","BLG Wonen","Rabobank","ING","Triodos Bank","Venn Hypotheken","Lloyds Bank","MUNT Hypotheken","Nationale-Nederlanden","Nationale Nederlanden","Vista Hypotheken","NIBC","Argenta","Centraal Beheer","Florius","Obvion","Attens Hypotheken","bijBouwe","Knab","Allianz","Lot Hypotheken","Hypotrust","Syntrus Achmea","Robuust Hypotheken","Groene Hart Hypotheken","Tulp Hypotheken","Merius","Dazure","Scildon","Zurich","Chubb","BNP Cardif","BNP Cardiff","Quantum Leben","a.s.r.","ASR","Aegon","Achmea","Reaal","De Goudse","Goudse","Movir","Klaverblad","DELA","Callas","Revolut","bunq","Bunq","SNS","RegioBank","de Volksbank","Moneyou","MoneYou","Woonfonds","Elan Woninghypotheken","Hypotrust Elan","iptiQ","Orange Credit"];
+/* Landen en nationaliteiten: niet exporteren (persoonsgegeven in combinatie met andere gegevens). */
+var VERTAAL_LANDEN = ["Nederland","Nederlands","Nederlandse","Duitsland","Duits","Duitse","België","Belgisch","Belgische","Frankrijk","Frans","Franse","Spanje","Spaans","Spaanse","Italië","Italiaans","Italiaanse","Polen","Pools","Poolse","Rusland","Russisch","Russische","Oekraïne","Oekraïens","Oekraïense","Turkije","Turks","Turkse","Marokko","Marokkaans","Marokkaanse","India","Indiaas","Indiase","China","Chinees","Chinese","Verenigd Koninkrijk","Brits","Britse","Verenigde Staten","Amerikaans","Amerikaanse","Brazilië","Braziliaans","Braziliaanse","Portugal","Portugees","Portugese","Griekenland","Grieks","Griekse","Roemenië","Roemeens","Roemeense","Bulgarije","Bulgaars","Bulgaarse","Zuid-Afrika","Zuid-Afrikaans","Zuid-Afrikaanse","Iran","Iraans","Iraanse","Syrië","Syrisch","Syrische","Japan","Japans","Japanse","Indonesië","Indonesisch","Indonesische","Suriname","Surinaams","Surinaamse","Pakistan","Pakistaans","Pakistaanse","Mexico","Mexicaans","Mexicaanse","Canada","Canadees","Canadese","Australië","Australisch","Australische","Ierland","Iers","Ierse","Zweden","Zweeds","Zweedse","Hongarije","Hongaars","Hongaarse","Tsjechië","Tsjechisch","Tsjechische","Wit-Rusland","Belarus","Kazachstan","Israël","Israëlisch","Israëlische","Egypte","Egyptisch","Egyptische","Nigeria","Nigeriaans","Nigeriaanse","Filipijnen","Filipijns","Filipijnse","Vietnam","Vietnamees","Vietnamese","Korea","Koreaans","Koreaanse","Taiwan","Taiwanees","Taiwanese","Argentinië","Argentijns","Argentijnse","Colombia","Colombiaans","Colombiaanse"];
+/* Vaste terminologie voor de AI-ronde (sluit aan op het vertaalgeheugen). */
+var VERTAAL_TERMEN = [["toetslast","assessed charge"],["toegestane toetslast","permitted assessed charge"],["verantwoorde hypotheek","responsible mortgage"],["energiebespaarbudget","energy saving budget"],["bouwdepot","construction deposit"],["AOW-datum","state pension date"],["overlijdensrisicoverzekering","term life insurance"],["arbeidsongeschiktheid","disability"],["rentevaste periode","fixed-rate period"],["leningdeel","loan part"],["annuïtair","annuity"],["lineair","linear"],["aflossingsvrij","interest-only"],["overwaarde","home equity"],["geldverstrekker","lender"],["hypotheekakte","mortgage deed"],["taxatie","valuation"],["renteaftrek","mortgage interest relief"],["nabestaandenpensioen","survivor's pension"],["samenlevingscontract","cohabitation agreement"],["vergoedingsrecht","reimbursement right"],["NHG","National Mortgage Guarantee (NHG)"]];
+
 ;
-VERTAAL_TM = VERTAAL_TM.concat([["{0} (o.a. aankoopbegeleiding, notaris, bankgarantie,", "{0} (incl. purchase support, notary, bank guarantee,"], ["bouwkundig rapport, taxatie, advies, hypotheekakte, overige kosten)", "building survey, valuation, advice, mortgage deed, other costs)"], ["Nieuwe hypotheek ({0} leningdeel): Hypotheekvorm:", "New mortgage ({0} loan part): Mortgage type:"], ["annuïteiten", "annuity"], ["{0} jaar vast", "{0} years fixed"], ["{0} (inclusief rentekorting Huisbank: -{1})", "{0} (including house bank discount: -{1})"], ["AOW/pensioen:", "State pension/pension:"], ["Einde rentevaste periode: {0}", "End of fixed-rate period: {0}"], ["Overige kosten", "Other costs"], ["Bouwkundig rapport", "Building survey"], ["Totaal overige kosten", "Total other costs"], ["Eigen vermogen", "Own funds"], ["Totaal eigen vermogen", "Total own funds"], ["Totaal kosten woning", "Total property costs"], ["Advies en bemiddeling", "Advice and mediation"], ["We nemen in de berekening momenteel alleen de wettelijke kaders mee. Als je zelf aanvullende regelingen hebt getroffen, zoals een", "The calculation currently only includes the statutory framework. If you have made additional arrangements yourself, such as"], ["overlijdensrisicoverzekering of arbeidsongeschiktheidsverzekering, kan je situatie er anders uitzien dan hieronder getoond.", "term life insurance or disability insurance, your situation may look different from what is shown below."], ["Uitkering uit bestaande verzekering(en)", "Payment from existing insurance(s)"], ["Arbeidsongeschikt", "Unable to work"], ["Vergoedingsrechten", "Reimbursement rights"], ["Soort onderpand", "Type of collateral"], ["Vrijstaande woning", "Detached house"], ["AOW-datum {0} (", "State pension date {0} ("], ["Huisbank: -{0}", "House bank: -{0}"], ["De korting op de hypotheekrente is van toepassing vanwege Huisbank: -{0}.", "The mortgage interest discount applies because of the house bank discount: -{0}."], ["We hebben gekeken of jullie deze hypotheek op dat moment opnieuw zouden kunnen afsluiten.", "We have checked whether you could take out this mortgage again at that moment."], ["Inkomen {0} uit verzekering(en)", "Income {0} from insurance(s)"], ["Totaal bruto jaarinkomen", "Total gross annual income"], ["Premie per maand", "Premium per month"], ["Toegestaan Verschil", "Permitted Difference"], ["Bij dit inkomen ligt de toetslast {0} per maand boven wat volgens de leennormen verantwoord is.", "At this income, the assessed charge is {0} per month above what is responsible under the lending standards."], ["Het hypotheekbedrag ligt dan {0} boven het maximaal verantwoorde bedrag.", "The mortgage amount is then {0} above the maximum responsible amount."], ["Bij dit inkomen ligt de", "At this income, the"], ["toetslast {0} per maand boven wat verantwoord is. Het hypotheekbedrag ligt dan {1} boven het maximaal verantwoorde bedrag.", "assessed charge is {0} per month above what is responsible. The mortgage amount is then {1} above the maximum responsible amount."], ["Als {0} arbeidsongeschikt raakt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If {0} becomes unable to work, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["Het verschil van {0} gaat {1} opvangen door te bezuinigen op het huidige uitgavenpatroon en/of geld op te nemen uit de huidige spaarrekening.", "{1} will cover the difference of {0} by cutting back on current spending and/or withdrawing money from the current savings account."], ["Bij dit inkomen ligt de toetslast {0} per maand boven wat verantwoord is.", "At this income, the assessed charge is {0} per month above what is responsible."], ["Het is de doelstelling van {0} om tijdens de periode van arbeidsongeschiktheid, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs during a period of disability."], ["Het is de doelstelling van {0} om tijdens de periode van werkloosheid, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs during a period of unemployment."], ["Als {0} werkloos wordt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If {0} becomes unemployed, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["We hebben gekeken of je deze hypotheek op dat moment opnieuw zou kunnen afsluiten.", "We have checked whether you could take out this mortgage again at that moment."], ["Hypotheekhoogte", "Mortgage amount"], ["Uitkering uit geadviseerde verzekering(en)", "Payment from advised insurance(s)"], ["Hypotheek na uitkering verzekering", "Mortgage after insurance payment"], ["Verantwoorde hypotheekhoogte", "Responsible mortgage amount"], ["Verschil hypotheekhoogte", "Difference in mortgage amount"], ["Verzekering Toegestaan Verschil", "Insurance Permitted Difference"], ["Annuïtair dalend", "Annuity decreasing"], ["Het is de doelstelling van {0} om na het overlijden van {1}, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs after the death of {1}."], ["Als {0} onverhoopt overlijdt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment", "If {0} unexpectedly dies, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["als verantwoord beschouwd.", "considered responsible at that moment."], ["Daarnaast adviseer ik {0} om {1} af te lossen op het hypotheekbedrag d.m.v. bovenstaande verzekering.", "In addition, I advise {0} to repay {1} of the mortgage amount by means of the above insurance."], ["Als de relatie met {0} eindigt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat", "If the relationship with {0} ends, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["moment als verantwoord beschouwd.", "considered responsible at that moment."], ["Als de relatie met {0} eindigt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If the relationship with {0} ends, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["Toetslast op AOW-datum", "Assessed charge at state pension date"], ["Het is de doelstelling van {0} om vanaf de AOW-datum ({1}), tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs from the state pension date ({1})."], ["Als {0} de AOW-datum bereikt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als", "When {0} reaches the state pension date, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["verantwoord beschouwd.", "considered responsible at that moment."], ["Gehuwd (buitenlands recht)", "Married (foreign law)"], ["Rusland", "Russia"], ["Woningtoepassing", "Property use"], ["Gehuurde woning", "Rented property"], ["Inkomen uit eigen onderneming", "Income from own business"], ["Inkomen uit onderneming", "Business income"], ["Rekenmethode", "Calculation method"], ["Regulier", "Regular"], ["Netto winst {0}", "Net profit {0}"], ["ONDERNEMING", "BUSINESS"], ["Bedrijfsnaam", "Company name"], ["Zelfstandige Zonder Personeel (ZZP)", "Self-employed without staff (ZZP)"], ["Startdatum onderneming", "Business start date"], ["Einddatum onderneming", "Business end date"], ["Aantal AOW-jaren", "Number of state pension years"], ["Loondienst tijdelijk met intentie", "Temporary employment with intention"], ["{0} {1} Annuïtair dalend Nee", "{0} {1} Annuity decreasing No"], ["Overeenkomst vergoedingsrechten", "Reimbursement rights agreement"]]);
+VERTAAL_TM = VERTAAL_TM.concat([["{0} (o.a. aankoopbegeleiding, notaris, bankgarantie,", "{0} (incl. purchase support, notary, bank guarantee,"], ["bouwkundig rapport, taxatie, advies, hypotheekakte, overige kosten)", "building survey, valuation, advice, mortgage deed, other costs)"], ["Nieuwe hypotheek ({0} leningdeel): Hypotheekvorm:", "New mortgage ({0} loan part): Mortgage type:"], ["annuïteiten", "annuity"], ["{0} jaar vast", "{0} years fixed"], ["{0} (inclusief rentekorting Huisbank: -{1})", "{0} (including house bank discount: -{1})"], ["AOW/pensioen:", "State pension/pension:"], ["Einde rentevaste periode: {0}", "End of fixed-rate period: {0}"], ["Overige kosten", "Other costs"], ["Bouwkundig rapport", "Building survey"], ["Totaal overige kosten", "Total other costs"], ["Eigen vermogen", "Own funds"], ["Totaal eigen vermogen", "Total own funds"], ["Totaal kosten woning", "Total property costs"], ["Advies en bemiddeling", "Advice and mediation"], ["We nemen in de berekening momenteel alleen de wettelijke kaders mee. Als je zelf aanvullende regelingen hebt getroffen, zoals een", "The calculation currently only includes the statutory framework. If you have made additional arrangements yourself, such as"], ["overlijdensrisicoverzekering of arbeidsongeschiktheidsverzekering, kan je situatie er anders uitzien dan hieronder getoond.", "term life insurance or disability insurance, your situation may look different from what is shown below."], ["Uitkering uit bestaande verzekering(en)", "Payment from existing insurance(s)"], ["Arbeidsongeschikt", "Unable to work"], ["Vergoedingsrechten", "Reimbursement rights"], ["Soort onderpand", "Type of collateral"], ["Vrijstaande woning", "Detached house"], ["AOW-datum {0} (", "State pension date {0} ("], ["Huisbank: -{0}", "House bank: -{0}"], ["De korting op de hypotheekrente is van toepassing vanwege Huisbank: -{0}.", "The mortgage interest discount applies because of the house bank discount: -{0}."], ["We hebben gekeken of jullie deze hypotheek op dat moment opnieuw zouden kunnen afsluiten.", "We have checked whether you could take out this mortgage again at that moment."], ["Inkomen {0} uit verzekering(en)", "Income {0} from insurance(s)"], ["Totaal bruto jaarinkomen", "Total gross annual income"], ["Premie per maand", "Premium per month"], ["Toegestaan Verschil", "Permitted Difference"], ["Bij dit inkomen ligt de toetslast {0} per maand boven wat volgens de leennormen verantwoord is.", "At this income, the assessed charge is {0} per month above what is responsible under the lending standards."], ["Het hypotheekbedrag ligt dan {0} boven het maximaal verantwoorde bedrag.", "The mortgage amount is then {0} above the maximum responsible amount."], ["Bij dit inkomen ligt de", "At this income, the"], ["toetslast {0} per maand boven wat verantwoord is. Het hypotheekbedrag ligt dan {1} boven het maximaal verantwoorde bedrag.", "assessed charge is {0} per month above what is responsible. The mortgage amount is then {1} above the maximum responsible amount."], ["Als {0} arbeidsongeschikt raakt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If {0} becomes unable to work, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["Het verschil van {0} gaat {1} opvangen door te bezuinigen op het huidige uitgavenpatroon en/of geld op te nemen uit de huidige spaarrekening.", "{1} will cover the difference of {0} by cutting back on current spending and/or withdrawing money from the current savings account."], ["Bij dit inkomen ligt de toetslast {0} per maand boven wat verantwoord is.", "At this income, the assessed charge is {0} per month above what is responsible."], ["Het is de doelstelling van {0} om tijdens de periode van arbeidsongeschiktheid, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs during a period of disability."], ["Het is de doelstelling van {0} om tijdens de periode van werkloosheid, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs during a period of unemployment."], ["Als {0} werkloos wordt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If {0} becomes unemployed, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["We hebben gekeken of je deze hypotheek op dat moment opnieuw zou kunnen afsluiten.", "We have checked whether you could take out this mortgage again at that moment."], ["Hypotheekhoogte", "Mortgage amount"], ["Uitkering uit geadviseerde verzekering(en)", "Payment from advised insurance(s)"], ["Hypotheek na uitkering verzekering", "Mortgage after insurance payment"], ["Verantwoorde hypotheekhoogte", "Responsible mortgage amount"], ["Verschil hypotheekhoogte", "Difference in mortgage amount"], ["Verzekering Toegestaan Verschil", "Insurance Permitted Difference"], ["Annuïtair dalend", "Annuity decreasing"], ["Het is de doelstelling van {0} om na het overlijden van {1}, tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs after the death of {1}."], ["Als {0} onverhoopt overlijdt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment", "If {0} unexpectedly dies, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["als verantwoord beschouwd.", "considered responsible at that moment."], ["Daarnaast adviseer ik {0} om {1} af te lossen op het hypotheekbedrag d.m.v. bovenstaande verzekering.", "In addition, I advise {0} to repay {1} of the mortgage amount by means of the above insurance."], ["Als de relatie met {0} eindigt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat", "If the relationship with {0} ends, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["moment als verantwoord beschouwd.", "considered responsible at that moment."], ["Als de relatie met {0} eindigt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als verantwoord beschouwd.", "If the relationship with {0} ends, the calculated assessed charge is {1}. An assessed charge of {2} is considered responsible at that moment."], ["Toetslast op AOW-datum", "Assessed charge at state pension date"], ["Het is de doelstelling van {0} om vanaf de AOW-datum ({1}), tegen verantwoorde maandlasten in de woning te kunnen blijven wonen.", "The objective of {0} is to be able to stay in the home at responsible monthly costs from the state pension date ({1})."], ["Als {0} de AOW-datum bereikt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als", "When {0} reaches the state pension date, the calculated assessed charge is {1}. An assessed charge of {2} is"], ["verantwoord beschouwd.", "considered responsible at that moment."], ["Gehuwd (buitenlands recht)", "Married (foreign law)"], ["Woningtoepassing", "Property use"], ["Gehuurde woning", "Rented property"], ["Inkomen uit eigen onderneming", "Income from own business"], ["Inkomen uit onderneming", "Business income"], ["Rekenmethode", "Calculation method"], ["Regulier", "Regular"], ["Netto winst {0}", "Net profit {0}"], ["ONDERNEMING", "BUSINESS"], ["Bedrijfsnaam", "Company name"], ["Zelfstandige Zonder Personeel (ZZP)", "Self-employed without staff (ZZP)"], ["Startdatum onderneming", "Business start date"], ["Einddatum onderneming", "Business end date"], ["Aantal AOW-jaren", "Number of state pension years"], ["Loondienst tijdelijk met intentie", "Temporary employment with intention"], ["{0} {1} Annuïtair dalend Nee", "{0} {1} Annuity decreasing No"], ["Overeenkomst vergoedingsrechten", "Reimbursement rights agreement"], ["Gezamelijk", "Joint"], ["Gezamenlijk", "Joint"], ["Annuïteiten", "Annuity"], ["Lineair", "Linear"], ["Aflossingsvrij", "Interest-only"], ["{0} jr", "{0} yrs"], ["Budget", "Budget"], ["Ja", "Yes"], ["Nee", "No"], ["Rusland", "Russia"]]);
 window.VertaalStart=function(){
 /* Adviesrapport-vertaler – app-logica (alles lokaal in de browser) */
 (function () {
@@ -1829,7 +1874,8 @@ window.VertaalStart=function(){
   function newTranslator() {
     const tr = new VCore.Translator(VERTAAL_TM, VERTAAL_RULES);
     tr.addKeep(VERTAAL_KEEP);
-    tr.setEntities(state.entities);
+    tr.setEntities(state.entities, typeof VERTAAL_MERKEN !== 'undefined' ? VERTAAL_MERKEN : []);
+    if (state.enVocab) { tr.enVocab = state.enVocab; tr.nlVocab = state.nlVocab; }
     for (const k in state.userTM) tr.tm[k] = state.userTM[k];
     for (const s in state.user) setUser(tr, s, state.user[s]);
     return tr;
@@ -2017,16 +2063,28 @@ window.VertaalStart=function(){
   }
   function translateAll() {
     state.entities = VCore.expandNames($('#entities').value.split('\n').map(s => s.trim()).filter(Boolean));
+    // woordenschat van de Engelse en Nederlandse tekst in dit rapport (voor korte Engelse kopjes in gemengde rapporten)
+    state.enVocab = new Set(); state.nlVocab = new Set();
+    state.pages.forEach(pg => pg.blocks.forEach(b => { const ws = b.text.toLowerCase().match(/[a-zà-ÿ']+/g) || []; const doel = VCore.isEnglish(b.text) ? state.enVocab : (ws.length >= 4 ? state.nlVocab : null); if (doel) ws.forEach(w => doel.add(w)); }));
     state.tr = newTranslator();
     const skip = parseSkip($('#skipPages').value, state.pages.length);
     state.missing = new Map();
     const gl = parseGlossary();
     let total = 0, done = 0;
     state.pages.forEach((pg, pi) => {
+      // pagina die overwegend al Engels is (gemengde rapporten): korte onbekende kopjes/labels zijn dan ook Engels
+      const lang = pg.blocks.filter(b => b.text.split(' ').length >= 8);
+      const pgEn = lang.length >= 2 && lang.filter(b => VCore.isEnglish(b.text)).length / lang.length >= 0.6;
       for (const b of pg.blocks) {
         b.res = null;
         if (skip.has(pi + 1)) continue;
-        const r = state.tr.translateBlock(b);
+        let r = state.tr.translateBlock(b);
+        if (pgEn && r.src === 'missing') {
+          const lm = b.text.match(/^([^:]{2,40}):\s*(.*)$/);
+          const V = lm && lm[2] ? state.tr.lookupSentence(lm[2]) : null;
+          if (lm && VCore.looksNotDutch(lm[1]) && V && V.src !== 'num') r = { en: lm[1] + ': ' + V.en, src: 'tm', mode: r.mode };
+          else if (VCore.looksNotDutch(b.text)) r = { en: b.text, src: 'num', lang: 'en', mode: r.mode };
+        }
         if (gl.length && r.src !== 'num') { if (r.en) r.en = applyGlossary(r.en, gl); if (r.lines) r.lines = r.lines.map((x, i) => x === b.lines[i].str ? x : applyGlossary(x, gl)); }
         b.res = r; b.redraw = false; b.shiftX = 0; b.shiftY = undefined; b.fullWidth = false; b.lines.forEach(l => { l.fullWidth = false; });
         if (b._align0 === undefined) b._align0 = b.align; else b.align = b._align0;
@@ -2397,6 +2455,26 @@ window.VertaalStart=function(){
     });
   }
 
+  // ---------- Niet-ingevulde samenvoegvelden in het origineel ----------
+  const VELD_RE = [
+    [/\$\s*[\wÀ-ÿ ]+\([\wÀ-ÿ ]+\)\s*\$/, 'samenvoegveld'],
+    [/\[(?:Name|Naam|number|nummer|date|datum|amount|bedrag|[A-Za-z ]{2,20})\]/, 'placeholder'],
+    [/\b(?:Aanvrager|Partner|Onderpand) (?:straat|huisnummer|postcode|woonplaats)\b/, 'adresveld'],
+    [/\(?[^()]{0,20}office-chosen[^()]{0,20}\)?|kantoorinstelling/i, 'interne instructie'],
+    [/\b(?:XXX|xx-xx-xxxx|€\s?\.\.\.)/, 'placeholder']
+  ];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function checkVelden() {
+    const hits = [];
+    state.pages.forEach((pg, pi) => pg.blocks.forEach(b => { for (const [re, soort] of VELD_RE) { const m = b.text.match(re); if (m) hits.push({ p: pi + 1, soort, t: m[0] }); } }));
+    const box = $('#veldWarn'); if (!box) return;
+    if (!hits.length) { box.hidden = true; return; }
+    const per = new Map(); hits.forEach(h => { const k = h.t; const e = per.get(k) || { soort: h.soort, p: new Set() }; e.p.add(h.p); per.set(k, e); });
+    box.innerHTML = '<strong>Let op: het Nederlandse rapport bevat ' + hits.length + ' niet-ingevulde velden.</strong> Herstel ze eerst in het origineel; de vertaling neemt ze letterlijk over.<ul>' +
+      [...per.entries()].map(([t, e]) => '<li><code>' + esc(t) + '</code> (' + e.soort + ', p. ' + [...e.p].join(', ') + ')</li>').join('') + '</ul>';
+    box.hidden = false;
+  }
+
   // ---------- Hoofdflow ----------
   async function run(file) {
     try {
@@ -2409,6 +2487,7 @@ window.VertaalStart=function(){
         $('#entities').value = VCore.detectPeople(state.pages.map(pg => pg.blocks.map(b => b.text))).join('\n');
       }
       translateAll();
+      checkVelden();
       await buildPdf();
       show('#results', true);
       state.previewPage = Math.min(2, state.pages.length);
@@ -2464,12 +2543,22 @@ window.VertaalStart=function(){
     const tr = state.tr || newTranslator();
     const tm = Object.assign({}, state.userTM);
     for (const s in state.user) { const t = toTemplate(tr, s, state.user[s]); tm[t.key] = t.tpl; }
+    let weg = 0;
+    for (const k of Object.keys(tm)) {
+      const v = tm[k], plat = k.replace(/\{\d+\}/g, '').replace(/[\s.,:;()\-–]/g, '');
+      const schrap = k === v || !plat                                 // ongewijzigd / alleen variabelen
+        || /^(?:[A-Z]\.\s?){1,4}$/.test(k)                         // voorletters
+        || (typeof VERTAAL_LANDEN !== 'undefined' && VERTAAL_LANDEN.includes(k.trim())) // land / nationaliteit
+        || VCore.splitSentences(k).length > 2;                         // vrije adviestekst (klantspecifiek)
+      if (schrap) { delete tm[k]; weg++; }
+    }
+    state.exportWeg = weg;
     return { format: 'vertaalgeheugen', version: 2, created: new Date().toISOString().slice(0, 10), tm, glossary: $('#glossary').value };
   }
   $('#btnExport').onclick = () => {
     const o = exportObj();
     download(JSON.stringify(o, null, 2), 'vertaalgeheugen-' + o.created + '.json', 'application/json');
-    $('#importMsg').textContent = nv(Object.keys(o.tm).length) + ' geëxporteerd (namen en bedragen vervangen door {0}, {1}…).';
+    $('#importMsg').textContent = nv(Object.keys(o.tm).length) + ' geëxporteerd (namen, bedrijven en bedragen vervangen door {0}, {1}…; ' + nv(state.exportWeg || 0) + ' klantspecifieke of overbodige regels weggelaten).';
   };
   function importObj(obj) {
     if (obj && obj.format === 'vertaalgeheugen') {
@@ -2498,9 +2587,11 @@ window.VertaalStart=function(){
     const obj = {};
     for (const s of state.missing.keys()) obj[tr.key(s).key] = '';
     const gl = parseGlossary();
+    const vast = (typeof VERTAAL_TERMEN !== 'undefined' ? VERTAAL_TERMEN : []).map(([a, b]) => `"${a}" → "${b}"`).join('; ');
     return 'Je vertaalt onderdelen van een Nederlands hypotheekadviesrapport naar het Engels (Britse spelling, gangbare hypotheek- en verzekeringsterminologie, formeel maar helder, je-vorm wordt "you").\n' +
       'Regels:\n- Vertaal alleen de WAARDEN; de sleutels zijn de Nederlandse brontekst.\n- Variabelen als {0}, {1} zijn bedragen, data, percentages of namen: neem ze exact over (ook het nummer), op de juiste plek in de Engelse zin.\n' +
       '- Bedrijfs- en productnamen niet vertalen.\n- Houd de vertaling ongeveer even lang als het origineel (het moet in dezelfde ruimte passen).\n' +
+      (vast ? '- Vaste terminologie (NL → EN): ' + vast + '.\n' : '') +
       (gl.length ? '- Gebruik deze vaste termen: ' + gl.map(([a, b]) => `"${a}" → "${b}"`).join('; ') + '.\n' : '') +
       '- Geef ALLEEN geldig JSON terug met exact dezelfde sleutels, zonder uitleg.\n\n' + JSON.stringify(obj, null, 2);
   }

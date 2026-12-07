@@ -19,7 +19,8 @@
   function newTranslator() {
     const tr = new VCore.Translator(VERTAAL_TM, VERTAAL_RULES);
     tr.addKeep(VERTAAL_KEEP);
-    tr.setEntities(state.entities);
+    tr.setEntities(state.entities, typeof VERTAAL_MERKEN !== 'undefined' ? VERTAAL_MERKEN : []);
+    if (state.enVocab) { tr.enVocab = state.enVocab; tr.nlVocab = state.nlVocab; }
     for (const k in state.userTM) tr.tm[k] = state.userTM[k];
     for (const s in state.user) setUser(tr, s, state.user[s]);
     return tr;
@@ -207,16 +208,28 @@
   }
   function translateAll() {
     state.entities = VCore.expandNames($('#entities').value.split('\n').map(s => s.trim()).filter(Boolean));
+    // woordenschat van de Engelse en Nederlandse tekst in dit rapport (voor korte Engelse kopjes in gemengde rapporten)
+    state.enVocab = new Set(); state.nlVocab = new Set();
+    state.pages.forEach(pg => pg.blocks.forEach(b => { const ws = b.text.toLowerCase().match(/[a-zà-ÿ']+/g) || []; const doel = VCore.isEnglish(b.text) ? state.enVocab : (ws.length >= 4 ? state.nlVocab : null); if (doel) ws.forEach(w => doel.add(w)); }));
     state.tr = newTranslator();
     const skip = parseSkip($('#skipPages').value, state.pages.length);
     state.missing = new Map();
     const gl = parseGlossary();
     let total = 0, done = 0;
     state.pages.forEach((pg, pi) => {
+      // pagina die overwegend al Engels is (gemengde rapporten): korte onbekende kopjes/labels zijn dan ook Engels
+      const lang = pg.blocks.filter(b => b.text.split(' ').length >= 8);
+      const pgEn = lang.length >= 2 && lang.filter(b => VCore.isEnglish(b.text)).length / lang.length >= 0.6;
       for (const b of pg.blocks) {
         b.res = null;
         if (skip.has(pi + 1)) continue;
-        const r = state.tr.translateBlock(b);
+        let r = state.tr.translateBlock(b);
+        if (pgEn && r.src === 'missing') {
+          const lm = b.text.match(/^([^:]{2,40}):\s*(.*)$/);
+          const V = lm && lm[2] ? state.tr.lookupSentence(lm[2]) : null;
+          if (lm && VCore.looksNotDutch(lm[1]) && V && V.src !== 'num') r = { en: lm[1] + ': ' + V.en, src: 'tm', mode: r.mode };
+          else if (VCore.looksNotDutch(b.text)) r = { en: b.text, src: 'num', lang: 'en', mode: r.mode };
+        }
         if (gl.length && r.src !== 'num') { if (r.en) r.en = applyGlossary(r.en, gl); if (r.lines) r.lines = r.lines.map((x, i) => x === b.lines[i].str ? x : applyGlossary(x, gl)); }
         b.res = r; b.redraw = false; b.shiftX = 0; b.shiftY = undefined; b.fullWidth = false; b.lines.forEach(l => { l.fullWidth = false; });
         if (b._align0 === undefined) b._align0 = b.align; else b.align = b._align0;
@@ -587,6 +600,26 @@
     });
   }
 
+  // ---------- Niet-ingevulde samenvoegvelden in het origineel ----------
+  const VELD_RE = [
+    [/\$\s*[\wÀ-ÿ ]+\([\wÀ-ÿ ]+\)\s*\$/, 'samenvoegveld'],
+    [/\[(?:Name|Naam|number|nummer|date|datum|amount|bedrag|[A-Za-z ]{2,20})\]/, 'placeholder'],
+    [/\b(?:Aanvrager|Partner|Onderpand) (?:straat|huisnummer|postcode|woonplaats)\b/, 'adresveld'],
+    [/\(?[^()]{0,20}office-chosen[^()]{0,20}\)?|kantoorinstelling/i, 'interne instructie'],
+    [/\b(?:XXX|xx-xx-xxxx|€\s?\.\.\.)/, 'placeholder']
+  ];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function checkVelden() {
+    const hits = [];
+    state.pages.forEach((pg, pi) => pg.blocks.forEach(b => { for (const [re, soort] of VELD_RE) { const m = b.text.match(re); if (m) hits.push({ p: pi + 1, soort, t: m[0] }); } }));
+    const box = $('#veldWarn'); if (!box) return;
+    if (!hits.length) { box.hidden = true; return; }
+    const per = new Map(); hits.forEach(h => { const k = h.t; const e = per.get(k) || { soort: h.soort, p: new Set() }; e.p.add(h.p); per.set(k, e); });
+    box.innerHTML = '<strong>Let op: het Nederlandse rapport bevat ' + hits.length + ' niet-ingevulde velden.</strong> Herstel ze eerst in het origineel; de vertaling neemt ze letterlijk over.<ul>' +
+      [...per.entries()].map(([t, e]) => '<li><code>' + esc(t) + '</code> (' + e.soort + ', p. ' + [...e.p].join(', ') + ')</li>').join('') + '</ul>';
+    box.hidden = false;
+  }
+
   // ---------- Hoofdflow ----------
   async function run(file) {
     try {
@@ -599,6 +632,7 @@
         $('#entities').value = VCore.detectPeople(state.pages.map(pg => pg.blocks.map(b => b.text))).join('\n');
       }
       translateAll();
+      checkVelden();
       await buildPdf();
       show('#results', true);
       state.previewPage = Math.min(2, state.pages.length);
@@ -654,12 +688,22 @@
     const tr = state.tr || newTranslator();
     const tm = Object.assign({}, state.userTM);
     for (const s in state.user) { const t = toTemplate(tr, s, state.user[s]); tm[t.key] = t.tpl; }
+    let weg = 0;
+    for (const k of Object.keys(tm)) {
+      const v = tm[k], plat = k.replace(/\{\d+\}/g, '').replace(/[\s.,:;()\-–]/g, '');
+      const schrap = k === v || !plat                                 // ongewijzigd / alleen variabelen
+        || /^(?:[A-Z]\.\s?){1,4}$/.test(k)                         // voorletters
+        || (typeof VERTAAL_LANDEN !== 'undefined' && VERTAAL_LANDEN.includes(k.trim())) // land / nationaliteit
+        || VCore.splitSentences(k).length > 2;                         // vrije adviestekst (klantspecifiek)
+      if (schrap) { delete tm[k]; weg++; }
+    }
+    state.exportWeg = weg;
     return { format: 'vertaalgeheugen', version: 2, created: new Date().toISOString().slice(0, 10), tm, glossary: $('#glossary').value };
   }
   $('#btnExport').onclick = () => {
     const o = exportObj();
     download(JSON.stringify(o, null, 2), 'vertaalgeheugen-' + o.created + '.json', 'application/json');
-    $('#importMsg').textContent = nv(Object.keys(o.tm).length) + ' geëxporteerd (namen en bedragen vervangen door {0}, {1}…).';
+    $('#importMsg').textContent = nv(Object.keys(o.tm).length) + ' geëxporteerd (namen, bedrijven en bedragen vervangen door {0}, {1}…; ' + nv(state.exportWeg || 0) + ' klantspecifieke of overbodige regels weggelaten).';
   };
   function importObj(obj) {
     if (obj && obj.format === 'vertaalgeheugen') {
@@ -688,9 +732,11 @@
     const obj = {};
     for (const s of state.missing.keys()) obj[tr.key(s).key] = '';
     const gl = parseGlossary();
+    const vast = (typeof VERTAAL_TERMEN !== 'undefined' ? VERTAAL_TERMEN : []).map(([a, b]) => `"${a}" → "${b}"`).join('; ');
     return 'Je vertaalt onderdelen van een Nederlands hypotheekadviesrapport naar het Engels (Britse spelling, gangbare hypotheek- en verzekeringsterminologie, formeel maar helder, je-vorm wordt "you").\n' +
       'Regels:\n- Vertaal alleen de WAARDEN; de sleutels zijn de Nederlandse brontekst.\n- Variabelen als {0}, {1} zijn bedragen, data, percentages of namen: neem ze exact over (ook het nummer), op de juiste plek in de Engelse zin.\n' +
       '- Bedrijfs- en productnamen niet vertalen.\n- Houd de vertaling ongeveer even lang als het origineel (het moet in dezelfde ruimte passen).\n' +
+      (vast ? '- Vaste terminologie (NL → EN): ' + vast + '.\n' : '') +
       (gl.length ? '- Gebruik deze vaste termen: ' + gl.map(([a, b]) => `"${a}" → "${b}"`).join('; ') + '.\n' : '') +
       '- Geef ALLEEN geldig JSON terug met exact dezelfde sleutels, zonder uitleg.\n\n' + JSON.stringify(obj, null, 2);
   }

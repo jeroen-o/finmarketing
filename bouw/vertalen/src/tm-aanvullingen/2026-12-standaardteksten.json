@@ -61,7 +61,6 @@
   "Als {0} de AOW-datum bereikt, is de berekende toetslast {1}. Een toetslast van {2} wordt op dat moment als": "When {0} reaches the state pension date, the calculated assessed charge is {1}. An assessed charge of {2} is",
   "verantwoord beschouwd.": "considered responsible at that moment.",
   "Gehuwd (buitenlands recht)": "Married (foreign law)",
-  "Rusland": "Russia",
   "Woningtoepassing": "Property use",
   "Gehuurde woning": "Rented property",
   "Inkomen uit eigen onderneming": "Income from own business",
@@ -77,6 +76,16 @@
   "Aantal AOW-jaren": "Number of state pension years",
   "Loondienst tijdelijk met intentie": "Temporary employment with intention",
   "{0} {1} Annuïtair dalend Nee": "{0} {1} Annuity decreasing No",
-  "Overeenkomst vergoedingsrechten": "Reimbursement rights agreement"
+  "Overeenkomst vergoedingsrechten": "Reimbursement rights agreement",
+  "Gezamelijk": "Joint",
+  "Gezamenlijk": "Joint",
+  "Annuïteiten": "Annuity",
+  "Lineair": "Linear",
+  "Aflossingsvrij": "Interest-only",
+  "{0} jr": "{0} yrs",
+  "Budget": "Budget",
+  "Ja": "Yes",
+  "Nee": "No",
+  "Rusland": "Russia"
  }
 }

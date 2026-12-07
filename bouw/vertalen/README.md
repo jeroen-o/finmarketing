@@ -11,6 +11,10 @@ Upload een Nederlands hypotheekadviesrapport (PDF) en download direct een Engels
 - **Vertaalgeheugen** (`src/tm.js`): vaste zinnen en labels zijn vooraf vertaald. Wat niet herkend wordt, staat in de controlelijst en is in de voorvertoning oranje gemarkeerd.
 - **AI-ronde zonder API**: "Kopieer prompt" zet de ontbrekende zinnen klaar voor een AI-assistent, met namen, bedragen en data vervangen door `{0}`, `{1}`…; het JSON-antwoord plak je terug.
 - **Woordenlijst**: eigen voorkeurstermen (bijv. `assessed charge = housing cost test`) worden op de hele vertaling toegepast.
+- **Gemengde rapporten**: tekst die al Engels is (ook korte kopjes op Engelstalige pagina's) blijft staan en telt niet als te controleren.
+- **Controle vooraf**: niet-ingevulde velden in het origineel (`[Name]`, `$ Veld(Veld)$`, `Aanvrager straat`, interne instructies) worden met paginanummer gemeld.
+- **Privacy**: namen, adres, woonplaats, werkgever, bedrijfsnaam, banken en verzekeraars (`VERTAAL_MERKEN`) worden `{0}`; de export laat voorletters, landen/nationaliteiten (`VERTAAL_LANDEN`) en vrije adviesteksten van meer dan twee zinnen weg.
+- **Vaste terminologie** (`VERTAAL_TERMEN`) gaat standaard mee in de AI-prompt.
 - Optionele vermelding op pagina 1 dat de Nederlandse versie juridisch leidend is.
 
 ## Vertaalgeheugen delen en laten groeien
