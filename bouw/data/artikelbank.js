@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -540,7 +540,30 @@ function viewArtikelbank(item){
       "**Veranderingen doorgeven.** Ander werk, een verbouwing, gezinsuitbreiding of een nieuwe auto? Geef het door, zodat uw verzekeringen en uw hypotheek blijven passen."] },
     slot:{ je:"Een goed en gezond 2027 gewenst!", u:"Wij wensen u een goed en gezond 2027." },
     post:{ je:"Nieuw jaar, frisse start. Jaaroverzichten bewaren, je voorlopige aanslag checken en automatisch sparen: in onze januarinieuwsbrief staan vijf kleine dingen om het jaar goed te beginnen.",
-           u:"Nieuw jaar, frisse start. Jaaroverzichten bewaren, uw voorlopige aanslag controleren en automatisch sparen: in onze januarinieuwsbrief staan vijf kleine zaken om het jaar goed te beginnen." } } };
+           u:"Nieuw jaar, frisse start. Jaaroverzichten bewaren, uw voorlopige aanslag controleren en automatisch sparen: in onze januarinieuwsbrief staan vijf kleine zaken om het jaar goed te beginnen." } },
+    februari: {
+    naam:"Februari 2027",
+    sel:["samenwonen-erven","rentevaste-periode","bankhelpdeskfraude","reisadvies"],
+    onderwerp:{ je:"Klaar voor je belastingaangifte", u:"Klaar voor uw belastingaangifte" },
+    preheader:{ je:"Zo heb je alles op tijd klaar voor de aangifte over 2026, plus: verliefd, maar ook goed geregeld?", u:"Zo heeft u alles op tijd klaar voor de aangifte over 2026, plus: verliefd, maar ook goed geregeld?" },
+    intro:{ je:["Hoi,","In februari valt de post met jaaroverzichten en de WOZ-beschikking op de mat. Vanaf 1 maart kun je aangifte doen over 2026. Met een beetje voorbereiding ben je zo klaar. En omdat het de maand van de liefde is: woon je samen, dan lees je hieronder wat je goed regelt voor elkaar."],
+            u:["Beste lezer,","In februari valt de post met jaaroverzichten en de WOZ-beschikking op de mat. Vanaf 1 maart kunt u aangifte doen over 2026. Met een beetje voorbereiding bent u zo klaar. En omdat het de maand van de liefde is: woont u samen, dan leest u hieronder wat u goed regelt voor elkaar."] },
+    lijstKop:"Klaar voor de aangifte",
+    lijst:{ je:[
+      "**Jaaroverzichten verzamelen.** Van je werkgever of uitkeringsinstantie, je bank, je spaarrekeningen en je hypotheek. Bewaar ze bij elkaar.",
+      "**WOZ-beschikking controleren.** Klopt de waarde van je huis? Bezwaar maken kan binnen zes weken na de datum op de beschikking.",
+      "**Hypotheek in je aangifte.** Je betaalde rente staat op het jaaroverzicht van je geldverstrekker. Heb je in 2026 een hypotheek afgesloten? Dan zijn de afsluitkosten, zoals advies, taxatie en de notaris voor de hypotheekakte, eenmalig aftrekbaar.",
+      "**Vooringevulde aangifte nalopen.** De gegevens zijn vaak al ingevuld, maar niet altijd volledig of juist. Samen? Kijk ook hoe jullie aftrekposten het beste verdelen.",
+      "**Meer tijd nodig?** De aangifte moet uiterlijk 1 mei binnen zijn. Lukt dat niet, vraag dan vóór die datum uitstel aan."],
+      u:[
+      "**Jaaroverzichten verzamelen.** Van uw werkgever of uitkeringsinstantie, uw bank, uw spaarrekeningen en uw hypotheek. Bewaar ze bij elkaar.",
+      "**WOZ-beschikking controleren.** Klopt de waarde van uw huis? Bezwaar maken kan binnen zes weken na de datum op de beschikking.",
+      "**Hypotheek in uw aangifte.** Uw betaalde rente staat op het jaaroverzicht van uw geldverstrekker. Heeft u in 2026 een hypotheek afgesloten? Dan zijn de afsluitkosten, zoals advies, taxatie en de notaris voor de hypotheekakte, eenmalig aftrekbaar.",
+      "**Vooringevulde aangifte nalopen.** De gegevens zijn vaak al ingevuld, maar niet altijd volledig of juist. Heeft u een fiscaal partner? Kijk ook hoe u de aftrekposten het beste verdeelt.",
+      "**Meer tijd nodig?** De aangifte moet uiterlijk 1 mei binnen zijn. Lukt dat niet, vraag dan vóór die datum uitstel aan."] },
+    slot:{ je:"Succes met je aangifte!", u:"Wij wensen u een vlotte aangifte." },
+    post:{ je:"Vanaf 1 maart kun je aangifte doen over 2026. Jaaroverzichten verzamelen, je WOZ-beschikking checken en je hypotheek goed invullen: in onze februarinieuwsbrief staat een korte checklist.",
+           u:"Vanaf 1 maart kunt u aangifte doen over 2026. Jaaroverzichten verzamelen, uw WOZ-beschikking controleren en uw hypotheek goed invullen: in onze februarinieuwsbrief staat een korte checklist." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
