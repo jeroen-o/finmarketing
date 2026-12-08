@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -609,7 +609,30 @@ function viewArtikelbank(item){
       "**Aangifte.** De aangifte inkomstenbelasting moet uiterlijk 1 mei binnen zijn. Lukt dat niet, vraag dan vóór die datum uitstel aan."] },
     slot:{ je:"Een fijne en zorgeloze vakantie gewenst!", u:"Wij wensen u een fijne en zorgeloze vakantie." },
     post:{ je:"Vakantie geboekt? Check je reis- en annuleringsverzekering, je paspoort en hoe je je huis achterlaat. In onze aprilnieuwsbrief staat een korte vakantiechecklist.",
-           u:"Vakantie geboekt? Controleer uw reis- en annuleringsverzekering, uw paspoort en hoe u uw huis achterlaat. In onze aprilnieuwsbrief staat een korte vakantiechecklist." } } };
+           u:"Vakantie geboekt? Controleer uw reis- en annuleringsverzekering, uw paspoort en hoe u uw huis achterlaat. In onze aprilnieuwsbrief staat een korte vakantiechecklist." } },
+    mei: {
+    naam:"Mei 2027",
+    sel:["oversluiten-rekensom","annuiteit-lineair","familielening","mantelzorg"],
+    onderwerp:{ je:"Wat doe jij met je vakantiegeld?", u:"Wat doet u met uw vakantiegeld?" },
+    preheader:{ je:"Vijf slimme bestemmingen voor je vakantiegeld, plus: aflossen, oversluiten en zorgen voor je ouders.", u:"Vijf verstandige bestemmingen voor uw vakantiegeld, plus: aflossen, oversluiten en zorgen voor uw ouders." },
+    intro:{ je:["Hoi,","Eind mei of in juni staat bij veel mensen het vakantiegeld op de rekening. Leuk om uit te geven, maar ook een mooi moment om even stil te staan bij je geldzaken. In deze nieuwsbrief vind je vijf bestemmingen voor je vakantiegeld. En met Moederdag in het vooruitzicht lees je ook wat je regelt als je voor je ouders zorgt of hen om een lening vraagt."],
+            u:["Beste lezer,","Eind mei of in juni staat bij veel mensen het vakantiegeld op de rekening. Leuk om uit te geven, maar ook een goed moment om even stil te staan bij uw geldzaken. In deze nieuwsbrief vindt u vijf bestemmingen voor uw vakantiegeld. En met Moederdag in het vooruitzicht leest u ook wat u regelt als u voor uw ouders zorgt of hen om een lening vraagt."] },
+    lijstKop:"Vakantiegeld: vijf bestemmingen",
+    lijst:{ je:[
+      "**Buffer aanvullen.** Heb je nog geen spaarpot voor onverwachte uitgaven, zoals een kapotte wasmachine of een hoger eigen risico? Begin daar.",
+      "**Duurdere schulden aflossen.** Een roodstand, creditcardschuld of persoonlijke lening kost vaak meer rente dan je hypotheek. Los die eerst af.",
+      "**Extra aflossen op je hypotheek.** Kijk in je voorwaarden hoeveel je per jaar boetevrij mag aflossen. Let op: je renteaftrek wordt dan lager, en geld dat je aflost, krijg je niet zomaar terug.",
+      "**Je huis verduurzamen.** Isolatie of een warmtepomp kan je energierekening verlagen. Laat vooraf uitrekenen wat het oplevert.",
+      "**Vooruitkijken.** Zet een deel opzij voor later, bijvoorbeeld als aanvulling op je pensioen. En geniet natuurlijk ook gewoon van een deel!"],
+      u:[
+      "**Buffer aanvullen.** Heeft u nog geen spaarpot voor onverwachte uitgaven, zoals een kapotte wasmachine of een hoger eigen risico? Begin daar.",
+      "**Duurdere schulden aflossen.** Een roodstand, creditcardschuld of persoonlijke lening kost vaak meer rente dan uw hypotheek. Los die eerst af.",
+      "**Extra aflossen op uw hypotheek.** Kijk in uw voorwaarden hoeveel u per jaar boetevrij mag aflossen. Let op: uw renteaftrek wordt dan lager, en geld dat u aflost, krijgt u niet zomaar terug.",
+      "**Uw huis verduurzamen.** Isolatie of een warmtepomp kan uw energierekening verlagen. Laat vooraf uitrekenen wat het oplevert.",
+      "**Vooruitkijken.** Zet een deel opzij voor later, bijvoorbeeld als aanvulling op uw pensioen. En geniet natuurlijk ook gewoon van een deel!"] },
+    slot:{ je:"Een fijne Moederdag en een mooie meimaand gewenst!", u:"Wij wensen u een fijne Moederdag en een mooie meimaand." },
+    post:{ je:"Vakantiegeld binnen? Buffer aanvullen, dure schulden aflossen of extra aflossen op je hypotheek: in onze meinieuwsbrief zetten we vijf slimme bestemmingen op een rij.",
+           u:"Vakantiegeld ontvangen? Buffer aanvullen, dure schulden aflossen of extra aflossen op uw hypotheek: in onze meinieuwsbrief zetten wij vijf verstandige bestemmingen op een rij." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
