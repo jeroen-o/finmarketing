@@ -91,11 +91,11 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
 <meta property="article:modified_time" content="${modified}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#FFCD00">
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}</style></head><body>
 <header><div class="w"><a href="/" aria-label="Marketingbieb.nl home"><img src="/assets/logo.png" alt="Blinqx Verzekering &amp; Hypotheek"></a><b>Marketingbieb.nl<br><span style="font-weight:600;font-size:.8rem">de marketingbibliotheek voor de financieel adviseur</span></b>
-<nav><a href="/">Home</a><a href="/categorie/content/">Content</a><a href="/categorie/campagnes/">Campagnes</a><a href="/categorie/klanttools/">Klanttools</a><a href="/kennisbank/">Kennisbank</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/categorie/content/">Content</a><a href="/categorie/campagnes/">Campagnes</a><a href="/categorie/klanttools/">Klanttools</a><a href="/kennisbank/">Kennisbank</a><a href="/marketing-voor-financieel-adviseurs/">Gidsen</a></nav></div></header>
 <div class="hero"><div class="w"><div class="crumb"><a href="/">Home</a>${crumbs.map(c => ` / <a href="${esc(c.item.replace(SITE, "/"))}">${esc(c.name)}</a>`).join("")}</div>${deel(url, h1)}${badges}<h1>${esc(h1)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}${cta ? `<a class="cta" href="${esc(cta.href)}">${esc(cta.label)} →</a>` : ""}</div></div>
 <main class="w">${body}</main>
 <footer><div class="w"><p><img src="/assets/blinqx-vh-wit.png" width="900" height="155" alt="Blinqx Verzekering &amp; Hypotheek" style="display:block;width:200px;height:auto;margin-bottom:12px"></p><p><b>Marketingbieb.nl</b> is een activiteit van Blinqx Verzekering &amp; Hypotheek, Hullenbergweg 109, 1101 CL Amsterdam. Vragen of wensen: <a href="mailto:jeroen.oversteegen@blinqx.tech">Jeroen Oversteegen</a>.</p>
-<p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
+<p><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p><p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
   };
   const lijst = (titel, a) => a && a.length ? `<div class="card"><h2>${esc(titel)}</h2><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }, { loc: SITE + "tools/dossier-vertalen/", pri: "0.6" }];
@@ -167,11 +167,40 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     body: themas.map(th => `<div class="card"><h2>${esc(th)}</h2><ul>${kbIdx.filter(x => x.a.th === th).map(x => `<li><a href="/kennisbank/${x.slug}/">${esc(x.a.t)}</a>${x.label ? ` <small>(${x.label})</small>` : ""}</li>`).join("")}</ul></div>`).join(""),
     jsonld: [{ "@type": "CollectionPage", name: "Hypotheek kennisbank", url: SITE + "kennisbank/" }] }));
 
+  /* ---------- gidsen: pijlerpagina's voor SEO en GEO (inhoud in bouw/gidsen.js) ---------- */
+  const GIDSEN = require("./gidsen.js");
+  const itemMap = Object.fromEntries(D.ITEMS.map(i => [i.id, i]));
+  const mdg = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const ankerg = s => s.toLowerCase().replace(/^stap \d+\.\s*/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const g of GIDSEN) {
+    const rel = `${g.slug}/index.html`, url = SITE + g.slug + "/", img = `assets/og/gids-${g.slug}.jpg`;
+    await ogPagina(img, g.kicker, g.h1, g.lead, "Gratis");
+    const tegels = ids => `<div class="grid">${ids.map(id => { const i = itemMap[id]; if (!i) throw new Error("gids " + g.slug + ": onbekend item " + id);
+      return `<a href="/item/${id}/">${esc(i.title)}<small>${esc(kort(i.summary, 95))}</small></a>`; }).join("")}</div>`;
+    const gidsTegels = slugs => `<div class="grid">${slugs.map(s => { const x = GIDSEN.find(y => y.slug === s); return `<a href="/${s}/">${esc(x.h1)}<small>${esc(kort(x.desc, 110))}</small></a>`; }).join("")}</div>`;
+    const body = `<div class="card"><h2>In het kort</h2><ul>${g.kort.map(k => `<li>${mdg(k)}</li>`).join("")}</ul></div>`
+      + `<div class="card"><h2>Inhoud</h2><ol>${g.secties.map(s => `<li><a href="#${ankerg(s.h)}">${esc(s.h)}</a></li>`).join("")}<li><a href="#veelgestelde-vragen">Veelgestelde vragen</a></li></ol></div>`
+      + g.secties.map(s => `<section class="card" id="${ankerg(s.h)}"><h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${mdg(t)}</p>`).join("")}${s.ul ? `<ul>${s.ul.map(t => `<li>${mdg(t)}</li>`).join("")}</ul>` : ""}`
+        + `${s.gidsen ? gidsTegels(s.gidsen) : ""}${s.items && s.items.length ? `<h3>Gratis op Marketingbieb.nl</h3>${tegels(s.items)}` : ""}</section>`).join("")
+      + `<section class="card" id="veelgestelde-vragen"><h2>Veelgestelde vragen</h2>${g.faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</section>`
+      + `<div class="card"><h2>Meer gidsen</h2>${gidsTegels(GIDSEN.filter(x => x.slug !== g.slug).map(x => x.slug))}</div>`
+      + `<p class="note">Algemene informatie voor financieel adviseurs, geen juridisch of compliance-advies. Laat uitingen toetsen door je compliance officer. Bijgewerkt: ${VANDAAG}.</p>`;
+    schrijf(rel, pagina({ rel, img, titel: g.titel, desc: g.desc, h1: g.h1, lead: g.lead, crumbs: [{ name: "Gidsen", item: SITE + "marketing-voor-financieel-adviseurs/" }, ...(g.slug === "marketing-voor-financieel-adviseurs" ? [] : [{ name: g.h1, item: url }])],
+      badges: `<span class="badge">Gids</span><span class="badge">Gratis</span>`, cta: { href: "/#/", label: "Bekijk al het gratis materiaal" }, body,
+      jsonld: [{ "@type": "Article", "@id": url + "#artikel", headline: g.h1, name: g.titel.replace(/ \| Marketingbieb\.nl$/, ""), description: g.desc, abstract: g.lead, url, mainEntityOfPage: url, inLanguage: "nl-NL", image: SITE + img,
+          datePublished: "2026-12-08", dateModified: VANDAAG, author: { "@id": SITE + "#blinqx" }, publisher: { "@id": SITE + "#blinqx" }, isPartOf: { "@id": SITE + "#website" },
+          about: g.over.map(n => ({ "@type": "Thing", name: n })), audience: { "@type": "Audience", audienceType: "Hypotheekadviseurs, assurantiekantoren en financieel adviseurs" },
+          hasPart: g.secties.map(s => ({ "@type": "WebPageElement", name: s.h, url: url + "#" + ankerg(s.h) })) },
+        { "@type": "FAQPage", "@id": url + "#faq", mainEntity: g.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] }));
+    sitemap.push({ loc: url, pri: "0.9" });
+  }
+  const gidsLinks = GIDSEN.map(g => `<a href="/${g.slug}/">${esc(g.h1)}</a>`).join(" · ");
+
   /* ---------- crawlbare inhoud in index.html (wordt door de app direct vervangen) ---------- */
   { const f = path.join(R, "index.html"); let h = fs.readFileSync(f, "utf8");
     const fb = `<main id="app" tabindex="-1"><div class="wrap seo-fb" style="padding:24px 16px"><h1>Marketingbieb.nl: de marketingbibliotheek voor de financieel adviseur</h1><p>Gratis en freemium campagnes, klanttools, nieuwsbrieven, social posts en een hypotheekkennisbank voor hypotheek- en verzekeringsadviseurs. Een activiteit van Blinqx Verzekering &amp; Hypotheek.</p>`
       + D.CATS.map(c => `<h2><a href="/categorie/${c.id}/">${esc(c.title)}</a></h2><p>${esc(c.desc)}</p><ul>${D.ITEMS.filter(i => i.cat === c.id).map(i => `<li><a href="/item/${i.id}/">${esc(i.title)}</a></li>`).join("")}</ul>`).join("")
-      + `<h2><a href="/kennisbank/">Hypotheek kennisbank</a></h2></div></main>`;
+      + `<h2><a href="/kennisbank/">Hypotheek kennisbank</a></h2><h2>Gidsen</h2><p>${gidsLinks}</p></div></main>`;
     h = h.replace(/<main id="app" tabindex="-1">[\s\S]*?<\/main>/, fb); fs.writeFileSync(f, h); }
 
   /* ---------- sitemap, robots, llms ---------- */
@@ -179,6 +208,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
   schrijf("robots.txt", `# Marketingbieb.nl\nUser-agent: *\nAllow: /\n\n# AI-zoekmachines en assistenten zijn welkom\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
   const cl = id => D.ITEMS.filter(i => i.cat === id);
   schrijf("llms.txt", `# Marketingbieb.nl\n\n> De marketingbibliotheek voor de financieel adviseur, een activiteit van Blinqx Verzekering & Hypotheek (Amsterdam). Gratis en freemium marketingmateriaal voor hypotheek- en verzekeringsadviseurs: campagnes met mailsjablonen, klanttools en klantchecks, nieuwsbrieven, social posts, selecties voor PortefeuilleSignalen en een hypotheekkennisbank (gecontroleerd op de regels van 2027). Alle materialen zijn te gebruiken in de eigen huisstijl van het advieskantoor.\n\nGebruik is voor eigen rekening en risico; de inhoud is algemene informatie en geen financieel advies. Contact: Jeroen Oversteegen, jeroen.oversteegen@blinqx.tech.\n\n`
+    + `## Gidsen\n\n${GIDSEN.map(g => `- [${g.h1}](${SITE}${g.slug}/): ${g.desc}`).join("\n")}\n\n`
     + D.CATS.map(c => `## ${c.title}\n\n${c.desc}\n\n${cl(c.id).map(i => `- [${i.title}](${SITE}item/${i.id}/): ${kort(i.summary, 180)}`).join("\n")}`).join("\n\n")
     + `\n\n## Kennisbank\n\n- [Hypotheek kennisbank](${SITE}kennisbank/): ${kbIdx.length} uitlegartikelen over hypotheken, NHG, fiscaliteit, rente en kopen.\n\n## Bronnen leennormen 2027\n\n- [Leennormen en NHG 2027](${SITE}item/leennormen-2027/): Nibud-advies, Staatscourant 2026, 38415 en NHG Voorwaarden en normen 2027.\n`);
   await b.close();
