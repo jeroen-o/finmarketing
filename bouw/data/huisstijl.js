@@ -401,7 +401,7 @@ function viewInsluiten(item, params){
     </aside>
     <section>
       <div class="panel cut"><h2>Jouw code</h2>
-        <textarea class="i" id="in-code" rows="7" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:.8rem;min-height:150px"></textarea>
+        <textarea class="i" id="in-code" rows="7" readonly aria-label="Insluitcode" style="font-family:ui-monospace,Consolas,monospace;font-size:.8rem;min-height:150px"></textarea>
         <div class="actions" style="flex-direction:row;flex-wrap:wrap"><button class="btn btn-y btn-sm" id="in-copy" type="button">${icon("copy",16)} Kopieer code</button><button class="btn btn-o btn-sm" id="in-copyurl" type="button">${icon("link",16)} Kopieer alleen de link</button><a class="btn btn-o btn-sm" id="in-open" target="_blank" rel="noopener">Open los ↗</a></div></div>
       <div class="panel cut"><h2>Zo plaats je de code</h2>
         <div class="tabs" role="tablist">${["Google Sites","WordPress","Wix","Overige sites"].map((l,i)=>`<button class="tab" role="tab" data-intab="${i}" aria-selected="${i===0}">${l}</button>`).join("")}</div>

@@ -82,6 +82,11 @@
   .detail-head .btns .badge{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
   @media (max-width:760px){ .so-grid{grid-template-columns:1fr} .so-dlg{padding:0} .so-box{min-height:100%;padding:16px} .hs-pv2{grid-template-columns:1fr!important} }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  :focus-visible{outline:3px solid var(--k);outline-offset:2px}
+  footer.site :focus-visible,.btn-k:focus-visible{outline-color:var(--y)}
+  h1[tabindex="-1"]:focus{outline:none}
+  input.i:focus-within{outline:2px solid var(--k);outline-offset:0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   .skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:100;background:var(--k);color:#fff;padding:10px 14px;font-weight:800}
 
   /* Header */
@@ -191,7 +196,7 @@
   .bm-eyebrow{display:flex;align-items:center;gap:12px;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bm-gold-text);margin-bottom:14px}
   .bm-eyebrow::before{content:"";width:28px;height:1px;background:var(--bm-gold)}
   .bm-lead{color:#5c6577;font-size:1.05rem}.bm-callout{background:var(--bm-tint);border-radius:12px;padding:16px 20px;margin:16px 0 22px}
-  .bm-card .btn{border-radius:999px;padding:13px 24px}.bm-card .btn-k{background:var(--bm-gold);color:#fff}.bm-card .btn-o{border:1px solid var(--bm-line);color:var(--bm-navy)}
+  .bm-card .btn{border-radius:999px;padding:13px 24px}.bm-card .btn-k{background:var(--bm-gold-text);color:#fff}.bm-card .btn-o{border:1px solid var(--bm-line);color:var(--bm-navy)}
   .bm-card .wtc-opt{border-radius:12px!important}.bm-card .progress i{background:var(--bm-gold)}
   .page-hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0 0 16px}
   .page-hits a{display:flex;align-items:center;gap:12px;background:#fff;padding:12px 16px;text-decoration:none;color:var(--ink)}
@@ -275,7 +280,7 @@
   .vt-top>.panel{margin-bottom:18px}
   .vt-nr{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--k);color:var(--y);font-size:.85rem;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
   .vt-drop{border:2px dashed var(--k);background:var(--bg-2);padding:38px 16px;text-align:center;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .vt-drop:hover,.vt-drop.over,.vt-drop:focus{background:var(--y-soft);outline:none}
+  .vt-drop:hover,.vt-drop.over,.vt-drop:focus{background:var(--y-soft)}.vt-drop:focus-visible{outline:3px solid var(--k);outline-offset:2px}
   .vt-drop.laden{opacity:.6;cursor:progress}
   .vt-drop-ic{display:grid;place-items:center;width:58px;height:64px;background:var(--y);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:8px}
   .vt-drop strong{font-size:1.05rem}
@@ -638,7 +643,7 @@
       <p style="margin:0">Jij blijft als adviseur zelf verantwoordelijk voor de juistheid, actualiteit en passendheid van alles wat je richting klanten communiceert, en voor naleving van Wft, AFM-regels (wervende communicatie, zorgplicht) en AVG. Materialen zijn algemene informatie, geen (financieel) advies. Laat teksten toetsen door je compliance officer. <a href="#/disclaimer">Volledige disclaimer →</a></p>
     </div>
     <p class="fgidsen" style="margin:0 0 12px;font-size:.88rem"><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p>
-    <div class="fbottom"><span>© 2026 Blinqx Verzekering &amp; Hypotheek</span><span>Een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>Tarieven premium-onderdelen: op aanvraag, tenzij anders vermeld</span><span>Laatst bijgewerkt: 26 november 2026</span><a href="#/disclaimer">Disclaimer</a></div>
+    <div class="fbottom"><span>© 2026 Blinqx Verzekering &amp; Hypotheek</span><span>Een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>Tarieven premium-onderdelen: op aanvraag, tenzij anders vermeld</span><span>Laatst bijgewerkt: 26 november 2026</span><a href="#/disclaimer">Disclaimer</a><a href="#/toegankelijkheid">Toegankelijkheid</a></div>
   </div>
 </footer>
 
@@ -5075,7 +5080,7 @@ ${e ? `<tr><td style="padding:0 28px 8px;font-size:15px;line-height:1.5">${e.int
   const kies = k => { ab.editie=k; ab.sel=[...EDITIES[k].sel]; ab.thema="Alle"; $$("#ab-f [data-th]").forEach(x=>{x.classList.toggle("btn-k",x.dataset.th==="Alle");x.classList.toggle("btn-o",x.dataset.th!=="Alle");}); draw(); $("#ab-nb").scrollIntoView({behavior:"smooth"}); };
   const nb = () => { const l = gekozen(), el = $("#ab-nb");
     if(!l.length){ el.innerHTML = `<h2>Nieuwsbrief en social posts</h2><p class="hint" style="margin:0">Vink bij de artikelen hieronder <b>In nieuwsbrief</b> aan (3 tot 5 werkt goed). Dan maak je hier in één keer de nieuwsbrief, een aankondigingspost en social posts per kanaal.</p><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${edKnoppen(null)}</div>`; $$("[data-ed]",el).forEach(b=>b.onclick=()=>kies(b.dataset.ed)); return; }
-    const blok = (titel, key, tekst) => `<div style="border:1px solid var(--line,#ddd);padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:.9rem">${esc(titel)}</b><button class="btn btn-o btn-sm" data-nb="${key}">Kopieer</button></div><pre style="white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0 0;max-height:220px;overflow:auto">${esc(tekst)}</pre></div>`;
+    const blok = (titel, key, tekst) => `<div style="border:1px solid var(--line,#ddd);padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:.9rem">${esc(titel)}</b><button class="btn btn-o btn-sm" data-nb="${key}">Kopieer</button></div><pre style="white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0 0;max-height:220px;overflow:auto" tabindex="0" aria-label="${titel}">${esc(tekst)}</pre></div>`;
     const T = {}; let socialHtml = ""; const e = ed();
     if(e){ T.ond = e.onderwerp[vk()]; T.pre = e.preheader[vk()]; }
     T.html = nbHtml(l); T.txt = nbTekst(l); T.aank = aankondiging(l);
@@ -8028,7 +8033,7 @@ function renderNewsletter({outer=true, forWord=false} = {}){
     <p style="${F}margin:0 0 12px;font-size:15px;line-height:1.55;color:#1d2b3a;">Neem gerust contact met ons op voor een adviesgesprek over uw situatie.</p>
     <p style="${F}margin:0;font-size:14px;line-height:1.6;color:#1d2b3a;">${contact}</p></td></tr>`;
   h+=`<tr><td style="padding:16px 28px 22px;"><p style="${F}margin:0 0 8px;font-size:12px;line-height:1.5;color:#56677c;">${esc(NB.disclaimer)}</p>
-    ${d.bronnen?`<p style="${F}margin:0;font-size:11px;line-height:1.5;color:#7a8a9c;">${esc(NB.sources)}</p>`:""}</td></tr></table>`;
+    ${d.bronnen?`<p style="${F}margin:0;font-size:11px;line-height:1.5;color:#5c6b7c;">${esc(NB.sources)}</p>`:""}</td></tr></table>`;
   if (outer) h+=`</td></tr></table>`;
   return h;
 }
@@ -8175,7 +8180,7 @@ function deelKnoppen(){
 }
 document.addEventListener("click", async e => { const b = e.target.closest("[data-deel-kopie]"); if (!b) return; toast(await copyText(b.dataset.deelKopie) ? "Link gekopieerd" : "Kopiëren lukte niet"); });
 function smallHero(crumbs, inner){
-  hero.innerHTML = `<section class="hero small"><div class="wrap">
+  hero.innerHTML = `<section class="hero small" aria-label="Paginakop"><div class="wrap">
     <div class="crumb-rij"><div class="crumb"><a href="#/">Home</a>${crumbs.map(c=>` / ${c}`).join("")}</div>${deelKnoppen()}</div>${inner}</div></section>`;
 }
 
@@ -8185,7 +8190,7 @@ function viewHome(params){
   state.cat = params.get("cat") || "alle";
   setNav(["content","campagnes","klanttools","adviseurstools"].includes(state.cat) ? state.cat : "home");
   const n = m => ITEMS.filter(i=>i.model===m).length;
-  hero.innerHTML = `<section class="hero"><div class="wrap">
+  hero.innerHTML = `<section class="hero" aria-label="Paginakop"><div class="wrap">
     <div class="crumb-rij"><div class="crumb"><a href="#/">Home</a> / <b>Marketingbieb.nl: de marketingbibliotheek voor de financieel adviseur</b></div>${deelKnoppen()}</div>
     <div class="hero-grid">
       <div>
@@ -8718,10 +8723,10 @@ function viewAflossingsvrij(item, params){
         <label class="f" for="af-w">Woningwaarde (bijv. WOZ) *</label><input class="i" id="af-w" data-a="waarde" data-eur inputmode="numeric" placeholder="€" value="${esc(af.waarde)}">
         <h2 style="margin-top:16px"><span class="hexi">3</span>Inkomen</h2>
         <label class="f" for="af-i">Uw bruto inkomen</label>
-        <div class="row"><input class="i" id="af-i" data-a="ink" data-eur inputmode="numeric" placeholder="€" value="${esc(af.ink)}"><select class="i" style="width:auto" data-a="inkPer">${opt("maand","per maand",af.inkPer)}${opt("jaar","per jaar",af.inkPer)}</select></div>
+        <div class="row"><input class="i" id="af-i" data-a="ink" data-eur inputmode="numeric" placeholder="€" value="${esc(af.ink)}"><select class="i" style="width:auto" data-a="inkPer" aria-label="Periode inkomen">${opt("maand","per maand",af.inkPer)}${opt("jaar","per jaar",af.inkPer)}</select></div>
         <div class="checks" style="display:flex;gap:14px"><label><input type="checkbox" data-a="vg" ${af.vg?"checked":""}> Vakantiegeld</label><label><input type="checkbox" data-a="m13" ${af.m13?"checked":""}> 13e maand</label></div>
         <label class="f" for="af-pe">Uw verwachte pensioen (excl. AOW)</label>
-        <div class="row"><input class="i" id="af-pe" data-a="pens" data-eur inputmode="numeric" placeholder="€" value="${esc(af.pens)}"><select class="i" style="width:auto" data-a="pensPer">${opt("jaar","per jaar",af.pensPer)}${opt("maand","per maand",af.pensPer)}</select></div>
+        <div class="row"><input class="i" id="af-pe" data-a="pens" data-eur inputmode="numeric" placeholder="€" value="${esc(af.pens)}"><select class="i" style="width:auto" data-a="pensPer" aria-label="Periode pensioen">${opt("jaar","per jaar",af.pensPer)}${opt("maand","per maand",af.pensPer)}</select></div>
         <div id="af-pi" ${af.partner?"":"hidden"}>
           <label class="f" for="af-pin">Bruto inkomen partner</label>
           <div class="row"><input class="i" id="af-pin" data-a="pink" data-eur inputmode="numeric" placeholder="€" value="${esc(af.pink)}"><select class="i" style="width:auto" data-a="pinkPer">${opt("maand","per maand",af.pinkPer)}${opt("jaar","per jaar",af.pinkPer)}</select></div>
@@ -9669,7 +9674,7 @@ function viewWoningwaarde(item, params){
       <div class="fcard cut"><span class="hexi">${icon("link",24)}</span><h3>Op je eigen website</h3>
         <p>Plaats het rapport op je website of in Google Sites met deze code. Met je naam en kantoor erbij staat het rapport op jouw naam; met een adres wordt het direct berekend.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px"><div><label class="f" for="ww-adv">Adviseur</label><input class="i" id="ww-adv"></div><div><label class="f" for="ww-kan">Kantoor</label><input class="i" id="ww-kan"></div></div>
-        <textarea class="i" id="ww-code" rows="3" readonly style="font-family:monospace;font-size:.8rem"></textarea>
+        <textarea class="i" id="ww-code" rows="3" readonly aria-label="Insluitcode woningwaarderapport" style="font-family:monospace;font-size:.8rem"></textarea>
         <div class="actions" style="flex-direction:row;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ww-copy" type="button">Kopieer insluitcode</button><a class="btn btn-o btn-sm" href="#/item/insluitcodes?tool=pandwise">Meer opties →</a></div></div>
       <div class="fcard cut dark"><span class="hexi">${icon("house report",24)}</span><h3>RWWR-woningwaarderapport</h3>
         <p>Werk je met PortefeuilleSignalen? Dan is het up-to-date woningwaarderapport van RWWR gratis beschikbaar voor je klanten.</p>
@@ -10371,7 +10376,7 @@ function tplPanel(list, prefix){
     ${list.map((s,i)=>`<div class="panel cut">
       <h2>${esc(s.naam)}</h2>
       <p class="hint" style="margin:-4px 0 10px"><b>Onderwerp:</b> <span data-subj="${i}">${esc(fillTpl(s.onderwerp))}</span></p>
-      <div class="promo" style="white-space:normal;max-height:340px;overflow:auto" data-prev="${i}">${tplHtml(s.tekst)}</div>
+      <div class="promo" style="white-space:normal;max-height:340px;overflow:auto" data-prev="${i}" tabindex="0" role="region" aria-label="Voorbeeldtekst ${i+1}">${tplHtml(s.tekst)}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn btn-y btn-sm" data-act="word" data-i="${i}">⬇ Word</button>
         <button class="btn btn-k btn-sm" data-act="mail" data-i="${i}">Kopieer voor e-mail</button>
@@ -10846,7 +10851,7 @@ function viewInsluiten(item, params){
     </aside>
     <section>
       <div class="panel cut"><h2>Jouw code</h2>
-        <textarea class="i" id="in-code" rows="7" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:.8rem;min-height:150px"></textarea>
+        <textarea class="i" id="in-code" rows="7" readonly aria-label="Insluitcode" style="font-family:ui-monospace,Consolas,monospace;font-size:.8rem;min-height:150px"></textarea>
         <div class="actions" style="flex-direction:row;flex-wrap:wrap"><button class="btn btn-y btn-sm" id="in-copy" type="button">${icon("copy",16)} Kopieer code</button><button class="btn btn-o btn-sm" id="in-copyurl" type="button">${icon("link",16)} Kopieer alleen de link</button><a class="btn btn-o btn-sm" id="in-open" target="_blank" rel="noopener">Open los ↗</a></div></div>
       <div class="panel cut"><h2>Zo plaats je de code</h2>
         <div class="tabs" role="tablist">${["Google Sites","WordPress","Wix","Overige sites"].map((l,i)=>`<button class="tab" role="tab" data-intab="${i}" aria-selected="${i===0}">${l}</button>`).join("")}</div>
@@ -11063,6 +11068,37 @@ function bindExport(knop, velden, maak, bestandsnaam){
 
 
 /* ---------- Disclaimer ---------- */
+/* ---------- Toegankelijkheidsverklaring van Marketingbieb.nl (ook gebruikt door seo.js voor /toegankelijkheid/) ---------- */
+const TOEG = {
+  datum: "8 december 2026",
+  intro: "Blinqx Verzekering & Hypotheek wil dat iedereen Marketingbieb.nl kan gebruiken, ook mensen met een beperking. In deze verklaring lees je hoe toegankelijk de site is, wat nog niet goed werkt en hoe we je toch kunnen helpen.",
+  secties: [
+    { h: "Waar gaat deze verklaring over?", p: ["Deze verklaring geldt voor marketingbieb.nl: de bibliotheek met campagnes, klanttools, nieuwsbrieven, social posts en de kennisbank, de gidsen en de tool Dossier vertalen. Marketingbieb.nl is een gratis kennis- en marketingbibliotheek voor financieel adviseurs. Je kunt er materialen bekijken, kopiëren en downloaden en klanttools op je eigen site insluiten."] },
+    { h: "Status", p: ["Marketingbieb.nl voldoet gedeeltelijk aan de toegankelijkheidseisen van WCAG 2.1, niveau A en AA (de basis van de Europese norm EN 301 549). De onderdelen die nog niet voldoen, staan hieronder."] },
+    { h: "Onderbouwing", p: ["Deze verklaring is gebaseerd op een eigen evaluatie op 8 december 2026. Dit is geen onderzoek door een onafhankelijke partij. De evaluatie bestond uit:"],
+      ul: ["een geautomatiseerde test met axe-core op alle pagina's van de bibliotheek en een steekproef van de vaste pagina's, op WCAG 2.0, 2.1 en 2.2 niveau A en AA; gevonden problemen zijn hersteld;",
+           "een handmatige controle op bediening met het toetsenbord, een zichtbare focus, een link naar de inhoud, paginatitels, koppen en labels;",
+           "een controle op een smal scherm van 320 pixels breed, zonder horizontaal scrollen."] },
+    { h: "Wat nog niet (volledig) toegankelijk is", ul: [
+      "Pdf-bestanden van derden, zoals de stukken van het Nibud en de Staatscourant bij de leennormen, en de pdf-voorbeelden bij campagnes zijn niet op toegankelijkheid getoetst. De inhoud staat ook als tekst op de pagina; lukt dat niet, vraag de inhoud dan bij ons op.",
+      "Ingesloten tools en video's van partners, zoals het woningwaarderapport en video's via YouTube, vallen onder de verantwoordelijkheid van die aanbieders. We hebben ze niet zelf getoetst.",
+      "Bij de interactieve tools en checks is vooral het beginscherm geautomatiseerd getest. Vervolgstappen zijn steekproefsgewijs gecontroleerd.",
+      "Materialen die je via de site maakt en zelf verstuurt of publiceert, zoals nieuwsbrieven, mailsjablonen en ingesloten klanttools, moet je zelf op toegankelijkheid controleren in je eigen mailprogramma of website.",
+      "De deelafbeeldingen voor LinkedIn, Facebook en WhatsApp bevatten tekst in een afbeelding. Dezelfde tekst staat altijd ook op de pagina zelf."],
+      p2: "We willen de bekende knelpunten oplossen of een alternatief bieden vóór 1 juli 2027, en evalueren de site minstens één keer per jaar opnieuw." },
+    { h: "Toch hulp nodig?", p: ["Lukt iets niet op deze site, of heb je een materiaal in een andere vorm nodig? Mail naar jeroen.oversteegen@blinqx.tech of bel Blinqx Verzekering & Hypotheek op 020 - 758 21 11. We helpen je dan op een andere manier, bijvoorbeeld per e-mail of telefonisch."] },
+    { h: "Probleem melden", p: ["Loop je tegen een toegankelijkheidsprobleem aan? Meld het via jeroen.oversteegen@blinqx.tech. Vermeld de pagina en wat er niet werkte. We reageren binnen vijf werkdagen en laten je weten wat we eraan doen."] },
+    { h: "Niet tevreden?", p: ["Ben je niet tevreden over hoe we je melding hebben afgehandeld, neem dan contact op met Blinqx Verzekering & Hypotheek, Hullenbergweg 109, 1101 CL Amsterdam."] },
+    { h: "Geldt de European Accessibility Act voor deze site?", p: ["Marketingbieb.nl richt zich op professionals (financieel adviseurs) en levert geen financiële diensten aan consumenten. Naar onze inschatting valt de site daarom niet onder de European Accessibility Act. We volgen de toegankelijkheidseisen vrijwillig, omdat we willen dat iedereen de site kan gebruiken. Wil je weten wat de regels voor jouw kantoor betekenen? Lees de gids Toegankelijkheidsverklaring voor het advieskantoor."] }
+  ]
+};
+function viewToegankelijkheid(){
+  setNav("toegankelijkheid");
+  smallHero([`<b>Toegankelijkheid</b>`], `<div class="detail-head"><div><h1>Toegankelijkheidsverklaring</h1><p>${esc(TOEG.intro)}</p></div></div>`);
+  app.innerHTML = `<div class="wrap"><div class="panel cut" style="max-width:860px">
+    ${TOEG.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p||[]).map(t=>`<p>${esc(t).replace("jeroen.oversteegen@blinqx.tech",'<a href="mailto:jeroen.oversteegen@blinqx.tech">jeroen.oversteegen@blinqx.tech</a>').replace("020 - 758 21 11",'<a href="tel:+31207582111">020 - 758 21 11</a>').replace("Toegankelijkheidsverklaring voor het advieskantoor",'<a href="/toegankelijkheidsverklaring-advieskantoor/">Toegankelijkheidsverklaring voor het advieskantoor</a>')}</p>`).join("")}${s.ul?`<ul>${s.ul.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${s.p2?`<p>${esc(s.p2)}</p>`:""}`).join("")}
+    <p class="hint">Deze verklaring is opgesteld op ${TOEG.datum} en voor het laatst bijgewerkt op ${TOEG.datum}.</p></div></div>`;
+}
 function viewDisclaimer(){
   setNav("disclaimer");
   smallHero([`<b>Disclaimer</b>`], `<div class="detail-head"><div><h1>Disclaimer: gebruik voor eigen rekening en risico</h1><p>Lees dit voordat je materialen, tools of teksten uit deze bibliotheek gebruikt.</p></div></div>`);
@@ -11160,10 +11196,14 @@ function route(){
   else if (path==="/huisstijl"){ viewHuisstijl(); document.title="Jouw huisstijl · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/masterclasses"){ viewMasterclasses(params); document.title="Alle NVHP-masterclasses · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/disclaimer"){ viewDisclaimer(); document.title="Disclaimer · Marketingbieb.nl"; window.scrollTo(0,0); }
+  else if (path==="/toegankelijkheid"){ viewToegankelijkheid(); document.title="Toegankelijkheidsverklaring · Marketingbieb.nl"; window.scrollTo(0,0); }
   else { viewHome(params); document.title="Marketingbieb.nl · de marketingbibliotheek voor de financieel adviseur"; if(!params.get("cat")) window.scrollTo(0,0); }
 }
 document.addEventListener("keydown",e=>{ if(e.key==="/" && !/input|textarea|select/i.test(document.activeElement.tagName)){ const f=$("#fq")||$("#hq"); if(f){ e.preventDefault(); f.focus(); f.scrollIntoView({block:"center"}); } } });
-window.addEventListener("hashchange",route);
+let vorigPad = (location.hash.split("?")[0]) || "#/";
+window.addEventListener("hashchange",()=>{ route(); const pad = (location.hash.split("?")[0]) || "#/";
+  if (pad !== vorigPad){ const h = document.querySelector("main h1, #app h1, h1"); if (h){ if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+  vorigPad = pad; });
 vulFooterPartners();
 /* Zoekindex aanvullen met de inhoud van items (na het laden van alle data) */
 (function(){
