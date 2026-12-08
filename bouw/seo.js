@@ -181,8 +181,9 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     const body = `<div class="card"><h2>In het kort</h2><ul>${g.kort.map(k => `<li>${mdg(k)}</li>`).join("")}</ul></div>`
       + `<div class="card"><h2>Inhoud</h2><ol>${g.secties.map(s => `<li><a href="#${ankerg(s.h)}">${esc(s.h)}</a></li>`).join("")}<li><a href="#veelgestelde-vragen">Veelgestelde vragen</a></li></ol></div>`
       + g.secties.map(s => `<section class="card" id="${ankerg(s.h)}"><h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${mdg(t)}</p>`).join("")}${s.ul ? `<ul>${s.ul.map(t => `<li>${mdg(t)}</li>`).join("")}</ul>` : ""}`
-        + `${s.gidsen ? gidsTegels(s.gidsen) : ""}${s.items && s.items.length ? `<h3>Gratis op Marketingbieb.nl</h3>${tegels(s.items)}` : ""}</section>`).join("")
+        + `${s.sjabloon ? `<pre style="white-space:pre-wrap;background:#f6f8fb;border:1px solid var(--line);padding:14px;font:inherit;font-size:.92rem">${esc(s.sjabloon.join("\n"))}</pre>` : ""}${s.gidsen ? gidsTegels(s.gidsen) : ""}${s.items && s.items.length ? `<h3>Gratis op Marketingbieb.nl</h3>${tegels(s.items)}` : ""}</section>`).join("")
       + `<section class="card" id="veelgestelde-vragen"><h2>Veelgestelde vragen</h2>${g.faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</section>`
+      + (g.bronnen ? `<div class="card"><h2>Bronnen</h2><ul>${g.bronnen.map(b => `<li><a href="${esc(b.u)}" rel="noopener">${esc(b.t)}</a></li>`).join("")}</ul></div>` : "")
       + `<div class="card"><h2>Meer gidsen</h2>${gidsTegels(GIDSEN.filter(x => x.slug !== g.slug).map(x => x.slug))}</div>`
       + `<p class="note">Algemene informatie voor financieel adviseurs, geen juridisch of compliance-advies. Laat uitingen toetsen door je compliance officer. Bijgewerkt: ${VANDAAG}.</p>`;
     schrijf(rel, pagina({ rel, img, titel: g.titel, desc: g.desc, h1: g.h1, lead: g.lead, crumbs: [{ name: "Gidsen", item: SITE + "marketing-voor-financieel-adviseurs/" }, ...(g.slug === "marketing-voor-financieel-adviseurs" ? [] : [{ name: g.h1, item: url }])],
