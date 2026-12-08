@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -632,7 +632,30 @@ function viewArtikelbank(item){
       "**Vooruitkijken.** Zet een deel opzij voor later, bijvoorbeeld als aanvulling op uw pensioen. En geniet natuurlijk ook gewoon van een deel!"] },
     slot:{ je:"Een fijne Moederdag en een mooie meimaand gewenst!", u:"Wij wensen u een fijne Moederdag en een mooie meimaand." },
     post:{ je:"Vakantiegeld binnen? Buffer aanvullen, dure schulden aflossen of extra aflossen op je hypotheek: in onze meinieuwsbrief zetten we vijf slimme bestemmingen op een rij.",
-           u:"Vakantiegeld ontvangen? Buffer aanvullen, dure schulden aflossen of extra aflossen op uw hypotheek: in onze meinieuwsbrief zetten wij vijf verstandige bestemmingen op een rij." } } };
+           u:"Vakantiegeld ontvangen? Buffer aanvullen, dure schulden aflossen of extra aflossen op uw hypotheek: in onze meinieuwsbrief zetten wij vijf verstandige bestemmingen op een rij." } },
+    juni: {
+    naam:"Juni 2027",
+    sel:["rente-meenemen","overbrugging","vve-kosten","restschuld"],
+    onderwerp:{ je:"Verhuizen deze zomer? Regel je geldzaken", u:"Verhuist u deze zomer? Regel uw geldzaken" },
+    preheader:{ je:"Een verhuischecklist voor je hypotheek, verzekeringen en adres, plus: rente meenemen, overbruggen en een appartement kopen.", u:"Een verhuischecklist voor uw hypotheek, verzekeringen en adres, plus: rente meenemen, overbruggen en een appartement kopen." },
+    intro:{ je:["Hoi,","De zomer is voor veel mensen hét moment om te verhuizen. Tussen het inpakken door gaat er makkelijk iets mis met je hypotheek, verzekeringen of adres. In deze nieuwsbrief vind je een korte verhuischecklist en lees je meer over je rente meenemen, overbruggen, de kosten van een VvE en wat je doet als je huis minder oplevert dan je hypotheek."],
+            u:["Beste lezer,","De zomer is voor veel mensen hét moment om te verhuizen. Tussen het inpakken door gaat er makkelijk iets mis met uw hypotheek, verzekeringen of adres. In deze nieuwsbrief vindt u een korte verhuischecklist en leest u meer over uw rente meenemen, overbruggen, de kosten van een VvE en wat u doet als uw huis minder oplevert dan uw hypotheek."] },
+    lijstKop:"Verhuischecklist",
+    lijst:{ je:[
+      "**Hypotheek en rente.** Kijk of je je huidige rente mag meenemen naar je nieuwe huis, en binnen welke termijn. Vergelijk dat met de rente die je nu krijgt.",
+      "**Dubbele woonlasten.** Heb je een tijd twee huizen? Reken uit of je dat kunt dragen en of een overbruggingskrediet nodig is.",
+      "**Verzekeringen.** Verzeker je nieuwe huis vanaf de dag van de overdracht bij de notaris en zeg de opstalverzekering van je oude huis pas op na de overdracht daarvan. Geef je verhuisdatum door aan je inboedelverzekeraar en kijk of schade tijdens de verhuizing gedekt is; dat verschilt per polis.",
+      "**Adreswijziging.** Geef je nieuwe adres binnen vijf dagen na je verhuizing door aan de gemeente. Je kunt dat al vier weken van tevoren doen.",
+      "**Meterstanden en abonnementen.** Noteer de meterstanden op de dag van de overdracht en zet energie, internet en water op tijd over."],
+      u:[
+      "**Hypotheek en rente.** Kijk of u uw huidige rente mag meenemen naar uw nieuwe huis, en binnen welke termijn. Vergelijk dat met de rente die u nu krijgt.",
+      "**Dubbele woonlasten.** Heeft u een tijd twee huizen? Reken uit of u dat kunt dragen en of een overbruggingskrediet nodig is.",
+      "**Verzekeringen.** Verzeker uw nieuwe huis vanaf de dag van de overdracht bij de notaris en zeg de opstalverzekering van uw oude huis pas op na de overdracht daarvan. Geef uw verhuisdatum door aan uw inboedelverzekeraar en kijk of schade tijdens de verhuizing gedekt is; dat verschilt per polis.",
+      "**Adreswijziging.** Geef uw nieuwe adres binnen vijf dagen na uw verhuizing door aan de gemeente. U kunt dat al vier weken van tevoren doen.",
+      "**Meterstanden en abonnementen.** Noteer de meterstanden op de dag van de overdracht en zet energie, internet en water op tijd over."] },
+    slot:{ je:"Veel succes met de verhuizing en een fijne zomer!", u:"Wij wensen u een goede verhuizing en een fijne zomer." },
+    post:{ je:"Verhuizen deze zomer? Denk naast de dozen ook aan je hypotheekrente, dubbele lasten, verzekeringen en adreswijziging. In onze junienieuwsbrief staat een korte verhuischecklist.",
+           u:"Verhuist u deze zomer? Denk naast de dozen ook aan uw hypotheekrente, dubbele lasten, verzekeringen en adreswijziging. In onze junienieuwsbrief staat een korte verhuischecklist." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
