@@ -42,7 +42,7 @@ ITEMS.push(
   title:"Masterclasses voor hypotheekadviseurs (NVHP)", by:"NVHP · Hypothecairplanner.nl (partner)", url:HP+"/adviseur/kenniscentrum/masterclasses",
   summary:"Masterclasses van de Nederlandse Vereniging van Hypothecair Planners over actuele onderwerpen in het hypotheekadvies. Erkend Hypothecair Planners volgen er minimaal drie per jaar.",
   contents:["Jaarlijks vastgestelde onderwerpen en docenten (Commissie Masterclasses)","PE-eis 2026: minimaal drie verschillende masterclasses om in 2027 de titel Erkend Hypothecair Planner te voeren","Daarnaast gastcolleges en syllabi in het kenniscentrum"],
-  links:[{label:"Alle masterclasses op een rij (data en plekken)", url:"#/masterclasses"},{label:"Masterclasses", url:HP+"/adviseur/kenniscentrum/masterclasses"},{label:"Gastcolleges", url:HP+"/adviseur/kenniscentrum/gastcolleges"},{label:"Thema's voor het hypotheekadvies", url:HP+"/adviseur/themas"},{label:"Hypothecairplanner.nl", url:HP+"/"}],
+  links:[{label:"Alle masterclasses op een rij (data en plekken)", url:"#/masterclasses"},{label:"Opleidingsagenda: DFO, NVHP en Impact", url:"#/opleidingsagenda"},{label:"Masterclasses", url:HP+"/adviseur/kenniscentrum/masterclasses"},{label:"Gastcolleges", url:HP+"/adviseur/kenniscentrum/gastcolleges"},{label:"Thema's voor het hypotheekadvies", url:HP+"/adviseur/themas"},{label:"Hypothecairplanner.nl", url:HP+"/"}],
   priceLabel:"Per masterclass", price:"€ 162,50 – € 243,50", priceNote:"Tarief 2026, afhankelijk van duur en aantal deelnemers", premium:["Inschrijven via Hypothecairplanner.nl"],
   channels:["Opleiding","PE"], tags:["nvhp","hypothecairplanner","hypothecairplanner.nl","masterclass","masterclasses","opleiding","pe","permanente educatie","erkend hypothecair planner","kenniscentrum","partner"] },
 { id:"nvhp-syllabus", cat:"kantoor", kind:"item", model:"gratis", logo:"nvhp",
@@ -171,7 +171,7 @@ function viewMasterclasses(params){
   smallHero([`<a href="#/?cat=kantoor">Kantoor, compliance &amp; training</a>`, `<b>Masterclasses</b>`], `
     <div class="detail-head"><div><span class="badge cat">Masterclasses</span><h1>Alle NVHP-masterclasses</h1>
       <p>Aankomende masterclasses van de Nederlandse Vereniging van Hypothecair Planners, met datum, locatie en vrije plekken. Inschrijven gaat via Hypothecairplanner.nl.</p></div>
-      <div class="btns"><a class="btn btn-o" href="#/item/nvhp-masterclasses">Over de NVHP-masterclasses</a></div></div>`);
+      <div class="btns"><a class="btn btn-o" href="#/item/nvhp-masterclasses">Over de NVHP-masterclasses</a><a class="btn btn-o" href="#/opleidingsagenda">Alle opleiders</a></div></div>`);
   app.innerHTML = `<div class="wrap"><div class="panel cut mcl-filter">
       <label>Zoek op onderwerp<input class="i" id="mcl-q" type="search" placeholder="Bijv. pensioen, senioren, ondernemer" value="${esc(params.get("q")||"")}"></label>
       <label>Locatie<select class="i" id="mcl-l"><option value="">Alle locaties</option></select></label>

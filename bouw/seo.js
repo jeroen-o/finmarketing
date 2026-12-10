@@ -21,7 +21,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     SEL: SEL.map(s => ({ id: s.id, tekst: s.tekst, punten: s.punten, extra: s.extra, tip: s.tip, voorbeeld: s.voorbeeld, compliance: s.compliance })),
     CHECKS: Object.fromEntries(Object.entries(CHECKS).map(([k, c]) => [k, { h1: c.h1, intro: c.intro, secties: c.secties.map(s => ({ titel: s.titel, items: s.items.map(i => i.q) })) }])),
     FORMS: FORMS.map(f => ({ id: f.id, titel: f.titel, intro: f.intro, stappen: f.stappen.map(s => ({ titel: s.titel, vragen: s.vragen.map(q => q.v) })) })),
-    NB: { title: NB.title, intro: NB.intro, sections: NB.sections }, TOEG, INNOLAB, REKENTOOLS: typeof REKENTOOLS !== "undefined" ? REKENTOOLS : [], LOGO: getComputedStyle(document.querySelector(".logo")).backgroundImage
+    NB: { title: NB.title, intro: NB.intro, sections: NB.sections }, TOEG, INNOLAB, OAG: OPL_AGENDA, REKENTOOLS: typeof REKENTOOLS !== "undefined" ? REKENTOOLS : [], LOGO: getComputedStyle(document.querySelector(".logo")).backgroundImage
   }));
   const kbSlug = a => a.u.replace(/\/+$/, "").split("/").pop();
 
@@ -175,6 +175,22 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
       body: `<div class="card">${T.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${link(t)}</p>`).join("")}${s.ul ? `<ul>${s.ul.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${s.p2 ? `<p>${esc(s.p2)}</p>` : ""}`).join("")}<p class="note">Deze verklaring is opgesteld op ${T.datum} en voor het laatst bijgewerkt op ${T.datum}.</p></div>`,
       jsonld: [{ "@type": "WebPage", "@id": url, url, name: "Toegankelijkheidsverklaring Marketingbieb.nl", inLanguage: "nl-NL", isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": SITE + "#blinqx" } }] }));
     sitemap.push({ loc: url, pri: "0.3" }); }
+
+  /* ---------- Opleidingsagenda ---------- */
+  { const A = D.OAG, url = SITE + "opleidingsagenda/", nu = VANDAAG;
+    const dagen = A.dfo.dagen.filter(x => x.d >= nu).sort((a, b) => (a.d + a.t).localeCompare(b.d + b.t));
+    const dt = d => { const [y, m, dd] = d.split("-"); return `${+dd}-${+m}-${y}`; };
+    schrijf("opleidingsagenda/index.html", pagina({ rel: "opleidingsagenda/index.html", titel: "Opleidingsagenda voor financieel adviseurs: DFO, NVHP en Impact | Marketingbieb.nl", desc: "Alle geplande opleidingen, trainingen, webinars en masterclasses voor hypotheek- en verzekeringsadviseurs van DFO, de NVHP en Impact op één plek, met datum, locatie en prijs.",
+      h1: "Opleidingsagenda voor financieel adviseurs", lead: `Geplande opleidingen, trainingen, webinars en masterclasses van DFO Opleidingen en de NVHP, plus een link naar Impact. DFO-gegevens: stand ${A.stand}. Inschrijven gaat via de aanbieder.`,
+      crumbs: [{ name: "Opleidingsagenda", item: url }], cta: { href: "/#/opleidingsagenda", label: "Open de agenda met filters en live NVHP-plekken" },
+      body: `<div class="card"><h2>Geplande data DFO Opleidingen</h2><ul>${dagen.map(x => `<li>${dt(x.d)} · <a href="${esc(x.u || "https://www.dfo-opleidingen.nl/")}" rel="noopener">${esc(x.t)}</a> · ${esc(x.l)} · ${esc(x.prijs)}</li>`).join("")}</ul></div>`
+        + `<div class="card"><h2>NVHP-masterclasses</h2><p>De masterclasses van de Nederlandse Vereniging van Hypothecair Planners, met data, locaties en vrije plekken, staan live in de <a href="/#/opleidingsagenda?a=NVHP">opleidingsagenda</a> en op <a href="https://mc.hypothecairplanner.nl/" rel="noopener">mc.hypothecairplanner.nl</a>.</p></div>`
+        + `<div class="card"><h2>Impact</h2><p>Bekijk het aanbod van Impact op <a href="https://www.impact.nu/opleidingen" rel="noopener">impact.nu/opleidingen</a>.</p></div>`
+        + `<div class="card"><h2>Alle opleidingen van DFO</h2><ul>${A.dfo.cursussen.map(x => `<li><a href="${esc(x.u)}" rel="noopener">${esc(x.t)}</a> · ${esc(x.type || "")} · ${esc(x.g || "")} · ${esc(x.prijs || "op aanvraag")}</li>`).join("")}</ul></div>`
+        + `<p class="note">Data, plekken en prijzen veranderen; de actuele stand, PE-punten en voorwaarden staan bij de aanbieder.</p>`,
+      jsonld: [{ "@type": "CollectionPage", "@id": url, url, name: "Opleidingsagenda voor financieel adviseurs", inLanguage: "nl-NL", isPartOf: { "@id": SITE + "#website" } },
+        ...dagen.slice(0, 40).map(x => ({ "@type": "EducationEvent", name: x.t, startDate: x.d, eventAttendanceMode: /online/i.test(x.l) ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode", location: /online/i.test(x.l) ? { "@type": "VirtualLocation", url: x.u || "https://www.dfo-opleidingen.nl/" } : { "@type": "Place", name: x.l, address: { "@type": "PostalAddress", addressLocality: x.l.split(" ")[0], addressCountry: "NL" } }, organizer: { "@type": "Organization", name: "DFO Opleidingen", url: "https://www.dfo-opleidingen.nl/" }, url: x.u || undefined })) ] }));
+    sitemap.push({ loc: url, pri: "0.7" }); }
 
   /* ---------- InnovationLab ---------- */
   { const L = D.INNOLAB, url = SITE + "innovationlab/";
