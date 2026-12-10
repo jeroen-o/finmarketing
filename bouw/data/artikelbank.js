@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","nieuwsbrief augustus","nieuwsbrief september","septembernieuwsbrief","prinsjesdag","nieuw pensioenstelsel","wtp","storm","augustusnieuwsbrief","schooljaar","op kamers","studieschuld","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","nieuwsbrief augustus","nieuwsbrief september","nieuwsbrief oktober","oktobernieuwsbrief","donkere dagen","inbraak","verduurzamen","wintersport","septembernieuwsbrief","prinsjesdag","nieuw pensioenstelsel","wtp","storm","augustusnieuwsbrief","schooljaar","op kamers","studieschuld","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -724,7 +724,30 @@ function viewArtikelbank(item){
       "**Polissen.** Kijk of uw verzekeringen nog passen bij uw situatie, en noteer wanneer ze opzegbaar zijn."] },
     slot:{ je:"Een mooie herfst gewenst!", u:"Wij wensen u een mooie herfst." },
     post:{ je:"Prinsjesdag, het nieuwe pensioenstelsel en de eerste herfststormen. In onze septembernieuwsbrief staan vijf checks voor het najaar.",
-           u:"Prinsjesdag, het nieuwe pensioenstelsel en de eerste herfststormen. In onze septembernieuwsbrief staan vijf checks voor het najaar." } } };
+           u:"Prinsjesdag, het nieuwe pensioenstelsel en de eerste herfststormen. In onze septembernieuwsbrief staan vijf checks voor het najaar." } },
+    oktober: {
+    naam:"Oktober 2027",
+    sel:["donkere-dagen-inbraak","verduurzamen-financieren","wintersport-verzekerd","zzp-arbeidsongeschikt"],
+    onderwerp:{ je:"Klaar voor de donkere dagen?", u:"Klaar voor de donkere dagen?" },
+    preheader:{ je:"Vijf checks voor de donkere dagen, plus: inbraak voorkomen, verduurzamen betalen, wintersport verzekeren en ziek als zelfstandige.", u:"Vijf checks voor de donkere dagen, plus: inbraak voorkomen, verduurzamen betalen, wintersport verzekeren en ziek als zelfstandige." },
+    intro:{ je:["Hoi,","Eind oktober gaat de klok een uur terug en worden de dagen korter. Een goed moment om je huis en je verzekeringen klaar te maken voor de winter. In deze nieuwsbrief vind je vijf checks voor de donkere dagen, en lees je hoe je inbrekers buiten houdt, hoe je verduurzamen betaalt, of je goed verzekerd op wintersport gaat en wat er gebeurt als je als zelfstandige ziek wordt."],
+            u:["Beste lezer,","Eind oktober gaat de klok een uur terug en worden de dagen korter. Een goed moment om uw huis en uw verzekeringen klaar te maken voor de winter. In deze nieuwsbrief vindt u vijf checks voor de donkere dagen, en leest u hoe u inbrekers buiten houdt, hoe u verduurzamen betaalt, of u goed verzekerd op wintersport gaat en wat er gebeurt als u als zelfstandige ziek wordt."] },
+    lijstKop:"Vijf checks voor de donkere dagen",
+    lijst:{ je:[
+      "**Verlichting.** Zet een tijdschakelaar op een paar lampen en buitenverlichting met een bewegingsmelder bij de achterdeur.",
+      "**Rookmelders.** Test je rookmelders en vervang lege batterijen. Op elke verdieping van je woning hoort een rookmelder te hangen.",
+      "**Cv-ketel en schoorsteen.** Laat je cv-ketel onderhouden en de schoorsteen vegen als je een open haard of houtkachel gebruikt. Bij brand kan je verzekeraar vragen of dat gebeurd is.",
+      "**Vorst.** Sluit de buitenkraan af en laat hem leeglopen voordat het gaat vriezen.",
+      "**Wintersport.** Boek je een wintersport? Kijk of je reisverzekering wintersport dekt, en sluit een eventuele annuleringsverzekering op tijd af."],
+      u:[
+      "**Verlichting.** Zet een tijdschakelaar op een paar lampen en buitenverlichting met een bewegingsmelder bij de achterdeur.",
+      "**Rookmelders.** Test uw rookmelders en vervang lege batterijen. Op elke verdieping van uw woning hoort een rookmelder te hangen.",
+      "**Cv-ketel en schoorsteen.** Laat uw cv-ketel onderhouden en de schoorsteen vegen als u een open haard of houtkachel gebruikt. Bij brand kan uw verzekeraar vragen of dat gebeurd is.",
+      "**Vorst.** Sluit de buitenkraan af en laat hem leeglopen voordat het gaat vriezen.",
+      "**Wintersport.** Boekt u een wintersport? Kijk of uw reisverzekering wintersport dekt, en sluit een eventuele annuleringsverzekering op tijd af."] },
+    slot:{ je:"Warme en veilige herfstdagen gewenst!", u:"Wij wensen u warme en veilige herfstdagen." },
+    post:{ je:"De klok gaat terug, de dagen worden korter. In onze oktobernieuwsbrief staan vijf checks voor de donkere dagen: van tijdschakelaar tot rookmelder.",
+           u:"De klok gaat terug, de dagen worden korter. In onze oktobernieuwsbrief staan vijf checks voor de donkere dagen: van tijdschakelaar tot rookmelder." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");

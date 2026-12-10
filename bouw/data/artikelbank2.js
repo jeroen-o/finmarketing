@@ -569,5 +569,143 @@ Waait de boom van de buren op uw huis, dan zijn de buren niet altijd aansprakeli
 
 ## Na schade
 Beperk verdere schade waar dat veilig kan, maak foto's en meld het zo snel mogelijk.`,
-    post:"Storm op komst? Zet losse spullen vast en check uw dakgoten. Kijk in uw polis vanaf welke windkracht stormschade gedekt is, en meld schade snel met foto's." } }
+    post:"Storm op komst? Zet losse spullen vast en check uw dakgoten. Kijk in uw polis vanaf welke windkracht stormschade gedekt is, en meld schade snel met foto's." } },
+{ id:"donkere-dagen-inbraak", thema:"Verzekeren",
+  je:{ t:"Donkere dagen: zo maak je het inbrekers lastig",
+    intro:"Eind oktober gaat de klok terug en wordt het vroeg donker. Inbrekers maken daar graag gebruik van. Met een paar maatregelen maak je het ze een stuk lastiger.",
+    body:`## Maak je huis bewoond
+- Gebruik een tijdschakelaar voor lampen als je 's avonds weg bent.
+- Laat geen ladders of kliko's staan waarmee iemand naar boven kan klimmen.
+- Zet buitenverlichting met een bewegingsmelder bij de achterdeur.
+
+## Sloten en ramen
+Sluit ramen en deuren, ook als je maar even weg bent. Veel inboedelverzekeringen keren bij inbraak alleen uit als er sporen van braak zijn. Sommige verzekeraars stellen eisen aan je sloten. Kijk in je polis wat er geldt.
+
+## Waardevolle spullen
+Leg dure spullen niet in het zicht. Maak foto's van je waardevolle spullen en bewaar de aankoopbonnen, zodat je bij schade kunt laten zien wat je had.
+
+## Toch ingebroken?
+Raak zo min mogelijk aan, doe aangifte bij de politie en meld het snel bij je verzekeraar.`,
+    post:"Het wordt weer vroeg donker. Gebruik een tijdschakelaar, sluit ramen en deuren en leg waardevolle spullen uit het zicht. Kijk in je polis welke eisen je verzekeraar aan je sloten stelt." },
+  u:{ t:"Donkere dagen: zo maakt u het inbrekers lastig",
+    intro:"Eind oktober gaat de klok terug en wordt het vroeg donker. Inbrekers maken daar graag gebruik van. Met een paar maatregelen maakt u het ze een stuk lastiger.",
+    body:`## Maak uw huis bewoond
+- Gebruik een tijdschakelaar voor lampen als u 's avonds weg bent.
+- Laat geen ladders of kliko's staan waarmee iemand naar boven kan klimmen.
+- Zet buitenverlichting met een bewegingsmelder bij de achterdeur.
+
+## Sloten en ramen
+Sluit ramen en deuren, ook als u maar even weg bent. Veel inboedelverzekeringen keren bij inbraak alleen uit als er sporen van braak zijn. Sommige verzekeraars stellen eisen aan uw sloten. Kijk in uw polis wat er geldt.
+
+## Waardevolle spullen
+Leg dure spullen niet in het zicht. Maak foto's van uw waardevolle spullen en bewaar de aankoopbonnen, zodat u bij schade kunt laten zien wat u had.
+
+## Toch ingebroken?
+Raak zo min mogelijk aan, doe aangifte bij de politie en meld het snel bij uw verzekeraar.`,
+    post:"Het wordt weer vroeg donker. Gebruik een tijdschakelaar, sluit ramen en deuren en leg waardevolle spullen uit het zicht. Kijk in uw polis welke eisen uw verzekeraar aan uw sloten stelt." } },
+{ id:"verduurzamen-financieren", thema:"Hypotheek",
+  je:{ t:"Je huis verduurzamen: hoe betaal je het?",
+    intro:"Isoleren, zonnepanelen of een warmtepomp: met de winter in aantocht denken veel mensen aan verduurzamen. Maar hoe betaal je het, en wat levert het op?",
+    body:`## Eerst de basis
+Begin bij isolatie van dak, vloer, gevel en ramen. Dat verlaagt je energieverbruik, en een warmtepomp werkt beter in een goed geïsoleerd huis.
+
+## Manieren om het te betalen
+- **Spaargeld:** de eenvoudigste route, maar houd een buffer over.
+- **Je hypotheek verhogen:** geldverstrekkers laten je onder voorwaarden extra lenen voor energiebesparende maatregelen. Hoeveel, hangt af van de regels en je situatie.
+- **Een energiebespaarlening:** bijvoorbeeld via het Warmtefonds. De voorwaarden verschillen.
+- **Subsidie:** voor sommige maatregelen bestaat subsidie. Kijk wat er op dit moment geldt.
+
+## Kijk naar het geheel
+Reken niet alleen met de besparing op je energierekening, maar ook met de rente, de looptijd en de onderhoudskosten.
+
+## Laat het doorrekenen
+Een adviseur zet de mogelijkheden naast elkaar en rekent uit wat het voor je maandlasten betekent.`,
+    post:"Wil je je huis verduurzamen? Begin bij isolatie. Betalen kan met spaargeld, extra hypotheek, een energiebespaarlening of subsidie. Laat doorrekenen wat voor jou het beste past." },
+  u:{ t:"Uw huis verduurzamen: hoe betaalt u het?",
+    intro:"Isoleren, zonnepanelen of een warmtepomp: met de winter in aantocht denken veel mensen aan verduurzamen. Maar hoe betaalt u het, en wat levert het op?",
+    body:`## Eerst de basis
+Begin bij isolatie van dak, vloer, gevel en ramen. Dat verlaagt uw energieverbruik, en een warmtepomp werkt beter in een goed geïsoleerd huis.
+
+## Manieren om het te betalen
+- **Spaargeld:** de eenvoudigste route, maar houd een buffer over.
+- **Uw hypotheek verhogen:** geldverstrekkers laten u onder voorwaarden extra lenen voor energiebesparende maatregelen. Hoeveel, hangt af van de regels en uw situatie.
+- **Een energiebespaarlening:** bijvoorbeeld via het Warmtefonds. De voorwaarden verschillen.
+- **Subsidie:** voor sommige maatregelen bestaat subsidie. Kijk wat er op dit moment geldt.
+
+## Kijk naar het geheel
+Reken niet alleen met de besparing op uw energierekening, maar ook met de rente, de looptijd en de onderhoudskosten.
+
+## Laat het doorrekenen
+Een adviseur zet de mogelijkheden naast elkaar en rekent uit wat het voor uw maandlasten betekent.`,
+    post:"Wilt u uw huis verduurzamen? Begin bij isolatie. Betalen kan met spaargeld, extra hypotheek, een energiebespaarlening of subsidie. Laat doorrekenen wat voor u het beste past." } },
+{ id:"wintersport-verzekerd", thema:"Verzekeren",
+  je:{ t:"Op wintersport: ben je goed verzekerd?",
+    intro:"Veel mensen boeken in het najaar hun wintersport. Een goed moment om te kijken of je reisverzekering wintersport dekt, en wat er geregeld is als er iets misgaat op de piste.",
+    body:`## Wintersport is niet altijd standaard gedekt
+Bij veel reisverzekeringen moet je wintersport apart meeverzekeren. Kijk in je polis of dat bij jou zo is.
+
+## Waar let je op?
+- **Medische kosten en vervoer:** een afdaling per helikopter of een ziekenhuisopname in het buitenland kan duur zijn.
+- **Ski's en snowboard:** eigen en gehuurde spullen zijn niet altijd gedekt.
+- **Aansprakelijkheid:** bots je tegen iemand op de piste, dan kan je aansprakelijkheidsverzekering helpen.
+- **Buiten de piste:** skiën buiten de pistes valt vaak niet onder de dekking.
+
+## Annuleren
+Een annuleringsverzekering sluit je meestal binnen een paar dagen na de boeking af.
+
+## Laat het nalopen
+Je adviseur kijkt met je mee of je goed verzekerd op reis gaat.`,
+    post:"Wintersport geboekt? Bij veel reisverzekeringen moet je wintersport apart meeverzekeren. Check ook je ski's, aansprakelijkheid en een annuleringsverzekering." },
+  u:{ t:"Op wintersport: bent u goed verzekerd?",
+    intro:"Veel mensen boeken in het najaar hun wintersport. Een goed moment om te kijken of uw reisverzekering wintersport dekt, en wat er geregeld is als er iets misgaat op de piste.",
+    body:`## Wintersport is niet altijd standaard gedekt
+Bij veel reisverzekeringen moet u wintersport apart meeverzekeren. Kijk in uw polis of dat bij u zo is.
+
+## Waar let u op?
+- **Medische kosten en vervoer:** een afdaling per helikopter of een ziekenhuisopname in het buitenland kan duur zijn.
+- **Ski's en snowboard:** eigen en gehuurde spullen zijn niet altijd gedekt.
+- **Aansprakelijkheid:** botst u tegen iemand op de piste, dan kan uw aansprakelijkheidsverzekering helpen.
+- **Buiten de piste:** skiën buiten de pistes valt vaak niet onder de dekking.
+
+## Annuleren
+Een annuleringsverzekering sluit u meestal binnen een paar dagen na de boeking af.
+
+## Laat het nalopen
+Uw adviseur kijkt met u mee of u goed verzekerd op reis gaat.`,
+    post:"Wintersport geboekt? Bij veel reisverzekeringen moet u wintersport apart meeverzekeren. Check ook uw ski's, aansprakelijkheid en een annuleringsverzekering." } },
+{ id:"zzp-arbeidsongeschikt", thema:"Zakelijk",
+  je:{ t:"Arbeidsongeschikt als zelfstandige: wat dan?",
+    intro:"Als zelfstandige heb je geen werkgever die doorbetaalt als je ziek wordt. Hoe lang kun je rondkomen zonder inkomen, en welke mogelijkheden zijn er?",
+    body:`## Geen vangnet vanzelf
+Een zelfstandige valt niet onder de regels voor werknemers. Word je langdurig ziek, dan valt je inkomen weg terwijl je vaste lasten doorlopen, zoals je hypotheek.
+
+## Mogelijkheden
+- **Een arbeidsongeschiktheidsverzekering (AOV):** keert uit als je door ziekte of een ongeval niet kunt werken. Premie en dekking verschillen sterk.
+- **Een broodfonds:** zelfstandigen steunen elkaar met schenkingen bij ziekte, meestal voor een beperkte periode.
+- **Een buffer:** spaargeld waarmee je een periode overbrugt.
+- **Combinaties:** bijvoorbeeld een buffer voor de eerste maanden en een verzekering voor langer.
+
+## Wat speelt er?
+Het kabinet werkt aan een verplichte basisverzekering voor zelfstandigen. Kijk wat de actuele stand is voordat je een beslissing neemt.
+
+## Laat het doorrekenen
+Een adviseur brengt in kaart wat er gebeurt als je niet kunt werken, en welke oplossing past bij je inkomen en je lasten.`,
+    post:"Zelfstandig en ziek? Dan valt je inkomen weg, maar je lasten niet. Een AOV, een broodfonds of een buffer kan helpen. Laat uitrekenen wat bij jou past." },
+  u:{ t:"Arbeidsongeschikt als zelfstandige: wat dan?",
+    intro:"Als zelfstandige heeft u geen werkgever die doorbetaalt als u ziek wordt. Hoe lang kunt u rondkomen zonder inkomen, en welke mogelijkheden zijn er?",
+    body:`## Geen vangnet vanzelf
+Een zelfstandige valt niet onder de regels voor werknemers. Wordt u langdurig ziek, dan valt uw inkomen weg terwijl uw vaste lasten doorlopen, zoals uw hypotheek.
+
+## Mogelijkheden
+- **Een arbeidsongeschiktheidsverzekering (AOV):** keert uit als u door ziekte of een ongeval niet kunt werken. Premie en dekking verschillen sterk.
+- **Een broodfonds:** zelfstandigen steunen elkaar met schenkingen bij ziekte, meestal voor een beperkte periode.
+- **Een buffer:** spaargeld waarmee u een periode overbrugt.
+- **Combinaties:** bijvoorbeeld een buffer voor de eerste maanden en een verzekering voor langer.
+
+## Wat speelt er?
+Het kabinet werkt aan een verplichte basisverzekering voor zelfstandigen. Kijk wat de actuele stand is voordat u een beslissing neemt.
+
+## Laat het doorrekenen
+Een adviseur brengt in kaart wat er gebeurt als u niet kunt werken, en welke oplossing past bij uw inkomen en uw lasten.`,
+    post:"Zelfstandig en ziek? Dan valt uw inkomen weg, maar uw lasten niet. Een AOV, een broodfonds of een buffer kan helpen. Laat uitrekenen wat bij u past." } }
 ].forEach(a => { ARTIKELEN.push({ id:a.id, thema:a.thema, ...a.je }); ARTIKELEN_U[a.id] = a.u; });
