@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -655,7 +655,30 @@ function viewArtikelbank(item){
       "**Meterstanden en abonnementen.** Noteer de meterstanden op de dag van de overdracht en zet energie, internet en water op tijd over."] },
     slot:{ je:"Veel succes met de verhuizing en een fijne zomer!", u:"Wij wensen u een goede verhuizing en een fijne zomer." },
     post:{ je:"Verhuizen deze zomer? Denk naast de dozen ook aan je hypotheekrente, dubbele lasten, verzekeringen en adreswijziging. In onze junienieuwsbrief staat een korte verhuischecklist.",
-           u:"Verhuist u deze zomer? Denk naast de dozen ook aan uw hypotheekrente, dubbele lasten, verzekeringen en adreswijziging. In onze junienieuwsbrief staat een korte verhuischecklist." } } };
+           u:"Verhuist u deze zomer? Denk naast de dozen ook aan uw hypotheekrente, dubbele lasten, verzekeringen en adreswijziging. In onze junienieuwsbrief staat een korte verhuischecklist." } },
+    juli: {
+    naam:"Juli 2027",
+    sel:["thuiswerken","stroomuitval-bedrijf","zzp-hypotheek","ai-of-adviseur"],
+    onderwerp:{ je:"Zomerklaar: zo voorkom je schade bij onweer, hagel en hitte", u:"Zomerklaar: zo voorkomt u schade bij onweer, hagel en hitte" },
+    preheader:{ je:"Vijf zomertips tegen schade, plus: je laptop verzekerd, stroomuitval in je bedrijf en een hypotheek als zelfstandige.", u:"Vijf zomertips tegen schade, plus: uw laptop verzekerd, stroomuitval in uw bedrijf en een hypotheek als zelfstandige." },
+    intro:{ je:["Hoi,","De zomer brengt mooie dagen, maar ook onweer, hagelbuien en hitte. Met een paar eenvoudige maatregelen voorkom je veel schade. In deze nieuwsbrief vind je vijf zomertips, en lees je of je laptop verzekerd is, wat stroomuitval betekent voor je bedrijf, hoe de bank naar je inkomen als zelfstandige kijkt en wat een adviseur toevoegt aan een chatbot."],
+            u:["Beste lezer,","De zomer brengt mooie dagen, maar ook onweer, hagelbuien en hitte. Met een paar eenvoudige maatregelen voorkomt u veel schade. In deze nieuwsbrief vindt u vijf zomertips, en leest u of uw laptop verzekerd is, wat stroomuitval betekent voor uw bedrijf, hoe de bank naar uw inkomen als zelfstandige kijkt en wat een adviseur toevoegt aan een chatbot."] },
+    lijstKop:"Zomerklaar",
+    lijst:{ je:[
+      "**Onweer.** Haal bij onweer de stekker uit dure apparatuur zoals je tv en computer. Schade door overspanning na een blikseminslag valt niet bij elke inboedelverzekering onder de dekking; kijk het na in je polis.",
+      "**Hagel en zware buien.** Maak dakgoten en afvoeren schoon en zet tuinmeubels en parasols vast. Zet je auto bij een hagelwaarschuwing zo mogelijk binnen: hagelschade aan je auto is meestal alleen gedekt met een (beperkt) cascoverzekering.",
+      "**Barbecue en vuurkorf.** Laat ze nooit onbeheerd achter, houd afstand van schuttingen en heggen, en let bij droogte op een stookverbod van je gemeente.",
+      "**Fiets en e-bike.** Gebruik het slot dat je verzekeraar voorschrijft en bewaar je sleutels en aankoopbon. Zonder goedgekeurd slot kan een diefstalclaim worden afgewezen.",
+      "**Toch schade?** Beperk verdere schade waar dat veilig kan, maak foto's en meld het zo snel mogelijk. Gooi beschadigde spullen niet weg voordat je verzekeraar dat goed vindt."],
+      u:[
+      "**Onweer.** Haal bij onweer de stekker uit dure apparatuur zoals uw tv en computer. Schade door overspanning na een blikseminslag valt niet bij elke inboedelverzekering onder de dekking; kijk het na in uw polis.",
+      "**Hagel en zware buien.** Maak dakgoten en afvoeren schoon en zet tuinmeubels en parasols vast. Zet uw auto bij een hagelwaarschuwing zo mogelijk binnen: hagelschade aan uw auto is meestal alleen gedekt met een (beperkt) cascoverzekering.",
+      "**Barbecue en vuurkorf.** Laat ze nooit onbeheerd achter, houd afstand van schuttingen en heggen, en let bij droogte op een stookverbod van uw gemeente.",
+      "**Fiets en e-bike.** Gebruik het slot dat uw verzekeraar voorschrijft en bewaar uw sleutels en aankoopbon. Zonder goedgekeurd slot kan een diefstalclaim worden afgewezen.",
+      "**Toch schade?** Beperk verdere schade waar dat veilig kan, maak foto's en meld het zo snel mogelijk. Gooi beschadigde spullen niet weg voordat uw verzekeraar daarmee instemt."] },
+    slot:{ je:"Een fijne en zorgeloze zomer gewenst!", u:"Wij wensen u een fijne en zorgeloze zomer." },
+    post:{ je:"Onweer, hagel of hitte op komst? Met een paar eenvoudige maatregelen voorkom je veel schade. In onze julinieuwsbrief staan vijf zomertips.",
+           u:"Onweer, hagel of hitte op komst? Met een paar eenvoudige maatregelen voorkomt u veel schade. In onze julinieuwsbrief staan vijf zomertips." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
