@@ -35,8 +35,12 @@
   function buildBlocks(chunks) {
     const cs = chunks.slice().sort((a, b) => (b.y - a.y) || (a.x - b.x));
     const blocks = [];
+    // regels met een opsommingsteken ervoor (•, ✔, – …) beginnen altijd een nieuw blok: elk punt blijft een eigen regel
+    const BUL = /^[•●▪◦‣∙·\-–—✔✓➤►■□⚠]$/;
+    const bulleted = new Set(cs.filter(c => /^[•●▪◦✔✓⚠]\s/.test(c.str) || cs.some(o => o !== c && BUL.test(o.str.trim()) && Math.abs(o.y - c.y) < c.size * 0.4 && o.x2 <= c.x + 0.5 && c.x - o.x2 < c.size * 3)));
     for (const c of cs) {
       let target = null;
+      if (bulleted.has(c)) { blocks.push({ lines: [c], x: c.x, x2: c.x2, size: c.size, font: c.font }); continue; }
       for (let k = blocks.length - 1; k >= 0; k--) {
         const b = blocks[k];
         const last = b.lines[b.lines.length - 1];
@@ -56,7 +60,10 @@
         // woordafbreking: vorige regel moet 'vol' zijn (volgende woord paste er niet meer achter)
         const avg = (c.x2 - c.x) / Math.max(1, c.str.length);
         const fw = (c.str.split(' ')[0].length + 1) * avg;
-        const wmax = Math.max(b.x2 - b.x, c.x2 - c.x, ...b.lines.map(l => l.x2 - l.x));
+        // breedte van de kolom: ook andere regels op de pagina met dezelfde linkerkant en lettergrootte tellen mee,
+        // zodat korte opsommingsregels (met getekende bolletjes) niet tot één alinea samensmelten
+        const colW = cs.reduce((m, o) => Math.abs(o.x - c.x) < 1.5 && Math.abs(o.size - c.size) < 0.3 ? Math.max(m, o.x2 - o.x) : m, 0);
+        const wmax = Math.max(b.x2 - b.x, c.x2 - c.x, colW, ...b.lines.map(l => l.x2 - l.x));
         if ((last.x2 - last.x) + fw < 0.9 * wmax) continue;
         // lijn-afstand consistent met eerdere regels
         if (b.lines.length >= 2) {

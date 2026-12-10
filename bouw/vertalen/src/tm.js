@@ -69,7 +69,7 @@ var VERTAAL_TM = [
 ["Maandlastenoverzicht", "Monthly costs overview"],
 ["Jaar", "Year"],
 ["Jaar {0}", "Year {0}"],
-["Restschuld", "Outstanding debt"],
+["Restschuld", "Balance"],
 ["Rentelast", "Interest"],
 ["Aflossing", "Repayment"],
 ["Blijven wonen", "Stay in home"],
