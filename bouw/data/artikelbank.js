@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","nieuwsbrief augustus","augustusnieuwsbrief","schooljaar","op kamers","studieschuld","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -678,7 +678,30 @@ function viewArtikelbank(item){
       "**Toch schade?** Beperk verdere schade waar dat veilig kan, maak foto's en meld het zo snel mogelijk. Gooi beschadigde spullen niet weg voordat uw verzekeraar daarmee instemt."] },
     slot:{ je:"Een fijne en zorgeloze zomer gewenst!", u:"Wij wensen u een fijne en zorgeloze zomer." },
     post:{ je:"Onweer, hagel of hitte op komst? Met een paar eenvoudige maatregelen voorkom je veel schade. In onze julinieuwsbrief staan vijf zomertips.",
-           u:"Onweer, hagel of hitte op komst? Met een paar eenvoudige maatregelen voorkomt u veel schade. In onze julinieuwsbrief staan vijf zomertips." } } };
+           u:"Onweer, hagel of hitte op komst? Met een paar eenvoudige maatregelen voorkomt u veel schade. In onze julinieuwsbrief staan vijf zomertips." } },
+    augustus: {
+    naam:"Augustus 2027",
+    sel:["kind-op-kamers","studieschuld-hypotheek","woning-voor-kind","schade-na-vakantie"],
+    onderwerp:{ je:"Terug naar school: is alles goed geregeld?", u:"Terug naar school: is alles goed geregeld?" },
+    preheader:{ je:"Vijf checks voor het nieuwe schooljaar, plus: je kind op kamers, studieschuld en een hypotheek, en schade na de vakantie.", u:"Vijf checks voor het nieuwe schooljaar, plus: uw kind op kamers, studieschuld en een hypotheek, en schade na de vakantie." },
+    intro:{ je:["Hoi,","De vakantie loopt ten einde en het nieuwe schooljaar komt eraan. Een goed moment om te kijken of alles nog klopt. In deze nieuwsbrief vind je vijf checks voor na de zomer, en lees je wat je regelt als je kind op kamers gaat, hoe een studieschuld meetelt bij een hypotheek, waar je op let als je een woning voor je kind wilt kopen en wat je doet als je na de vakantie schade ontdekt."],
+            u:["Beste lezer,","De vakantie loopt ten einde en het nieuwe schooljaar komt eraan. Een goed moment om te kijken of alles nog klopt. In deze nieuwsbrief vindt u vijf checks voor na de zomer, en leest u wat u regelt als uw kind op kamers gaat, hoe een studieschuld meetelt bij een hypotheek, waar u op let als u een woning voor uw kind wilt kopen en wat u doet als u na de vakantie schade ontdekt."] },
+    lijstKop:"Vijf checks voor het nieuwe schooljaar",
+    lijst:{ je:[
+      "**Laptop en telefoon.** Neemt je kind dure spullen mee naar school of studie? Kijk of je inboedelverzekering schade en diefstal buitenshuis dekt.",
+      "**Fiets, e-bike en scooter.** Controleer de dekking en gebruik het slot dat de verzekeraar voorschrijft.",
+      "**Kind wordt 18.** Vanaf 18 jaar betaalt je kind een eigen zorgpremie en geldt een eigen risico. Kijk of zorgtoeslag mogelijk is.",
+      "**Op kamers.** Kijk tot welk bedrag de spullen van je kind via jouw inboedelverzekering meeverzekerd zijn, en of de aansprakelijkheidsverzekering doorloopt.",
+      "**Je eigen financiën.** Loop na de zomer je vaste lasten en abonnementen na, en vul zo nodig je buffer aan."],
+      u:[
+      "**Laptop en telefoon.** Neemt uw kind dure spullen mee naar school of studie? Kijk of uw inboedelverzekering schade en diefstal buitenshuis dekt.",
+      "**Fiets, e-bike en scooter.** Controleer de dekking en gebruik het slot dat de verzekeraar voorschrijft.",
+      "**Kind wordt 18.** Vanaf 18 jaar betaalt uw kind een eigen zorgpremie en geldt een eigen risico. Kijk of zorgtoeslag mogelijk is.",
+      "**Op kamers.** Kijk tot welk bedrag de spullen van uw kind via uw inboedelverzekering meeverzekerd zijn, en of de aansprakelijkheidsverzekering doorloopt.",
+      "**Uw eigen financiën.** Loop na de zomer uw vaste lasten en abonnementen na, en vul zo nodig uw buffer aan."] },
+    slot:{ je:"Een goede start van het nieuwe schooljaar gewenst!", u:"Wij wensen u en uw gezin een goede start van het nieuwe schooljaar." },
+    post:{ je:"Het nieuwe schooljaar begint. Is de laptop van je kind verzekerd, en wat regel je als je kind op kamers gaat? In onze augustusnieuwsbrief staan vijf checks.",
+           u:"Het nieuwe schooljaar begint. Is de laptop van uw kind verzekerd, en wat regelt u als uw kind op kamers gaat? In onze augustusnieuwsbrief staan vijf checks." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");

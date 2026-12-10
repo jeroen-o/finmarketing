@@ -1053,7 +1053,7 @@ const ITEMS = [
 /*__OAG__*/
 ITEMS.push({ id:"opleidingsagenda", cat:"kantoor", kind:"item", model:"gratis",
   title:"Opleidingsagenda: opleidingen en masterclasses voor adviseurs", by:"Marketingbieb.nl (aanbod van DFO, NVHP en Impact)",
-  summary:"Alle geplande opleidingen, trainingen, webinars en masterclasses van DFO Opleidingen en de NVHP op één plek, met datum, locatie, vrije plekken en prijs. Plus het volledige DFO-aanbod en een link naar Impact.",
+  summary:"Alle geplande opleidingen, trainingen, webinars en masterclasses van DFO Opleidingen en de NVHP op één plek, met datum, locatie, vrije plekken en prijs. Plus het aanbod van DFO en Impact, met vorm, duur, PE-punten en prijs.",
   contents:["Geplande data van DFO en de NVHP, per maand","Filter op onderwerp, aanbieder, werkgebied en vrije plekken","Het volledige DFO-aanbod, ook zonder vaste datum","Inschrijven gaat altijd via de aanbieder"],
   links:[{label:"Open de opleidingsagenda", url:"#/opleidingsagenda"},{label:"DFO Opleidingen", url:"https://www.dfo-opleidingen.nl/"},{label:"NVHP-masterclasses", url:"https://mc.hypothecairplanner.nl/"},{label:"Impact opleidingen", url:"https://www.impact.nu/opleidingen"}],
   free:["Overzicht van alle opleiders op één plek","Live NVHP-plekken"], premium:["Opleidingen zelf: prijs per opleiding, zie de aanbieder"],
@@ -1064,17 +1064,15 @@ function viewOpleidingsagenda(params){
     <div class="detail-head"><div><span class="badge cat">Opleidingsagenda</span><h1>Opleidingen en masterclasses voor adviseurs</h1>
       <p>Alle geplande opleidingen, trainingen, webinars en masterclasses van DFO Opleidingen en de NVHP op één plek. Inschrijven gaat via de aanbieder.</p></div>
       <div class="btns"><a class="btn btn-o" href="#/item/opleidingsagenda">Over deze agenda</a></div></div>`);
-  const A = OPL_AGENDA, gebieden = [...new Set(A.dfo.cursussen.map(c=>c.g).filter(Boolean))].sort();
+  const A = OPL_AGENDA, IMP = A.impact || [], gebieden = [...new Set([...A.dfo.cursussen, ...IMP].map(c=>c.g).filter(Boolean))].sort();
   app.innerHTML = `<div class="wrap"><div class="panel cut mcl-filter" role="search" aria-label="Filter de opleidingsagenda">
       <label>Zoek op onderwerp<input class="i" id="oag-q" type="search" placeholder="Bijv. Wwft, AI, schade, senioren" value="${esc(params.get("q")||"")}"></label>
-      <label>Aanbieder<select class="i" id="oag-a"><option value="">Alle aanbieders</option><option>DFO</option><option>NVHP</option></select></label>
+      <label>Aanbieder<select class="i" id="oag-a"><option value="">Alle aanbieders</option><option>DFO</option><option>NVHP</option><option>Impact</option></select></label>
       <label>Werkgebied<select class="i" id="oag-g"><option value="">Alle werkgebieden</option>${gebieden.map(g=>`<option>${esc(g)}</option>`).join("")}</select></label>
       <label class="mcl-chk"><input type="checkbox" id="oag-vrij"> Alleen met vrije plekken</label></div>
     <h2 class="mcl-maand" style="font-size:1.4rem">Geplande data</h2><div id="oag-lijst" aria-live="polite"><p class="hint">Agenda laden…</p></div>
-    <h2 class="mcl-maand" style="font-size:1.4rem">Alle opleidingen van DFO</h2><p class="hint">Ook opleidingen zonder vaste datum, webinars en incompany. Prijzen zoals DFO ze vermeldt.</p><div id="oag-dfo"></div>
-    <h2 class="mcl-maand" style="font-size:1.4rem">Impact</h2>
-    <div class="panel cut"><p>Impact biedt opleidingen, trainingen en PE voor financieel adviseurs. Hun agenda kunnen we nog niet automatisch tonen. Bekijk het actuele aanbod, de data en de prijzen direct op <a href="https://www.impact.nu/opleidingen" target="_blank" rel="noopener">impact.nu/opleidingen ↗</a>.</p></div>
-    <div class="note"><strong>Let op:</strong> data, plekken en prijzen veranderen. DFO-gegevens: stand ${esc(A.stand)}. NVHP-plekken worden live geladen. De actuele stand, PE-punten en voorwaarden staan bij de aanbieder; inschrijven doe je zelf bij de aanbieder. Tarief NVHP-masterclass: zie de NVHP.</div></div>`;
+    <h2 class="mcl-maand" style="font-size:1.4rem">Alle opleidingen</h2><p class="hint">Het aanbod van DFO en Impact, ook opleidingen zonder vaste datum, zelfstudie, webinars en incompany. Prijzen zoals de aanbieder ze vermeldt. Van Impact staan het klassikale aanbod en enkele zelfstudiepakketten; data, locaties en het actuele aanbod vind je op <a href="https://www.impact.nu/opleidingen" target="_blank" rel="noopener">impact.nu/opleidingen ↗</a>.</p><div id="oag-dfo"></div>
+    <div class="note"><strong>Let op:</strong> data, plekken en prijzen veranderen. DFO-gegevens: stand ${esc(A.stand)}. NVHP-plekken worden live geladen. De actuele stand, PE-punten en voorwaarden staan bij de aanbieder; inschrijven doe je zelf bij de aanbieder. Tarief NVHP-masterclass: zie de NVHP. Impact-aanbod: stand ${esc(A.stand)}.</div></div>`;
   if (!document.getElementById("oag-css")) { const st=document.createElement("style"); st.id="oag-css"; st.textContent=`
     .mcl-filter{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
     .mcl-filter label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.85rem;flex:1 1 200px}
@@ -1084,6 +1082,21 @@ function viewOpleidingsagenda(params){
     .mcl-rij .mcb-txt{flex:1;min-width:0}.mcl-rij .mcb-t{white-space:normal}
     .oag-aanb{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--k);color:#fff;padding:2px 7px;margin-right:6px}
     .oag-prijs{font-weight:700;white-space:nowrap;font-size:.9rem}
+    .oag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:8px}
+    .oag-k{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-2);box-shadow:0 2px 10px rgba(0,16,35,.06);transition:box-shadow .15s,transform .15s}
+    .oag-k:hover{box-shadow:0 8px 24px rgba(0,16,35,.12);transform:translateY(-2px)}
+    .oag-kop{position:relative;background:var(--ink);color:#fff;padding:18px 20px 20px;min-height:132px;display:flex;flex-direction:column;gap:8px}
+    .oag-kop.a-DFO{background:linear-gradient(135deg,#001023,#1d3557)}.oag-kop.a-NVHP{background:linear-gradient(135deg,#0b2a4a,#155e75)}.oag-kop.a-Impact{background:linear-gradient(135deg,#2b0a1e,#6b1239)}
+    .oag-kick{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--y);padding-right:64px}
+    .oag-kt{font-size:1.12rem;font-weight:800;line-height:1.25;margin:0;color:#fff}
+    .oag-pill{position:absolute;top:14px;right:14px;background:var(--y);color:#000;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px}
+    .oag-dat{display:inline-flex;align-items:baseline;gap:6px;font-weight:800;color:#fff}.oag-dat b{font-size:1.6rem;line-height:1}
+    .oag-body{padding:14px 20px;flex:1;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#3d4a5a}
+    .oag-voet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px 18px}
+    .oag-voet .oag-prijs{font-size:1.05rem;color:var(--ink)}
+    .oag-btn{background:var(--y);color:#000;font-weight:800;padding:10px 16px;text-decoration:none;white-space:nowrap}.oag-btn:hover{background:#000;color:#fff}
+    .oag-btn.vol{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+    .oag-plek{font-weight:700;font-size:.8rem}.oag-plek.bijna{color:#a4370a}.oag-plek.vol{color:#5c6b7c}
     .oag-tab{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}.oag-tab th,.oag-tab td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}.oag-tab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
     @media (max-width:760px){.mcl-rij{flex-wrap:wrap;gap:8px 12px}.mcl-rij .mcb-txt{flex-basis:calc(100% - 54px)}.oag-tab thead{display:none}.oag-tab tr{display:block;border-bottom:1px solid var(--line-2);padding:8px 0}.oag-tab td{display:block;border:0;padding:2px 12px}}`; document.head.appendChild(st); }
   laadMcBanner.css && laadMcBanner.css();
@@ -1096,17 +1109,22 @@ function viewOpleidingsagenda(params){
     const nvhp = (window.FR_MC||[]).map(m => ({ t:m.t, d:m.d, l:m.l, p:m.p, u:m.u, a:"NVHP", g:"Hypotheken", tijd:`${m.b}–${m.e}`, prijs:"" }));
     const alle = [...dfo, ...nvhp].filter(x => new Date(x.d+"T00:00:00") >= nu).sort((a,b) => (a.d+a.t).localeCompare(b.d+b.t));
     const lijst = alle.filter(x => (!q || x.t.toLowerCase().includes(q)) && (!aan || x.a === aan) && (!g || x.g === g || (x.a==="NVHP" && /hypothe/i.test(g))) && (!vrij || x.p > 0));
-    let html = "", vorige = "";
+    const kaart = o => `<article class="oag-k"><div class="oag-kop a-${o.a}"><span class="oag-pill">${o.a}</span>${o.dat?`<span class="oag-dat">${o.dat}</span>`:""}<span class="oag-kick">${esc(o.kick||"")}</span><h4 class="oag-kt">${esc(o.t)}</h4></div>
+      <div class="oag-body">${o.meta.filter(Boolean).map(m=>`<span>${m}</span>`).join("")}</div>
+      <div class="oag-voet"><span class="oag-prijs">${esc(o.prijs||"op aanvraag")}</span><a class="oag-btn${o.vol?" vol":""}" href="${esc(o.u)}" target="_blank" rel="noopener" aria-label="${o.knop}: ${esc(o.t)} (${o.a})">${o.knop}</a></div></article>`;
+    let html = "", vorige = "", groep = [];
+    const sluit = () => { if (groep.length) { html += `<div class="oag-grid">${groep.join("")}</div>`; groep = []; } };
     lijst.forEach(x => { const d = new Date(x.d+"T00:00:00"), k = MAAND[d.getMonth()] + " " + d.getFullYear();
-      if (k !== vorige) { html += `<h3 class="mcl-maand">${k.charAt(0).toUpperCase()+k.slice(1)}</h3>`; vorige = k; }
+      if (k !== vorige) { sluit(); html += `<h3 class="mcl-maand">${k.charAt(0).toUpperCase()+k.slice(1)}</h3>`; vorige = k; }
       const url = x.u || (x.a==="DFO" ? "https://www.dfo-opleidingen.nl/alle-cursus-evenementen/overzicht" : "https://mc.hypothecairplanner.nl/");
-      html += `<div class="mcl-rij"><span class="mcb-dat"><b>${d.getDate()}</b>${MND[d.getMonth()]}</span>
-        <span class="mcb-txt"><a class="mcb-t" href="${esc(url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="mcb-m"><span class="oag-aanb">${x.a}</span>${DAG[d.getDay()]}${x.tijd?" "+esc(x.tijd):""} · ${esc(x.l||"")}${x.g&&x.a==="DFO"?" · "+esc(x.g):""}</span></span>
-        ${x.prijs?`<span class="oag-prijs">${esc(x.prijs)}</span>`:""}<span class="mcb-p${x.p<=0?" vol":x.p<=3?" bijna":""}">${plek(x.p)}</span>
-        <a class="mcb-btn" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${x.p>0?"Inschrijven":"Bekijk"}: ${esc(x.t)} (${esc(x.a)})"${x.p>0?"":` style="background:#fff;color:var(--ink);border:1px solid var(--line-2)"`}>${x.p>0?"Inschrijven":"Bekijk"}</a></div>`; });
+      groep.push(kaart({ a:x.a, t:x.t, u:url, prijs:x.prijs || (x.a==="NVHP" ? "Zie NVHP" : ""), vol:x.p<=0, knop:x.p>0?"Inschrijven":"Bekijk",
+        dat:`<b>${d.getDate()}</b>${MAAND[d.getMonth()]}`, kick:x.a==="NVHP"?"Masterclass":(x.g||"Opleiding"),
+        meta:[`<span aria-hidden="true">📅</span> ${DAG[d.getDay()]}${x.tijd?" "+esc(x.tijd):""}`, x.l?`<span aria-hidden="true">📍</span> ${esc(x.l)}`:"", `<span class="oag-plek${x.p<=0?" vol":x.p<=3?" bijna":""}">${plek(x.p)}</span>`] })); });
+    sluit();
     $("#oag-lijst").innerHTML = lijst.length ? `<p class="hint">${lijst.length} van ${alle.length} geplande data${window.FR_MC?"":" (NVHP-data laden nog of zijn niet beschikbaar)"}</p>${html}` : `<div class="panel cut"><p>Geen geplande data gevonden met deze filters.</p></div>`;
-    const c = A.dfo.cursussen.filter(x => (!q || x.t.toLowerCase().includes(q)) && (!g || x.g === g) && aan !== "NVHP");
-    $("#oag-dfo").innerHTML = aan === "NVHP" ? `<p class="hint">Filter staat op NVHP.</p>` : c.length ? `<table class="oag-tab"><caption class="sr">Alle opleidingen van DFO</caption><thead><tr><th scope="col">Opleiding</th><th scope="col">Soort</th><th scope="col">Werkgebied</th><th scope="col">Prijs</th></tr></thead><tbody>${c.map(x=>`<tr><td><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></td><td>${esc(x.type||"")}</td><td>${esc(x.g||"")}</td><td class="oag-prijs">${esc(x.prijs||"op aanvraag")}</td></tr>`).join("")}</tbody></table>` : `<p class="hint">Geen DFO-opleidingen met deze filters.</p>`;
+    const c = [...A.dfo.cursussen.map(x => ({ ...x, a:"DFO" })), ...IMP.map(x => ({ ...x, a:"Impact" }))].filter(x => (!q || x.t.toLowerCase().includes(q)) && (!g || x.g === g) && (!aan || x.a === aan));
+    $("#oag-dfo").innerHTML = aan === "NVHP" ? `<p class="hint">De NVHP-masterclasses staan hierboven bij de geplande data.</p>` : c.length ? `<p class="hint">${c.length} opleidingen</p><div class="oag-grid">${c.map(x => kaart({ a:x.a, t:x.t, u:x.u, prijs:x.prijs, knop:"Meer info", kick:x.k || x.g || "Opleiding",
+      meta:[x.vorm||x.type?`<span aria-hidden="true">🎓</span> ${esc([x.vorm||x.type, x.duur].filter(Boolean).join(" | "))}`:"", x.g&&x.k?`<span aria-hidden="true">🏷️</span> ${esc(x.g)}`:"", x.pe?`<span aria-hidden="true">⭐</span> ${esc(x.pe)}`:""] })).join("")}</div>` : `<p class="hint">Geen opleidingen met deze filters.</p>`;
   };
   $("#oag-a").value = ["DFO","NVHP"].includes(params.get("a")) ? params.get("a") : "";
   ["oag-q","oag-a","oag-g","oag-vrij"].forEach(id => document.getElementById(id).addEventListener("input", teken));
