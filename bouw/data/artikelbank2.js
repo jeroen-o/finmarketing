@@ -847,5 +847,151 @@ Laat brandende kaarsen nooit alleen en zet een kerstboom niet vlak bij een kache
 
 ## Laat het nalopen
 Een adviseur kijkt met u mee of de verzekerde bedragen nog kloppen.`,
-    post:"Nieuwe telefoon, laptop of sieraden voor de feestdagen? Kijk in uw inboedelpolis welke maximumbedragen gelden en of schade buitenshuis gedekt is. Bewaar uw bonnen." } }
+    post:"Nieuwe telefoon, laptop of sieraden voor de feestdagen? Kijk in uw inboedelpolis welke maximumbedragen gelden en of schade buitenshuis gedekt is. Bewaar uw bonnen." } },
+{ id:"vuurwerkschade", thema:"Verzekeren",
+  je:{ t:"Vuurwerkschade: wie betaalt wat?",
+    intro:"Rond de jaarwisseling ontstaat er elk jaar schade door vuurwerk: aan auto's, ramen, brievenbussen en soms aan mensen. Wie betaalt die schade, en hoe voorkom je het?",
+    body:`## Voorkomen
+- Zet je auto zo mogelijk in een garage of op een rustige plek.
+- Sluit de brievenbus af of plak hem dicht, en haal brandbare spullen weg bij je voordeur.
+- Kijk welke regels je gemeente heeft voor vuurwerk, en houd je daaraan.
+
+## Schade aan je auto
+Schade door vuurwerk aan je eigen auto valt meestal alleen onder een (beperkt) cascoverzekering. Met alleen een WA-verzekering betaal je die schade vaak zelf, tenzij je de veroorzaker kunt aanspreken.
+
+## Schade aan je huis
+Schade aan je woning, zoals een kapot raam of brandschade, valt meestal onder je opstal- of inboedelverzekering. Kijk in je polis wat er geldt.
+
+## Schade door je kind
+Veroorzaakt je kind schade met vuurwerk, dan kunnen ouders aansprakelijk zijn. Of je aansprakelijkheidsverzekering dat dekt, hangt af van de voorwaarden. Opzettelijke schade is vaak uitgesloten.
+
+## Na schade
+Maak foto's, noteer wat er gebeurd is, zoek getuigen en meld het zo snel mogelijk.`,
+    post:"Vuurwerkschade aan je auto valt meestal alleen onder casco. Zet je auto zo mogelijk binnen, plak de brievenbus dicht en meld schade snel met foto's." },
+  u:{ t:"Vuurwerkschade: wie betaalt wat?",
+    intro:"Rond de jaarwisseling ontstaat er elk jaar schade door vuurwerk: aan auto's, ramen, brievenbussen en soms aan mensen. Wie betaalt die schade, en hoe voorkomt u het?",
+    body:`## Voorkomen
+- Zet uw auto zo mogelijk in een garage of op een rustige plek.
+- Sluit de brievenbus af of plak hem dicht, en haal brandbare spullen weg bij uw voordeur.
+- Kijk welke regels uw gemeente heeft voor vuurwerk, en houd u daaraan.
+
+## Schade aan uw auto
+Schade door vuurwerk aan uw eigen auto valt meestal alleen onder een (beperkt) cascoverzekering. Met alleen een WA-verzekering betaalt u die schade vaak zelf, tenzij u de veroorzaker kunt aanspreken.
+
+## Schade aan uw huis
+Schade aan uw woning, zoals een kapot raam of brandschade, valt meestal onder uw opstal- of inboedelverzekering. Kijk in uw polis wat er geldt.
+
+## Schade door uw kind
+Veroorzaakt uw kind schade met vuurwerk, dan kunnen ouders aansprakelijk zijn. Of uw aansprakelijkheidsverzekering dat dekt, hangt af van de voorwaarden. Opzettelijke schade is vaak uitgesloten.
+
+## Na schade
+Maak foto's, noteer wat er gebeurd is, zoek getuigen en meld het zo snel mogelijk.`,
+    post:"Vuurwerkschade aan uw auto valt meestal alleen onder casco. Zet uw auto zo mogelijk binnen, plak de brievenbus dicht en meld schade snel met foto's." } },
+{ id:"eindejaarsuitkering", thema:"Geld & veiligheid",
+  je:{ t:"Eindejaarsuitkering of dertiende maand: wat doe je ermee?",
+    intro:"In december krijgen veel mensen een eindejaarsuitkering of een dertiende maand. Een mooi extraatje, maar wat doe je er het slimst mee?",
+    body:`## Eerst de buffer
+Heb je nog geen buffer voor onverwachte uitgaven, zoals een kapotte wasmachine of een autoreparatie? Zet dan eerst een deel opzij.
+
+## Dure schulden aflossen
+Heb je een creditcardschuld of een doorlopend krediet met een hoge rente? Dan levert aflossen vaak meer op dan sparen.
+
+## Extra aflossen op de hypotheek
+Extra aflossen verlaagt je schuld en je maandlasten of looptijd. Let op de boetevrije ruimte, je renteaftrek en het geld dat je achter de hand wilt houden. Reken het eerst door.
+
+## Opzij voor later
+Een deel apart zetten voor je pensioen of voor de studie van je kinderen kan ook verstandig zijn.
+
+## En natuurlijk: genieten
+Houd ook iets over voor iets leuks. Een plan dat je volhoudt, werkt beter dan een te strak plan.`,
+    post:"Eindejaarsuitkering binnen? Vul eerst je buffer aan, los dure schulden af en reken door of extra aflossen op je hypotheek loont. En houd iets over om van te genieten." },
+  u:{ t:"Eindejaarsuitkering of dertiende maand: wat doet u ermee?",
+    intro:"In december krijgen veel mensen een eindejaarsuitkering of een dertiende maand. Een mooi extraatje, maar wat doet u er het slimst mee?",
+    body:`## Eerst de buffer
+Heb u nog geen buffer voor onverwachte uitgaven, zoals een kapotte wasmachine of een autoreparatie? Zet dan eerst een deel opzij.
+
+## Dure schulden aflossen
+Heb u een creditcardschuld of een doorlopend krediet met een hoge rente? Dan levert aflossen vaak meer op dan sparen.
+
+## Extra aflossen op de hypotheek
+Extra aflossen verlaagt uw schuld en uw maandlasten of looptijd. Let op de boetevrije ruimte, uw renteaftrek en het geld dat u achter de hand wilt houden. Reken het eerst door.
+
+## Opzij voor later
+Een deel apart zetten voor uw pensioen of voor de studie van uw kinderen kan ook verstandig zijn.
+
+## En natuurlijk: genieten
+Houd ook iets over voor iets leuks. Een plan dat u volhoudt, werkt beter dan een te strak plan.`,
+    post:"Eindejaarsuitkering binnen? Vul eerst uw buffer aan, los dure schulden af en reken door of extra aflossen op uw hypotheek loont. En houd iets over om van te genieten." } },
+{ id:"per-1-januari", thema:"Advies",
+  je:{ t:"Per 1 januari: wat verandert er voor jou?",
+    intro:"Elk jaar veranderen er per 1 januari regels en bedragen. Sommige veranderingen merk je direct in je portemonnee, andere pas later. Waar let je op?",
+    body:`## Wat verandert er vaak?
+- **Belastingen:** tarieven, schijven en heffingskortingen.
+- **Zorg:** de premie van je zorgverzekering en het eigen risico.
+- **Toeslagen:** de inkomensgrenzen en bedragen.
+- **Wonen:** de regels voor hypotheekrenteaftrek en het eigenwoningforfait.
+- **Werk en inkomen:** het minimumloon en de AOW-bedragen.
+
+## Wat kun je doen?
+- Bekijk het overzicht van de Rijksoverheid met de veranderingen per 1 januari.
+- Geef wijzigingen in je inkomen of gezin op tijd door aan Dienst Toeslagen.
+- Controleer je voorlopige aanslag voor het nieuwe jaar.
+
+## Laat het doorrekenen
+Een adviseur rekent uit wat de veranderingen voor jou betekenen, bijvoorbeeld voor je hypotheek of je pensioen.`,
+    post:"Per 1 januari veranderen belastingen, zorgpremies, toeslagen en regels rond wonen. Check het overzicht van de Rijksoverheid en geef wijzigingen op tijd door aan Dienst Toeslagen." },
+  u:{ t:"Per 1 januari: wat verandert er voor u?",
+    intro:"Elk jaar veranderen er per 1 januari regels en bedragen. Sommige veranderingen merkt u direct in uw portemonnee, andere pas later. Waar let u op?",
+    body:`## Wat verandert er vaak?
+- **Belastingen:** tarieven, schijven en heffingskortingen.
+- **Zorg:** de premie van uw zorgverzekering en het eigen risico.
+- **Toeslagen:** de inkomensgrenzen en bedragen.
+- **Wonen:** de regels voor hypotheekrenteaftrek en het eigenwoningforfait.
+- **Werk en inkomen:** het minimumloon en de AOW-bedragen.
+
+## Wat kunt u doen?
+- Bekijk het overzicht van de Rijksoverheid met de veranderingen per 1 januari.
+- Geef wijzigingen in uw inkomen of gezin op tijd door aan Dienst Toeslagen.
+- Controleer uw voorlopige aanslag voor het nieuwe jaar.
+
+## Laat het doorrekenen
+Een adviseur rekent uit wat de veranderingen voor u betekenen, bijvoorbeeld voor uw hypotheek of uw pensioen.`,
+    post:"Per 1 januari veranderen belastingen, zorgpremies, toeslagen en regels rond wonen. Check het overzicht van de Rijksoverheid en geef wijzigingen op tijd door aan Dienst Toeslagen." } },
+{ id:"voornemens-geld", thema:"Advies",
+  je:{ t:"Goede voornemens voor je geldzaken: zo houd je ze vol",
+    intro:"Meer sparen, minder uitgeven, eindelijk orde in de administratie: veel goede voornemens gaan over geld. Met een paar eenvoudige stappen houd je ze ook echt vol.",
+    body:`## Maak het klein en concreet
+Spreek niet af dat je meer gaat sparen, maar hoeveel en wanneer. Bijvoorbeeld een vast bedrag op de dag dat je salaris binnenkomt.
+
+## Automatiseer
+Zet een automatische overboeking naar je spaarrekening. Wat je niet ziet, geeft je ook niet uit.
+
+## Overzicht
+- Zet je vaste lasten en abonnementen op een rij en zeg op wat je niet gebruikt.
+- Bewaar belangrijke papieren op één plek, zoals polissen, hypotheekstukken en pensioenoverzichten.
+
+## Eén keer per jaar
+Plan een vast moment om je verzekeringen, hypotheek en pensioen door te lopen. Past alles nog bij je situatie?
+
+## Hulp nodig?
+Een adviseur helpt je met een financieel overzicht en kijkt mee waar het slimmer kan.`,
+    post:"Goede voornemens voor je geldzaken? Maak ze klein en concreet, automatiseer je spaargeld en plan één vast moment per jaar om je verzekeringen en hypotheek door te lopen." },
+  u:{ t:"Goede voornemens voor uw geldzaken: zo houdt u ze vol",
+    intro:"Meer sparen, minder uitgeven, eindelijk orde in de administratie: veel goede voornemens gaan over geld. Met een paar eenvoudige stappen houdt u ze ook echt vol.",
+    body:`## Maak het klein en concreet
+Spreek niet af dat u meer gaat sparen, maar hoeveel en wanneer. Bijvoorbeeld een vast bedrag op de dag dat uw salaris binnenkomt.
+
+## Automatiseer
+Zet een automatische overboeking naar uw spaarrekening. Wat u niet ziet, geeft u ook niet uit.
+
+## Overzicht
+- Zet uw vaste lasten en abonnementen op een rij en zeg op wat u niet gebruikt.
+- Bewaar belangrijke papieren op één plek, zoals polissen, hypotheekstukken en pensioenoverzichten.
+
+## Eén keer per jaar
+Plan een vast moment om uw verzekeringen, hypotheek en pensioen door te lopen. Past alles nog bij uw situatie?
+
+## Hulp nodig?
+Een adviseur helpt u met een financieel overzicht en kijkt mee waar het slimmer kan.`,
+    post:"Goede voornemens voor uw geldzaken? Maak ze klein en concreet, automatiseer uw spaargeld en plan één vast moment per jaar om uw verzekeringen en hypotheek door te lopen." } }
 ].forEach(a => { ARTIKELEN.push({ id:a.id, thema:a.thema, ...a.je }); ARTIKELEN_U[a.id] = a.u; });
