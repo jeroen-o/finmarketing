@@ -21,7 +21,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
     SEL: SEL.map(s => ({ id: s.id, tekst: s.tekst, punten: s.punten, extra: s.extra, tip: s.tip, voorbeeld: s.voorbeeld, compliance: s.compliance })),
     CHECKS: Object.fromEntries(Object.entries(CHECKS).map(([k, c]) => [k, { h1: c.h1, intro: c.intro, secties: c.secties.map(s => ({ titel: s.titel, items: s.items.map(i => i.q) })) }])),
     FORMS: FORMS.map(f => ({ id: f.id, titel: f.titel, intro: f.intro, stappen: f.stappen.map(s => ({ titel: s.titel, vragen: s.vragen.map(q => q.v) })) })),
-    NB: { title: NB.title, intro: NB.intro, sections: NB.sections }, TOEG, REKENTOOLS: typeof REKENTOOLS !== "undefined" ? REKENTOOLS : [], LOGO: getComputedStyle(document.querySelector(".logo")).backgroundImage
+    NB: { title: NB.title, intro: NB.intro, sections: NB.sections }, TOEG, INNOLAB, REKENTOOLS: typeof REKENTOOLS !== "undefined" ? REKENTOOLS : [], LOGO: getComputedStyle(document.querySelector(".logo")).backgroundImage
   }));
   const kbSlug = a => a.u.replace(/\/+$/, "").split("/").pop();
 
@@ -95,7 +95,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
 <section class="hero" aria-label="Paginakop"><div class="w"><div class="crumb"><a href="/">Home</a>${crumbs.map(c => ` / <a href="${esc(c.item.replace(SITE, "/"))}">${esc(c.name)}</a>`).join("")}</div>${deel(url, h1)}${badges}<h1>${esc(h1)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}${cta ? `<a class="cta" href="${esc(cta.href)}">${esc(cta.label)} →</a>` : ""}</div></section>
 <main class="w" id="inhoud" tabindex="-1">${body}</main>
 <footer><div class="w"><p><img src="/assets/blinqx-vh-wit.png" width="900" height="155" alt="Blinqx Verzekering &amp; Hypotheek" style="display:block;width:200px;height:auto;margin-bottom:12px"></p><p><b>Marketingbieb.nl</b> is een activiteit van Blinqx Verzekering &amp; Hypotheek, Hullenbergweg 109, 1101 CL Amsterdam. Vragen of wensen: <a href="mailto:jeroen.oversteegen@blinqx.tech">Jeroen Oversteegen</a>.</p>
-<p><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p><p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · <a href="/toegankelijkheid/">Toegankelijkheid</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
+<p><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p><p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · <a href="/toegankelijkheid/">Toegankelijkheid</a> · <a href="/innovationlab/">InnovationLab</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
   };
   const lijst = (titel, a) => a && a.length ? `<div class="card"><h2>${esc(titel)}</h2><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }, { loc: SITE + "tools/dossier-vertalen/", pri: "0.6" }];
@@ -175,6 +175,15 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
       body: `<div class="card">${T.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${link(t)}</p>`).join("")}${s.ul ? `<ul>${s.ul.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${s.p2 ? `<p>${esc(s.p2)}</p>` : ""}`).join("")}<p class="note">Deze verklaring is opgesteld op ${T.datum} en voor het laatst bijgewerkt op ${T.datum}.</p></div>`,
       jsonld: [{ "@type": "WebPage", "@id": url, url, name: "Toegankelijkheidsverklaring Marketingbieb.nl", inLanguage: "nl-NL", isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": SITE + "#blinqx" } }] }));
     sitemap.push({ loc: url, pri: "0.3" }); }
+
+  /* ---------- InnovationLab ---------- */
+  { const L = D.INNOLAB, url = SITE + "innovationlab/";
+    const link = t => esc(t).replace("algemene disclaimer van Marketingbieb.nl", '<a href="/#/disclaimer">algemene disclaimer van Marketingbieb.nl</a>').replace("Vraag of wens indienen", '<a href="/#/vraag">Vraag of wens indienen</a>');
+    schrijf("innovationlab/index.html", pagina({ rel: "innovationlab/index.html", titel: "InnovationLab van Blinqx Verzekering & Hypotheek | Marketingbieb.nl", desc: "In het InnovationLab van Blinqx Verzekering & Hypotheek testen we nieuwe tools en ideeën voor financieel adviseurs, in een testomgeving en zonder garanties.", h1: "InnovationLab: hier testen we nieuwe ideeën", lead: L.intro,
+      crumbs: [{ name: "InnovationLab", item: url }], cta: { href: "/#/vraag", label: "Denk mee: deel je idee" },
+      body: `<div class="card"><img src="/assets/innovationlab/logo.svg" alt="${esc(L.naam)}" width="390" height="150" style="display:block;width:min(360px,100%);height:auto;margin:0 0 8px"></div><div class="card">${L.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${link(t)}</p>`).join("")}${s.ul ? `<ul>${s.ul.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("")}<p class="note">Bijgewerkt op ${L.datum}.</p></div>`,
+      jsonld: [{ "@type": "WebPage", "@id": url, url, name: L.naam, description: L.intro, inLanguage: "nl-NL", isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": SITE + "#blinqx" } }] }));
+    sitemap.push({ loc: url, pri: "0.4" }); }
 
   /* ---------- gidsen: pijlerpagina's voor SEO en GEO (inhoud in bouw/gidsen.js) ---------- */
   const GIDSEN = require("./gidsen.js");

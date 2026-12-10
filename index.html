@@ -83,6 +83,7 @@
   @media (max-width:760px){ .so-grid{grid-template-columns:1fr} .so-dlg{padding:0} .so-box{min-height:100%;padding:16px} .hs-pv2{grid-template-columns:1fr!important} }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   :focus-visible{outline:3px solid var(--k);outline-offset:2px}
+  .badge.lab{background:#000;color:var(--y);text-decoration:none}
   footer.site :focus-visible,.btn-k:focus-visible{outline-color:var(--y)}
   h1[tabindex="-1"]:focus{outline:none}
   input.i:focus-within{outline:2px solid var(--k);outline-offset:0}
@@ -643,7 +644,7 @@
       <p style="margin:0">Jij blijft als adviseur zelf verantwoordelijk voor de juistheid, actualiteit en passendheid van alles wat je richting klanten communiceert, en voor naleving van Wft, AFM-regels (wervende communicatie, zorgplicht) en AVG. Materialen zijn algemene informatie, geen (financieel) advies. Laat teksten toetsen door je compliance officer. <a href="#/disclaimer">Volledige disclaimer →</a></p>
     </div>
     <p class="fgidsen" style="margin:0 0 12px;font-size:.88rem"><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p>
-    <div class="fbottom"><span>© 2026 Blinqx Verzekering &amp; Hypotheek</span><span>Een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>Tarieven premium-onderdelen: op aanvraag, tenzij anders vermeld</span><span>Laatst bijgewerkt: 26 november 2026</span><a href="#/disclaimer">Disclaimer</a><a href="#/toegankelijkheid">Toegankelijkheid</a></div>
+    <div class="fbottom"><span>© 2026 Blinqx Verzekering &amp; Hypotheek</span><span>Een activiteit van Blinqx Verzekering &amp; Hypotheek</span><span>Tarieven premium-onderdelen: op aanvraag, tenzij anders vermeld</span><span>Laatst bijgewerkt: 26 november 2026</span><a href="#/disclaimer">Disclaimer</a><a href="#/toegankelijkheid">Toegankelijkheid</a><a href="#/innovationlab">InnovationLab</a></div>
   </div>
 </footer>
 
@@ -8363,7 +8364,7 @@ function viewHome(params){
     $("#zoek-hulp").innerHTML = DEELS && list.length ? `<p class="zoek-hulp">Geen resultaten met álle woorden. Dit zijn de beste treffers met een deel ervan.</p>` : corr.length && list.length ? `<p class="zoek-hulp">Bedoelde je <button type="button" class="linkbtn" data-zoek="${esc(bedoeld)}">“${esc(bedoeld)}”</button>? Hieronder staan de resultaten daarvoor.</p>` : "";
     grid.innerHTML = list.length ? list.map(({i})=>`
       <article class="card cut">
-        <div class="meta">${badge(i.model)}<span class="badge cat">${esc(catOf(i.cat).title)}</span></div>
+        <div class="meta">${badge(i.model)}<span class="badge cat">${esc(catOf(i.cat).title)}</span>${i.lab?'<span class="badge lab">InnovationLab</span>':""}</div>
         <h3><a href="#/item/${i.id}">${highlight(i.title,T)}</a></h3>
         <p>${highlight(i.summary,T)}</p>
         <div class="foot"><span>${esc(i.by)}</span><span class="go">${i.kind==="nieuwsbrief"?"Personaliseren & downloaden":i.kind==="checklist"?"Afvinken":"Bekijken"} →</span></div>
@@ -11153,6 +11154,45 @@ function viewToegankelijkheid(){
     ${TOEG.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p||[]).map(t=>`<p>${esc(t).replace("jeroen.oversteegen@blinqx.tech",'<a href="mailto:jeroen.oversteegen@blinqx.tech">jeroen.oversteegen@blinqx.tech</a>').replace("020 - 758 21 11",'<a href="tel:+31207582111">020 - 758 21 11</a>').replace("Toegankelijkheidsverklaring voor het advieskantoor",'<a href="/toegankelijkheidsverklaring-advieskantoor/">Toegankelijkheidsverklaring voor het advieskantoor</a>')}</p>`).join("")}${s.ul?`<ul>${s.ul.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${s.p2?`<p>${esc(s.p2)}</p>`:""}`).join("")}
     <p class="hint">Deze verklaring is opgesteld op ${TOEG.datum} en voor het laatst bijgewerkt op ${TOEG.datum}.</p></div></div>`;
 }
+/* ---------- InnovationLab (ook gebruikt door seo.js voor /innovationlab/) ---------- */
+const INNOLAB = {
+  naam: "Blinqx Verzekering & Hypotheek InnovationLab",
+  datum: "10 december 2026",
+  intro: "In het InnovationLab van Blinqx Verzekering & Hypotheek proberen we nieuwe ideeën uit: tools, rekenhulpen, koppelingen en toepassingen met AI voor financieel adviseurs. We bouwen snel, testen in de praktijk en leren van jouw ervaringen. Dat betekent ook: alles in het InnovationLab staat in een testomgeving.",
+  secties: [
+    { h: "Wat doen we in het InnovationLab?", p: ["We maken en testen dingen waarvan we willen weten of ze adviseurs écht helpen, voordat we besluiten of en hoe we ze verder ontwikkelen."],
+      ul: ["Prototypes en bètaversies van tools en rekenhulpen.",
+           "Nieuwe toepassingen van AI, zoals vertalen en teksten opstellen.",
+           "Experimenten met content, campagnes en vindbaarheid.",
+           "Ideeën die we samen met adviseurs verder uitwerken."] },
+    { h: "Je werkt in een testomgeving", p: ["Onderdelen van het InnovationLab zijn experimenteel en nog in ontwikkeling. Wie ze gebruikt, weet dat en accepteert dat:"],
+      ul: ["Onderdelen kunnen fouten bevatten, onvolledig zijn of anders werken dan je verwacht.",
+           "Onderdelen kunnen zonder aankondiging veranderen, tijdelijk niet beschikbaar zijn of helemaal verdwijnen.",
+           "Er is geen vaste beschikbaarheid, ondersteuning of reactietermijn.",
+           "Uitkomsten zijn een indicatie en geen advies.",
+           "Bij een onderdeel dat bij het InnovationLab hoort, staat het label InnovationLab."] },
+    { h: "Geen garanties", p: ["Alles in het InnovationLab wordt kosteloos en zoals het is (“as is”) ter beschikking gesteld. Blinqx Verzekering & Hypotheek geeft geen garantie op juistheid, volledigheid, actualiteit, beschikbaarheid of geschiktheid voor een bepaald doel, en is niet aansprakelijk voor schade die ontstaat door het gebruik. Gebruik is volledig voor eigen rekening en risico. Daarnaast geldt de algemene disclaimer van Marketingbieb.nl."] },
+    { h: "Jouw verantwoordelijkheid als adviseur", ul: [
+      "Controleer elke uitkomst zelf voordat je die gebruikt.",
+      "Gebruik een onderdeel uit het InnovationLab nooit als enige basis voor een advies aan een klant.",
+      "Je blijft zelf verantwoordelijk voor alles wat je richting klanten communiceert en voor naleving van de Wft, de regels van de AFM en de AVG.",
+      "Laat teksten en materialen toetsen door je compliance officer voordat je ze gebruikt."] },
+    { h: "Persoonsgegevens", p: ["Gebruik in een testomgeving bij voorkeur geen echte klantgegevens, maar testgegevens of geanonimiseerde gegevens. Lees per onderdeel hoe er met gegevens wordt omgegaan. Twijfel je, gebruik het onderdeel dan niet met persoonsgegevens."] },
+    { h: "Denk mee", p: ["Je ervaringen helpen ons om te bepalen wat we verder ontwikkelen en wat we stoppen. Werkt iets niet, mis je iets of heb je een idee? Laat het ons weten via het formulier Vraag of wens indienen."] }
+  ]
+};
+function viewInnovationLab(){
+  setNav("innovationlab");
+  smallHero([`<b>InnovationLab</b>`], `<div class="detail-head"><div><img src="assets/innovationlab/logo.svg" alt="Blinqx Verzekering &amp; Hypotheek InnovationLab" width="390" height="150" style="display:block;width:min(360px,100%);height:auto;background:#fff;padding:10px 12px;margin:0 0 14px"><h1>InnovationLab: hier testen we nieuwe ideeën</h1><p>${esc(INNOLAB.intro)}</p></div></div>`);
+  app.innerHTML = `<div class="wrap"><div class="panel cut" style="max-width:860px">
+    ${INNOLAB.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p||[]).map(t=>`<p>${esc(t).replace("algemene disclaimer van Marketingbieb.nl",'<a href="#/disclaimer">algemene disclaimer van Marketingbieb.nl</a>').replace("Vraag of wens indienen",'<a href="#/vraag">Vraag of wens indienen</a>')}</p>`).join("")}${s.ul?`<ul>${s.ul.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}`).join("")}
+    <p class="hint">Bijgewerkt op ${INNOLAB.datum}.</p></div></div>`;
+}
+/* label bij items die tot het InnovationLab horen (zet lab:true bij het item) */
+function labLabel(item){
+  if (!item || !item.lab) return; const h = document.querySelector("#hero h1"); if (!h || document.querySelector("#hero .badge.lab")) return;
+  h.insertAdjacentHTML("beforebegin", `<a class="badge lab" href="#/innovationlab" title="Dit onderdeel staat in een testomgeving. Lees wat dat betekent.">InnovationLab · testomgeving</a> `);
+}
 function viewDisclaimer(){
   setNav("disclaimer");
   smallHero([`<b>Disclaimer</b>`], `<div class="detail-head"><div><h1>Disclaimer: gebruik voor eigen rekening en risico</h1><p>Lees dit voordat je materialen, tools of teksten uit deze bibliotheek gebruikt.</p></div></div>`);
@@ -11241,7 +11281,7 @@ function route(){
     const item=ITEMS.find(i=>i.id===path.slice(6));
     if (!item){ location.hash="#/"; return; }
     ({nieuwsbrief:viewNewsletter, checklist:viewChecklist, aflossingsvrij:viewAflossingsvrij, kansen:viewKansen, signalen:viewSignalen, brieven:viewBrieven, campagne:viewCampagne, selectie:viewSelectie, vhr:viewVhr, woontoekomst:viewWoontoekomst, verzekeringscheck:viewVerzekeringscheck, check:viewCheck, ideeen:viewIdeeen, formulieren:viewFormulieren, form:viewForm, lijfrente:viewLijfrente, box3:viewBox3, insluiten:viewInsluiten, woningwaarde:viewWoningwaarde, kaarten:viewKaarten, kennisbank:viewKennisbank, kalender:viewKalender, social:viewSocial, opleiding:viewOpleiding, utm:viewUtm, academy:viewAcademy, artikelbank:viewArtikelbank}[item.kind]||viewItem)(item, params);
-    socialKnopInHero(item);
+    socialKnopInHero(item); labLabel(item);
     document.title = `${item.title} · Marketingbieb.nl`;
     window.scrollTo(0,0);
   } else if (path==="/vraag"){ viewVraag(params); document.title="Vraag & wens · Marketingbieb.nl"; window.scrollTo(0,0); }
@@ -11250,6 +11290,7 @@ function route(){
   else if (path==="/huisstijl"){ viewHuisstijl(); document.title="Jouw huisstijl · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/masterclasses"){ viewMasterclasses(params); document.title="Alle NVHP-masterclasses · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/disclaimer"){ viewDisclaimer(); document.title="Disclaimer · Marketingbieb.nl"; window.scrollTo(0,0); }
+  else if (path==="/innovationlab"){ viewInnovationLab(); document.title="InnovationLab · Marketingbieb.nl"; window.scrollTo(0,0); }
   else if (path==="/toegankelijkheid"){ viewToegankelijkheid(); document.title="Toegankelijkheidsverklaring · Marketingbieb.nl"; window.scrollTo(0,0); }
   else { viewHome(params); document.title="Marketingbieb.nl · de marketingbibliotheek voor de financieel adviseur"; if(!params.get("cat")) window.scrollTo(0,0); }
 }
