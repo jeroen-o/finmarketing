@@ -707,5 +707,145 @@ Het kabinet werkt aan een verplichte basisverzekering voor zelfstandigen. Kijk w
 
 ## Laat het doorrekenen
 Een adviseur brengt in kaart wat er gebeurt als u niet kunt werken, en welke oplossing past bij uw inkomen en uw lasten.`,
-    post:"Zelfstandig en ziek? Dan valt uw inkomen weg, maar uw lasten niet. Een AOV, een broodfonds of een buffer kan helpen. Laat uitrekenen wat bij u past." } }
+    post:"Zelfstandig en ziek? Dan valt uw inkomen weg, maar uw lasten niet. Een AOV, een broodfonds of een buffer kan helpen. Laat uitrekenen wat bij u past." } },
+{ id:"zorgverzekering-overstappen", thema:"Verzekeren",
+  je:{ t:"Zorgverzekering: vergelijk je vóór 1 januari?",
+    intro:"In november maken zorgverzekeraars hun premies voor volgend jaar bekend. Een goed moment om te kijken of je zorgverzekering nog past.",
+    body:`## Wanneer kun je overstappen?
+Je kunt je zorgverzekering elk jaar opzeggen tot en met 31 december. Sluit je een nieuwe af, dan regelt de nieuwe verzekeraar vaak de opzegging voor je.
+
+## Waar let je op?
+- **Basisverzekering:** de inhoud is wettelijk gelijk. Verschillen zitten in de premie en in de keuze van zorgverleners (natura of restitutie).
+- **Aanvullende verzekering:** kijk welke zorg je echt gebruikt, zoals fysiotherapie, tandarts of een bril.
+- **Eigen risico:** een hoger vrijwillig eigen risico verlaagt de premie, maar dan betaal je meer zelf als je zorg nodig hebt.
+- **Collectiviteit:** via je werkgever of een vereniging is soms korting mogelijk.
+
+## Nog zorg nodig dit jaar?
+Is je eigen risico al op? Dan kan het slim zijn een geplande behandeling nog dit jaar te laten doen.`,
+    post:"Zorgpremies voor volgend jaar zijn bekend. Vergelijk je basis- en aanvullende verzekering en kijk naar het eigen risico. Overstappen kan door uiterlijk 31 december op te zeggen." },
+  u:{ t:"Zorgverzekering: vergelijkt u vóór 1 januari?",
+    intro:"In november maken zorgverzekeraars hun premies voor volgend jaar bekend. Een goed moment om te kijken of uw zorgverzekering nog past.",
+    body:`## Wanneer kunt u overstappen?
+U kunt uw zorgverzekering elk jaar opzeggen tot en met 31 december. Sluit u een nieuwe af, dan regelt de nieuwe verzekeraar vaak de opzegging voor u.
+
+## Waar let u op?
+- **Basisverzekering:** de inhoud is wettelijk gelijk. Verschillen zitten in de premie en in de keuze van zorgverleners (natura of restitutie).
+- **Aanvullende verzekering:** kijk welke zorg u echt gebruikt, zoals fysiotherapie, tandarts of een bril.
+- **Eigen risico:** een hoger vrijwillig eigen risico verlaagt de premie, maar dan betaalt u meer zelf als u zorg nodig heeft.
+- **Collectiviteit:** via uw werkgever of een vereniging is soms korting mogelijk.
+
+## Nog zorg nodig dit jaar?
+Is uw eigen risico al op? Dan kan het slim zijn een geplande behandeling nog dit jaar te laten doen.`,
+    post:"Zorgpremies voor volgend jaar zijn bekend. Vergelijk uw basis- en aanvullende verzekering en kijk naar het eigen risico. Overstappen kan door uiterlijk 31 december op te zeggen." } },
+{ id:"online-shoppen-veilig", thema:"Geld & veiligheid",
+  je:{ t:"Black Friday en de feestdagen: zo shop je veilig online",
+    intro:"Rond Black Friday en de feestdagen duiken er veel nepwebshops en valse berichten op. Met een paar controles voorkom je dat je geld kwijt bent.",
+    body:`## Herken een nepwebshop
+- Een prijs die te mooi is om waar te zijn.
+- Geen of een onduidelijk adres en KvK-nummer.
+- Alleen vooraf betalen via een overboeking, zonder veilige betaalmethode.
+- Een webadres dat lijkt op een bekende winkel, met een kleine afwijking.
+
+## Veilig betalen
+Gebruik een betaalmethode met kopersbescherming waar dat kan. Klik niet op links in onverwachte berichten over pakketjes of betalingen, en log in via de app of de website van je bank zelf.
+
+## Toch opgelicht?
+Neem direct contact op met je bank, doe aangifte bij de politie en bewaar alle berichten en betaalbewijzen.
+
+## Verzekerd?
+Schade door oplichting valt meestal niet onder een inboedelverzekering. Sommige verzekeraars bieden een aparte dekking voor online aankopen of identiteitsfraude. Kijk in je polis wat er geldt.`,
+    post:"Black Friday komt eraan, en daarmee ook nepwebshops. Check adres en KvK-nummer, betaal veilig en klik niet op links in onverwachte berichten. Opgelicht? Bel direct je bank." },
+  u:{ t:"Black Friday en de feestdagen: zo shopt u veilig online",
+    intro:"Rond Black Friday en de feestdagen duiken er veel nepwebshops en valse berichten op. Met een paar controles voorkomt u dat u geld kwijt bent.",
+    body:`## Herken een nepwebshop
+- Een prijs die te mooi is om waar te zijn.
+- Geen of een onduidelijk adres en KvK-nummer.
+- Alleen vooraf betalen via een overboeking, zonder veilige betaalmethode.
+- Een webadres dat lijkt op een bekende winkel, met een kleine afwijking.
+
+## Veilig betalen
+Gebruik een betaalmethode met kopersbescherming waar dat kan. Klik niet op links in onverwachte berichten over pakketjes of betalingen, en log in via de app of de website van uw bank zelf.
+
+## Toch opgelicht?
+Neem direct contact op met uw bank, doe aangifte bij de politie en bewaar alle berichten en betaalbewijzen.
+
+## Verzekerd?
+Schade door oplichting valt meestal niet onder een inboedelverzekering. Sommige verzekeraars bieden een aparte dekking voor online aankopen of identiteitsfraude. Kijk in uw polis wat er geldt.`,
+    post:"Black Friday komt eraan, en daarmee ook nepwebshops. Check adres en KvK-nummer, betaal veilig en klik niet op links in onverwachte berichten. Opgelicht? Bel direct uw bank." } },
+{ id:"eindejaar-geldzaken", thema:"Advies",
+  je:{ t:"Vóór 31 december: vijf geldzaken om nu te regelen",
+    intro:"Het einde van het jaar komt in zicht. Sommige financiële zaken moeten vóór 31 december geregeld zijn om nog voor dit jaar mee te tellen.",
+    body:`## Lijfrente en jaarruimte
+Bouw je niet genoeg pensioen op, dan kun je misschien extra inleggen in een lijfrente en die inleg aftrekken. Wat je mag inleggen, hangt af van je jaarruimte. De inleg moet vóór het einde van het jaar betaald zijn.
+
+## Schenken
+Wil je schenken aan je kinderen of anderen? De vrijstellingen gelden per kalenderjaar. Leg een schenking vast, bijvoorbeeld in een schenkingsakte of een overboeking met omschrijving.
+
+## Box 3
+Voor box 3 is de waarde op 1 januari van belang. Wat dat voor jou betekent, hangt af van de regels die gelden en van je situatie. Laat het doorrekenen voordat je iets verandert.
+
+## Giften
+Giften aan een goed doel (ANBI) kunnen aftrekbaar zijn, binnen bepaalde grenzen. Bewaar de betaalbewijzen.
+
+## Eigen risico zorg
+Is je eigen risico al op? Plan een behandeling dan eventueel nog dit jaar.
+
+## Laat meekijken
+Een adviseur zet met je op een rij wat er voor 31 december nog geregeld moet worden.`,
+    post:"Vóór 31 december regelen: lijfrente-inleg binnen je jaarruimte, schenkingen, giften en je eigen risico. Laat doorrekenen wat je kunt doen voor box 3." },
+  u:{ t:"Vóór 31 december: vijf geldzaken om nu te regelen",
+    intro:"Het einde van het jaar komt in zicht. Sommige financiële zaken moeten vóór 31 december geregeld zijn om nog voor dit jaar mee te tellen.",
+    body:`## Lijfrente en jaarruimte
+Bouwt u niet genoeg pensioen op, dan kunt u misschien extra inleggen in een lijfrente en die inleg aftrekken. Wat u mag inleggen, hangt af van uw jaarruimte. De inleg moet vóór het einde van het jaar betaald zijn.
+
+## Schenken
+Wilt u schenken aan uw kinderen of anderen? De vrijstellingen gelden per kalenderjaar. Leg een schenking vast, bijvoorbeeld in een schenkingsakte of een overboeking met omschrijving.
+
+## Box 3
+Voor box 3 is de waarde op 1 januari van belang. Wat dat voor u betekent, hangt af van de regels die gelden en van uw situatie. Laat het doorrekenen voordat u iets verandert.
+
+## Giften
+Giften aan een goed doel (ANBI) kunnen aftrekbaar zijn, binnen bepaalde grenzen. Bewaar de betaalbewijzen.
+
+## Eigen risico zorg
+Is uw eigen risico al op? Plan een behandeling dan eventueel nog dit jaar.
+
+## Laat meekijken
+Een adviseur zet met u op een rij wat er voor 31 december nog geregeld moet worden.`,
+    post:"Vóór 31 december regelen: lijfrente-inleg binnen uw jaarruimte, schenkingen, giften en uw eigen risico. Laat doorrekenen wat u kunt doen voor box 3." } },
+{ id:"cadeaus-sieraden-verzekerd", thema:"Verzekeren",
+  je:{ t:"Cadeaus en sieraden: zijn ze goed verzekerd?",
+    intro:"Met Sinterklaas en de feestdagen komen er vaak waardevolle spullen bij: een nieuwe telefoon, een laptop of sieraden. Zijn die goed verzekerd?",
+    body:`## Grenzen in je inboedelverzekering
+Veel inboedelverzekeringen hebben een maximum voor bepaalde spullen, zoals sieraden, audiovisuele apparatuur en computers. Kijk in je polis welke bedragen gelden.
+
+## Buitenshuis
+Schade of diefstal buitenshuis, bijvoorbeeld van je telefoon, is niet altijd standaard gedekt. Soms kan het met een uitbreiding.
+
+## Bewaar bonnen en maak foto's
+Bewaar aankoopbonnen en maak foto's van waardevolle spullen. Bij schade kun je dan laten zien wat je had en wat het waard was.
+
+## Kerstboom en kaarsen
+Laat brandende kaarsen nooit alleen en zet een kerstboom niet vlak bij een kachel. Schade door brand valt meestal onder je inboedel- en opstalverzekering.
+
+## Laat het nalopen
+Een adviseur kijkt met je mee of de verzekerde bedragen nog kloppen.`,
+    post:"Nieuwe telefoon, laptop of sieraden voor de feestdagen? Kijk in je inboedelpolis welke maximumbedragen gelden en of schade buitenshuis gedekt is. Bewaar je bonnen." },
+  u:{ t:"Cadeaus en sieraden: zijn ze goed verzekerd?",
+    intro:"Met Sinterklaas en de feestdagen komen er vaak waardevolle spullen bij: een nieuwe telefoon, een laptop of sieraden. Zijn die goed verzekerd?",
+    body:`## Grenzen in uw inboedelverzekering
+Veel inboedelverzekeringen hebben een maximum voor bepaalde spullen, zoals sieraden, audiovisuele apparatuur en computers. Kijk in uw polis welke bedragen gelden.
+
+## Buitenshuis
+Schade of diefstal buitenshuis, bijvoorbeeld van uw telefoon, is niet altijd standaard gedekt. Soms kan het met een uitbreiding.
+
+## Bewaar bonnen en maak foto's
+Bewaar aankoopbonnen en maak foto's van waardevolle spullen. Bij schade kunt u dan laten zien wat u had en wat het waard was.
+
+## Kerstboom en kaarsen
+Laat brandende kaarsen nooit alleen en zet een kerstboom niet vlak bij een kachel. Schade door brand valt meestal onder uw inboedel- en opstalverzekering.
+
+## Laat het nalopen
+Een adviseur kijkt met u mee of de verzekerde bedragen nog kloppen.`,
+    post:"Nieuwe telefoon, laptop of sieraden voor de feestdagen? Kijk in uw inboedelpolis welke maximumbedragen gelden en of schade buitenshuis gedekt is. Bewaar uw bonnen." } }
 ].forEach(a => { ARTIKELEN.push({ id:a.id, thema:a.thema, ...a.je }); ARTIKELEN_U[a.id] = a.u; });
