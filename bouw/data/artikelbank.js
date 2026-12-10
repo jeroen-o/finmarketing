@@ -441,7 +441,7 @@ ITEMS.push({ id:"artikelbank", cat:"content", kind:"artikelbank", model:"gratis"
   title:"Artikelbank: nieuwsartikelen voor je website en nieuwsbrief", by:"Blinqx V&H",
   summary:"Ruim dertig korte, actuele artikelen voor je klanten over hypotheek, wonen, verzekeren, pensioen, erven, veilig bankieren en ondernemen. Gebruik ze zoals ze zijn of als inspiratie voor eigen teksten. In je- of u-vorm, met je kantoornaam en contactgegevens, kopieerbaar als tekst of HTML voor je website. Stel er in één keer een nieuwsbrief mee samen, met social posts voor LinkedIn, Facebook en Instagram.",
   channels:["Eigen website","Nieuwsbrief","Social","Eigen e-mail"],
-  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","nieuwsbrief augustus","augustusnieuwsbrief","schooljaar","op kamers","studieschuld","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
+  tags:["artikelen","nieuws","nieuwsbrief december","nieuwsbrief januari","nieuwsbrief februari","nieuwsbrief maart","nieuwsbrief april","nieuwsbrief mei","nieuwsbrief juni","nieuwsbrief juli","nieuwsbrief augustus","nieuwsbrief september","septembernieuwsbrief","prinsjesdag","nieuw pensioenstelsel","wtp","storm","augustusnieuwsbrief","schooljaar","op kamers","studieschuld","julinieuwsbrief","zomertips","onweer","hagel","junienieuwsbrief","verhuizen","verhuischecklist","meinieuwsbrief","vakantiegeld","extra aflossen","aprilnieuwsbrief","vakantiechecklist","maartnieuwsbrief","voorjaarscheck","februarinieuwsbrief","belastingaangifte","woz-beschikking","januarinieuwsbrief","nieuwjaar","decembernieuwsbrief","jaareinde","checklist 31 december","social posts","linkedin","instagram","facebook","nieuwsbrief samenstellen","nieuwsartikelen","blog","content","website","nieuwsbrief","artikelbank","oversluiten","annuïtair","lineair","bouwdepot","overbrugging","vve","zzp","restschuld","autoverzekering","winter","inboedel","onderverzekering","thuiswerken","fatbike","reisadvies","testament","samenwonen","familielening","pensioen","phishing","bankhelpdeskfraude","mantelzorg","ai"],
   compliance:"Artikelen zijn algemene informatie, stand van zaken december 2026. Controleer ze voor publicatie op actualiteit; regels en bedragen veranderen. Plaats ze als eigen content van je kantoor, niet als persoonlijk advies." });
 
 function viewArtikelbank(item){
@@ -701,7 +701,30 @@ function viewArtikelbank(item){
       "**Uw eigen financiën.** Loop na de zomer uw vaste lasten en abonnementen na, en vul zo nodig uw buffer aan."] },
     slot:{ je:"Een goede start van het nieuwe schooljaar gewenst!", u:"Wij wensen u en uw gezin een goede start van het nieuwe schooljaar." },
     post:{ je:"Het nieuwe schooljaar begint. Is de laptop van je kind verzekerd, en wat regel je als je kind op kamers gaat? In onze augustusnieuwsbrief staan vijf checks.",
-           u:"Het nieuwe schooljaar begint. Is de laptop van uw kind verzekerd, en wat regelt u als uw kind op kamers gaat? In onze augustusnieuwsbrief staan vijf checks." } } };
+           u:"Het nieuwe schooljaar begint. Is de laptop van uw kind verzekerd, en wat regelt u als uw kind op kamers gaat? In onze augustusnieuwsbrief staan vijf checks." } },
+    september: {
+    naam:"September 2027",
+    sel:["prinsjesdag","nieuw-pensioenstelsel","stormschade","overlijden-bank"],
+    onderwerp:{ je:"Prinsjesdag, je pensioen en de herfst: vijf checks", u:"Prinsjesdag, uw pensioen en de herfst: vijf checks" },
+    preheader:{ je:"Wat de plannen van Prinsjesdag voor jou betekenen, waar je op let bij het nieuwe pensioenstelsel en hoe je je huis stormklaar maakt.", u:"Wat de plannen van Prinsjesdag voor u betekenen, waar u op let bij het nieuwe pensioenstelsel en hoe u uw huis stormklaar maakt." },
+    intro:{ je:["Hoi,","September is de maand van Prinsjesdag, en voor veel mensen ook de maand waarin hun pensioen naar het nieuwe stelsel gaat. In deze nieuwsbrief vind je vijf checks voor het najaar, en lees je wat de plannen van het kabinet voor jou kunnen betekenen, waar je op let bij het nieuwe pensioenstelsel, wat je verzekering doet bij stormschade en wat je regelt na een overlijden."],
+            u:["Beste lezer,","September is de maand van Prinsjesdag, en voor veel mensen ook de maand waarin hun pensioen naar het nieuwe stelsel gaat. In deze nieuwsbrief vindt u vijf checks voor het najaar, en leest u wat de plannen van het kabinet voor u kunnen betekenen, waar u op let bij het nieuwe pensioenstelsel, wat uw verzekering doet bij stormschade en wat u regelt na een overlijden."] },
+    lijstKop:"Vijf checks voor het najaar",
+    lijst:{ je:[
+      "**Pensioenbrieven.** Lees de brieven van je pensioenfonds over het nieuwe stelsel en bewaar ze.",
+      "**Je partner.** Kijk op mijnpensioenoverzicht.nl wat er voor je partner geregeld is als je overlijdt, en of dat nog past.",
+      "**Voorlopige aanslag.** Is je inkomen of je hypotheek dit jaar veranderd? Pas je voorlopige aanslag aan, zodat je achteraf niet veel hoeft bij te betalen.",
+      "**Stormklaar.** Controleer dakpannen en dakgoten en zet losse tuinspullen vast.",
+      "**Polissen.** Kijk of je verzekeringen nog passen bij je situatie, en noteer wanneer ze opzegbaar zijn."],
+      u:[
+      "**Pensioenbrieven.** Lees de brieven van uw pensioenfonds over het nieuwe stelsel en bewaar ze.",
+      "**Uw partner.** Kijk op mijnpensioenoverzicht.nl wat er voor uw partner geregeld is als u overlijdt, en of dat nog past.",
+      "**Voorlopige aanslag.** Is uw inkomen of uw hypotheek dit jaar veranderd? Pas uw voorlopige aanslag aan, zodat u achteraf niet veel hoeft bij te betalen.",
+      "**Stormklaar.** Controleer dakpannen en dakgoten en zet losse tuinspullen vast.",
+      "**Polissen.** Kijk of uw verzekeringen nog passen bij uw situatie, en noteer wanneer ze opzegbaar zijn."] },
+    slot:{ je:"Een mooie herfst gewenst!", u:"Wij wensen u een mooie herfst." },
+    post:{ je:"Prinsjesdag, het nieuwe pensioenstelsel en de eerste herfststormen. In onze septembernieuwsbrief staan vijf checks voor het najaar.",
+           u:"Prinsjesdag, het nieuwe pensioenstelsel en de eerste herfststormen. In onze septembernieuwsbrief staan vijf checks voor het najaar." } } };
   const ed = () => EDITIES[ab.editie] || null;
   const vk = () => u() ? "u" : "je";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");

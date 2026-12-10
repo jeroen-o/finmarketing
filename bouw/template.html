@@ -3773,7 +3773,7 @@ const INNOLAB = {
 };
 function viewInnovationLab(){
   setNav("innovationlab");
-  smallHero([`<b>InnovationLab</b>`], `<div class="detail-head"><div><img src="assets/innovationlab/logo.svg" alt="Blinqx Verzekering &amp; Hypotheek InnovationLab" width="390" height="150" style="display:block;width:min(360px,100%);height:auto;background:#fff;padding:10px 12px;margin:0 0 14px"><h1>InnovationLab: hier testen we nieuwe ideeën</h1><p>${esc(INNOLAB.intro)}</p></div></div>`);
+  smallHero([`<b>InnovationLab</b>`], `<div class="detail-head"><div><img src="assets/innovationlab/logo.svg" alt="Blinqx Verzekering &amp; Hypotheek InnovationLab, Marketingbieb.nl" width="390" height="172" style="display:block;width:min(360px,100%);height:auto;background:#fff;padding:10px 12px;margin:0 0 14px"><h1>InnovationLab: hier testen we nieuwe ideeën</h1><p>${esc(INNOLAB.intro)}</p></div></div>`);
   app.innerHTML = `<div class="wrap"><div class="panel cut" style="max-width:860px">
     ${INNOLAB.secties.map(s => `<h2>${esc(s.h)}</h2>${(s.p||[]).map(t=>`<p>${esc(t).replace("algemene disclaimer van Marketingbieb.nl",'<a href="#/disclaimer">algemene disclaimer van Marketingbieb.nl</a>').replace("Vraag of wens indienen",'<a href="#/vraag">Vraag of wens indienen</a>')}</p>`).join("")}${s.ul?`<ul>${s.ul.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}`).join("")}
     <p class="hint">Bijgewerkt op ${INNOLAB.datum}.</p></div></div>`;
