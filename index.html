@@ -6398,7 +6398,7 @@ function viewOpleidingsagenda(params){
       <p>Alle geplande opleidingen, trainingen, webinars en masterclasses van DFO Opleidingen en de NVHP op één plek. Inschrijven gaat via de aanbieder.</p></div>
       <div class="btns"><a class="btn btn-o" href="#/item/opleidingsagenda">Over deze agenda</a></div></div>`);
   const A = OPL_AGENDA, IMP = A.impact || [], gebieden = [...new Set([...A.dfo.cursussen, ...IMP].map(c=>c.g).filter(Boolean))].sort();
-  app.innerHTML = `<div class="wrap"><div class="panel cut mcl-filter" role="search" aria-label="Filter de opleidingsagenda">
+  app.innerHTML = `<div class="wrap"><div class="panel cut mcl-filter" id="oag-filter" role="search" aria-label="Filter de opleidingsagenda">
       <label>Zoek op onderwerp<input class="i" id="oag-q" type="search" placeholder="Bijv. Wwft, AI, schade, senioren" value="${esc(params.get("q")||"")}"></label>
       <label>Aanbieder<select class="i" id="oag-a"><option value="">Alle aanbieders</option><option>DFO</option><option>NVHP</option><option>Impact</option></select></label>
       <label>Werkgebied<select class="i" id="oag-g"><option value="">Alle werkgebieden</option>${gebieden.map(g=>`<option>${esc(g)}</option>`).join("")}</select></label>
@@ -6408,6 +6408,8 @@ function viewOpleidingsagenda(params){
     <div class="note"><strong>Let op:</strong> data, plekken en prijzen veranderen. DFO-gegevens: stand ${esc(A.stand)}. NVHP-plekken worden live geladen. De actuele stand, PE-punten en voorwaarden staan bij de aanbieder; inschrijven doe je zelf bij de aanbieder. Tarief NVHP-masterclass: zie de NVHP. Impact-aanbod: stand ${esc(A.stand)}.</div></div>`;
   if (!document.getElementById("oag-css")) { const st=document.createElement("style"); st.id="oag-css"; st.textContent=`
     .mcl-filter{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+    #oag-filter{position:sticky;top:0;z-index:30;box-shadow:0 6px 18px rgba(0,16,35,.10)}
+    @media (max-width:760px){ #oag-filter{gap:8px 12px;padding:12px} #oag-filter label{flex:1 1 140px;font-size:.78rem} }
     .mcl-filter label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.85rem;flex:1 1 200px}
     .mcl-filter .mcl-chk{flex-direction:row;align-items:center;gap:8px;flex:0 0 auto}
     .mcl-maand{margin:26px 0 10px;font-size:1.15rem}
@@ -6459,8 +6461,12 @@ function viewOpleidingsagenda(params){
     $("#oag-dfo").innerHTML = aan === "NVHP" ? `<p class="hint">De NVHP-masterclasses staan hierboven bij de geplande data.</p>` : c.length ? `<p class="hint">${c.length} opleidingen</p><div class="oag-grid">${c.map(x => kaart({ a:x.a, t:x.t, u:x.u, prijs:x.prijs, knop:"Meer info", kick:x.k || x.g || "Opleiding",
       meta:[x.vorm||x.type?`<span aria-hidden="true">🎓</span> ${esc([x.vorm||x.type, x.duur].filter(Boolean).join(" | "))}`:"", x.g&&x.k?`<span aria-hidden="true">🏷️</span> ${esc(x.g)}`:"", x.pe?`<span aria-hidden="true">⭐</span> ${esc(x.pe)}`:""] })).join("")}</div>` : `<p class="hint">Geen opleidingen met deze filters.</p>`;
   };
-  $("#oag-a").value = ["DFO","NVHP"].includes(params.get("a")) ? params.get("a") : "";
-  ["oag-q","oag-a","oag-g","oag-vrij"].forEach(id => document.getElementById(id).addEventListener("input", teken));
+  $("#oag-a").value = ["DFO","NVHP","Impact"].includes(params.get("a")) ? params.get("a") : "";
+  if (gebieden.includes(params.get("g"))) $("#oag-g").value = params.get("g");
+  $("#oag-vrij").checked = params.get("vrij") === "1";
+  const bewaar = () => { const u = new URLSearchParams(); const q = $("#oag-q").value.trim(); if (q) u.set("q", q); if ($("#oag-a").value) u.set("a", $("#oag-a").value); if ($("#oag-g").value) u.set("g", $("#oag-g").value); if ($("#oag-vrij").checked) u.set("vrij", "1");
+    try { history.replaceState(null, "", "#/opleidingsagenda" + (u.toString() ? "?" + u : "")); } catch (e) {} };
+  ["oag-q","oag-a","oag-g","oag-vrij"].forEach(id => document.getElementById(id).addEventListener("input", () => { teken(); bewaar(); }));
   teken(); mcData(teken, () => teken());
 }
 
