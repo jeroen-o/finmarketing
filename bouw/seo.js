@@ -98,7 +98,7 @@ const MODEL = { gratis: "Gratis", freemium: "Freemium", betaald: "Betaald", aanv
 <p><b>Gidsen:</b> <a href="/marketing-voor-het-hypotheekkantoor/">Marketing voor het hypotheekkantoor</a> · <a href="/marketing-voor-assurantiekantoor/">Marketing voor het assurantiekantoor</a> · <a href="/marketing-voor-de-hypotheekadviseur/">Marketing voor de hypotheekadviseur</a> · <a href="/marketing-voor-de-assurantieadviseur/">Marketing voor de assurantieadviseur</a> · <a href="/marketing-voor-financieel-adviseurs/">Marketing voor de financieel adviseur</a></p><p>Alle materialen worden kosteloos en zonder garantie ter beschikking gesteld; gebruik is voor eigen rekening en risico. De inhoud is algemene informatie en geen (financieel) advies. <a href="/#/disclaimer">Disclaimer</a> · <a href="/toegankelijkheid/">Toegankelijkheid</a> · <a href="/innovationlab/">InnovationLab</a> · Laatst bijgewerkt: ${modified}</p></div></footer></body></html>`;
   };
   const lijst = (titel, a) => a && a.length ? `<div class="card"><h2>${esc(titel)}</h2><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
-  const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }, { loc: SITE + "tools/dossier-vertalen/", pri: "0.6" }, { loc: SITE + "tools/voortoets-zelfstandig/", pri: "0.6" }];
+  const sitemap = [{ loc: SITE, pri: "1.0" }, { loc: SITE + "kennisbank/", pri: "0.8" }, { loc: SITE + "tools/dossier-vertalen/", pri: "0.6" }, { loc: SITE + "tools/voortoets-zelfstandig/", pri: "0.6" }, { loc: SITE + "tools/voortoets-zelfstandig/handleiding.html", pri: "0.5" }];
 
   /* ---------- categorie-pagina's ---------- */
   for (const c of D.CATS) {

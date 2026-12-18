@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handleiding Voortoets zelfstandig inkomen | Marketingbieb.nl</title>
+<meta name="description" content="Handleiding bij de Voortoets zelfstandig inkomen voor Jens Onderlinge Hypotheken: invullen, berekeningen, toetsen, knock-outs, uitslag, uitdraai en de tool op je eigen website zetten.">
+<link rel="canonical" href="https://marketingbieb.nl/tools/voortoets-zelfstandig/handleiding.html">
+<style>
+:root{--y:#FFCD00;--y2:#FFF0B3;--k:#000;--ink:#001023;--muted:#4f6075;--bg:#E4EAF1;--soft:#F4F7F9;--line:#CAD5E3;--rood:#a3161b;
+  --font:"Metropolis","Montserrat","Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 var(--font);color:var(--ink);background:var(--bg)}
+a{color:var(--k)}
+.balk{background:var(--k);color:#fff;font-size:14px}
+.balk .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.balk a{color:var(--y);font-weight:800;text-decoration:none}.balk a:hover{text-decoration:underline}
+header{background:var(--y)}
+header .in{max-width:1000px;margin:0 auto;padding:28px 16px 30px}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;font-weight:800}
+header p{margin:0;max-width:760px;color:#26364a}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;padding:22px 24px;margin-bottom:16px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
+h2{font-size:1.25rem;font-weight:800;margin:0 0 10px}
+h3{font-size:1.02rem;font-weight:800;margin:18px 0 6px}
+nav.inhoud ol{columns:2;column-gap:28px;margin:0;padding-left:20px}
+@media (max-width:620px){nav.inhoud ol{columns:1}}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:8px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft)}
+.tabel{overflow-x:auto}
+code{background:var(--soft);padding:1px 5px;font-size:.88em}
+.note{border-left:4px solid var(--y);background:var(--y2);padding:12px 14px;font-size:.93rem;margin:12px 0}
+.note.afm{border-left-color:var(--rood);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.knoppen{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-block;font:inherit;font-weight:800;border:0;padding:10px 16px;cursor:pointer;background:var(--k);color:#fff;text-decoration:none}
+.btn.y{background:var(--y);color:var(--k)}
+li{margin-bottom:4px}
+@media print{.balk,.knoppen{display:none}body{background:#fff}.card{clip-path:none;padding:0;margin-bottom:18px}header{background:#fff;border-bottom:4px solid var(--y)}}
+</style>
+</head>
+<body>
+<nav class="balk" aria-label="Navigatie"><div class="in"><a href="https://marketingbieb.nl/#/item/voortoets-zelfstandig">← Marketingbieb.nl</a><a href="./">Naar de voortoets</a></div></nav>
+<header><div class="in">
+  <h1>Handleiding Voortoets zelfstandig inkomen</h1>
+  <p><strong>Alleen voor aanvragen bij Jens Onderlinge Hypotheken, gemaakt in afstemming met Jens.</strong> Zo vul je de voortoets in, zo rekent hij en zo zet je hem op je eigen website.</p>
+</div></header>
+<main>
+
+<div class="card"><nav class="inhoud" aria-label="Inhoud"><h2>Inhoud</h2><ol>
+  <li><a href="#waarvoor">Waarvoor is de voortoets?</a></li>
+  <li><a href="#invullen">Invullen en resultaat bekijken</a></li>
+  <li><a href="#maandlast">Maandlast en rente</a></li>
+  <li><a href="#berekeningen">Berekeningen</a></li>
+  <li><a href="#toetsen">De toetsen en grenzen</a></li>
+  <li><a href="#knockouts">Knock-outs</a></li>
+  <li><a href="#oordeel">Het eindoordeel</a></li>
+  <li><a href="#uitslag">Plussen, minnen en verbeterpunten</a></li>
+  <li><a href="#uitdraai">Uitdraai en PDF</a></li>
+  <li><a href="#criteria">Criteria aanpassen</a></li>
+  <li><a href="#website">Op je eigen website</a></li>
+  <li><a href="#privacy">Privacy en compliance</a></li>
+</ol></nav>
+<div class="knoppen"><a class="btn y" href="./">Open de voortoets</a><button class="btn" type="button" id="print">Print of bewaar als PDF</button></div></div>
+
+<section class="card" id="waarvoor"><h2>1. Waarvoor is de voortoets?</h2>
+<p>Je klant is zelfstandige en de bank kan (nog) geen bestendig inkomen vaststellen. Voordat je kosten maakt voor een inkomensverklaring of -rapport, check je met deze voortoets of een aanvraag bij Jens Onderlinge Hypotheken kansrijk is.</p>
+<p>De voortoets rekent met dezelfde regels als de voortoets van Jens (testversie december 2026). De uitkomst is een indicatie: Jens beoordeelt de aanvraag zelf, nadat het inkomen is berekend en de aanvraag is ingediend.</p>
+</section>
+
+<section class="card" id="invullen"><h2>2. Invullen en resultaat bekijken</h2>
+<p>Velden met een * zijn verplicht. Klik na stap 5 onderaan op <strong>Bekijk het resultaat</strong>. Ontbreekt er nog iets, dan zie je welke velden leeg zijn en springt de tool naar het eerste lege veld (rood gemarkeerd). Is alles ingevuld, dan verschijnt het resultaat. Pas je daarna nog iets aan, dan rekent het resultaat direct mee.</p>
+<h3>Stap 1. Adviseur en dossier</h3>
+<p>Kantoornaam, naam adviseur, e-mailadres en een dossierreferentie van maximaal 20 tekens. Deze gegevens komen alleen op de uitdraai. Gebruik geen naam van je klant in de dossierreferentie.</p>
+<h3>Stap 2. De aanvraag</h3>
+<ul>
+  <li><strong>Soort aanvraag</strong>: aankoop, oversluiter of tweede hypotheek. Dit telt niet mee in de uitslag, maar geeft een aandachtspunt (bijvoorbeeld tijdsdruk bij aankoop).</li>
+  <li><strong>Woning voor eigen gebruik</strong>: Jens financiert alleen woningen waarin de klant zelf woont. Nee is een knock-out.</li>
+  <li><strong>Woningwaarde</strong> en <strong>gevraagde hypotheek bij Jens</strong>.</li>
+  <li><strong>Rangorde</strong>: 1e of 2e in rang. Bij 2e in rang vul je ook het bedrag van de bestaande 1e hypotheek in.</li>
+  <li><strong>Looptijd</strong> in hele jaren (1 tot en met 10) en de <strong>gewenste passeerdatum</strong>.</li>
+</ul>
+<h3>Stap 3. Inkomen en draagkracht</h3>
+<ul>
+  <li><strong>Rente en aflosvorm</strong>: de tool berekent de bruto maandlast zelf (zie hoofdstuk 3).</li>
+  <li><strong>Geschat inkomen uit onderneming</strong>: jouw inschatting per jaar. De rekenpartij stelt het definitieve inkomen vast.</li>
+  <li><strong>Inkomen partner</strong>: vul 0 in als er geen partnerinkomen is.</li>
+  <li><strong>Overige inkomstenbronnen</strong> (maximaal 5): omschrijving, bedrag per jaar en onderbouwing. Alleen bronnen met een onderbouwing tellen mee, voor 75%. Een half ingevulde regel maakt de toets onvolledig.</li>
+  <li><strong>Draagkracht</strong>: vind jij de hypotheek verantwoord, met een toelichting. Dit komt op de uitdraai en telt niet mee in de uitslag.</li>
+</ul>
+<h3>Stap 4. Vermogen en verplichtingen</h3>
+<ul>
+  <li><strong>Saldo eigen middelen</strong> dat na de financiering overblijft.</li>
+  <li><strong>Bedrag uit eigen kring</strong>: het deel van de hypotheek dat familie, vrienden of bekenden financieren. Vul 0 in als dat er niet is.</li>
+  <li><strong>Andere schulden</strong>: ja of nee, met soort en bedrag. Ter informatie; telt niet mee.</li>
+  <li><strong>BKR-registratie</strong>: ja of nee, en zo ja of die volledig is hersteld.</li>
+</ul>
+<h3>Stap 5. Aflossen of herfinancieren</h3>
+<p>Beschrijf hoe je klant aan het eind van de looptijd aflost of herfinanciert: na welke jaarcijfers, bij welke geldverstrekker, en wat het alternatief is. Vink je <em>Ik heb geen idee</em> aan, dan is dat een knock-out.</p>
+</section>
+
+<section class="card" id="maandlast"><h2>3. Maandlast en rente</h2>
+<p>De tool berekent de bruto maandlast over de gevraagde hypotheek bij Jens. Standaard rekent hij met <strong>6,5% rente</strong>. Noemt Jens een andere rente, pas het veld <em>Rente bij Jens</em> dan aan.</p>
+<div class="tabel"><table><thead><tr><th>Aflosvorm</th><th>Berekening bruto maandlast</th></tr></thead><tbody>
+<tr><td>Aflossingsvrij (standaard)</td><td>hypotheek × rente ÷ 12</td></tr>
+<tr><td>Annuïtair (30 jaar)</td><td>annuïteit over 360 maanden: hypotheek × r ÷ (1 − (1 + r)<sup>−360</sup>), met r = rente ÷ 12</td></tr>
+<tr><td>Lineair (30 jaar)</td><td>eerste maand: hypotheek ÷ 360 + hypotheek × rente ÷ 12</td></tr>
+</tbody></table></div>
+<p>Voorbeeld: € 400.000 aflossingsvrij tegen 6,5% geeft € 2.166,67 per maand.</p>
+<p>Heb je een maandlast van Jens zelf, vink dan <em>Bruto maandlast zelf invullen</em> aan en vul het bedrag in. De berekening staat dan uit.</p>
+</section>
+
+<section class="card" id="berekeningen"><h2>4. Berekeningen</h2>
+<div class="tabel"><table><thead><tr><th>Kerncijfer</th><th>Zo wordt het berekend</th></tr></thead><tbody>
+<tr><td>LTV (1e in rang)</td><td>gevraagde hypotheek ÷ woningwaarde, afgerond op 2 decimalen in procenten</td></tr>
+<tr><td>Totale LTV (2e in rang)</td><td>(gevraagde hypotheek + bestaande 1e hypotheek) ÷ woningwaarde</td></tr>
+<tr><td>Inkomen voor de toets</td><td>inkomen uit onderneming + inkomen partner + 75% van de onderbouwde overige inkomsten</td></tr>
+<tr><td>LTI</td><td>totale hypotheek ÷ inkomen voor de toets</td></tr>
+<tr><td>Bruto lasten over de looptijd</td><td>bruto maandlast × looptijd in maanden</td></tr>
+<tr><td>Dekking eigen middelen</td><td>saldo eigen middelen ÷ bruto lasten over de looptijd</td></tr>
+<tr><td>Benodigde eigen kring</td><td>20% van de gevraagde hypotheek</td></tr>
+<tr><td>Verstrekking</td><td>totale hypotheek − bedrag uit eigen kring</td></tr>
+<tr><td>Tijd tot passeren</td><td>aantal dagen van vandaag tot de passeerdatum</td></tr>
+</tbody></table></div>
+<p>De LTI is een indicatie van draagkracht op basis van jouw inschatting. Bij de beoordeling is de financiële ontwikkeling van de onderneming (omzet en winst) leidend.</p>
+</section>
+
+<section class="card" id="toetsen"><h2>5. De toetsen en grenzen</h2>
+<p>Elke toets krijgt een kleur. Groen (en donkergroen) is een plus, oranje en rood zijn een min.</p>
+<div class="tabel"><table><thead><tr><th>Toets</th><th>Groen</th><th>Oranje</th><th>Rood</th></tr></thead><tbody>
+<tr><td>Woning voor eigen gebruik</td><td>ja</td><td>–</td><td>nee (knock-out)</td></tr>
+<tr><td>LTV (1e in rang)</td><td>t/m 50%</td><td>t/m 80%</td><td>boven 80%</td></tr>
+<tr><td>Totale LTV (2e in rang)</td><td>t/m 50%</td><td>–</td><td>boven 50% (knock-out)</td></tr>
+<tr><td>Eigen kring</td><td>bij LTV boven 50%: minimaal 20% van de hypotheek</td><td>–</td><td>te weinig; n.v.t. bij LTV t/m 50%</td></tr>
+<tr><td>LTI</td><td>t/m 3,5 donkergroen, onder 4,5 groen</td><td>4,5 t/m 5,0</td><td>boven 5,0</td></tr>
+<tr><td>Eigen middelen (dekking)</td><td>minimaal 1,0×</td><td>0,5× tot 1,0×</td><td>onder 0,5×</td></tr>
+<tr><td>BKR</td><td>geen of hersteld</td><td>niet hersteld</td><td>–</td></tr>
+<tr><td>Looptijd</td><td>t/m 5 jaar</td><td>6 t/m 10 jaar</td><td>–</td></tr>
+<tr><td>Aflossen of herfinancieren</td><td>toelichting gegeven</td><td>–</td><td>geen idee (knock-out)</td></tr>
+<tr><td>Tijd tot passeren</td><td>minimaal 42 dagen (6 weken)</td><td>–</td><td>korter (knock-out)</td></tr>
+<tr><td>Maximale verstrekking</td><td>t/m € 2.000.000</td><td>–</td><td>hoger (knock-out)</td></tr>
+</tbody></table></div>
+<p><strong>Compensatie:</strong> is de LTI oranje of rood, maar dekken de eigen middelen alle lasten over de looptijd (dekking minimaal 1,0×), dan wordt de LTI groen.</p>
+</section>
+
+<section class="card" id="knockouts"><h2>6. Knock-outs</h2>
+<p>Bij een knock-out is de uitslag altijd <em>Niet kansrijk</em>, ook als de rest goed is.</p>
+<ul>
+  <li>Geen woning voor eigen gebruik.</li>
+  <li>Verstrekking (totale hypotheek min eigen kring) boven € 2.000.000.</li>
+  <li>LTV boven 80% zonder minimaal 20% uit eigen kring.</li>
+  <li>Passeerdatum binnen 6 weken.</li>
+  <li>LTI boven 5,0 én dekking eigen middelen onder 1,0×.</li>
+  <li>Geen idee over aflossen of herfinancieren.</li>
+  <li>2e in rang met een totale LTV boven 50%.</li>
+</ul>
+</section>
+
+<section class="card" id="oordeel"><h2>7. Het eindoordeel</h2>
+<p>De voortoets bepaalt het eindoordeel in deze volgorde:</p>
+<ol>
+  <li><strong>Knock-out?</strong> Dan <em>Niet kansrijk</em>.</li>
+  <li><strong>Positieve regel 1</strong>: LTV onder 50% en de eigen middelen dekken alle lasten over de looptijd. Dan <em>Kansrijk</em>.</li>
+  <li><strong>Positieve regel 2</strong>: de eigen middelen dekken niet alle lasten, maar er is inkomen naast het inkomen uit onderneming (partner of onderbouwde overige inkomsten). Dan <em>Kansrijk</em>.</li>
+  <li><strong>Anders telt het aantal rode toetsen</strong>: geen rood is <em>Kansrijk</em>, één rood is <em>Uitdagend</em>, twee of meer rood is <em>Niet kansrijk</em>.</li>
+</ol>
+<p>Oranje toetsen bepalen het eindoordeel niet; het zijn aandachtspunten.</p>
+</section>
+
+<section class="card" id="uitslag"><h2>8. Plussen, minnen en verbeterpunten</h2>
+<ul>
+  <li><strong>Plussen en minnen</strong>: een overzicht van alle groene en oranje of rode toetsen, met een korte conclusie.</li>
+  <li><strong>Verbeterpunten</strong>: per oranje of rode toets een concrete tip met bedragen, bijvoorbeeld tot welke hypotheek de LTV groen wordt, hoeveel eigen middelen nodig zijn of welke passeerdatum haalbaar is.</li>
+  <li><strong>Kostenindicatie</strong>: afsluitprovisie (1%, minimaal € 3.300), dossierkosten (€ 395), de gebruikte rente, en de posten notaris, taxatie en inkomensverklaring.</li>
+</ul>
+<p>Pas alleen gegevens aan die kloppen met de werkelijke situatie van je klant. Een aanpassing kan ook andere toetsen beïnvloeden: meer eigen geld verlaagt de hypotheek, maar ook het saldo eigen middelen.</p>
+</section>
+
+<section class="card" id="uitdraai"><h2>9. Uitdraai en PDF</h2>
+<p>Klik op <strong>Uitdraai / PDF</strong>. Er opent een nieuw venster met de volledige uitslag, je invoer, de kerncijfers, alle toetsen, de verbeterpunten, de kosten en de disclaimer. Kies in het printvenster <em>Opslaan als PDF</em> om hem bij het dossier te bewaren. Staat je browser geen pop-ups toe, sta die dan toe voor deze pagina.</p>
+<p>Je invoer wordt niet opgeslagen. Bewaar de uitdraai dus voordat je de pagina sluit. Met <strong>Opnieuw beginnen</strong> wis je alle velden.</p>
+</section>
+
+<section class="card" id="criteria"><h2>10. Criteria aanpassen</h2>
+<p>Klik op <strong>Criteria (volgens de Jens-voortoets)</strong> boven het formulier. Daar staan alle grenzen, de maximale verstrekking, het percentage voor overige inkomsten, de eis voor eigen kring en de kosten. Standaard staan ze gelijk aan de voortoets van Jens. Wijzigt Jens iets, pas het dan hier aan; de uitslag rekent direct opnieuw.</p>
+</section>
+
+<section class="card" id="website"><h2>11. Op je eigen website</h2>
+<ol>
+  <li>Stel in Marketingbieb bij <a href="https://marketingbieb.nl/#/huisstijl">Huisstijl</a> je logo (als https-link), kleuren en lettertype in.</li>
+  <li>Ga naar <a href="https://marketingbieb.nl/#/item/insluitcodes?tool=voortoets-zelfstandig">Insluitcodes</a>. De voortoets staat geselecteerd; vul je naam en kantoor in.</li>
+  <li>Kopieer de code en plak die in Google Sites, WordPress, Wix of je eigen site. Of klik op <strong>Download als HTML-pagina</strong> en zet het bestand op je website.</li>
+</ol>
+<p>De hoogte past zich automatisch aan. De tool laadt live van marketingbieb.nl: verbeteringen en updates staan daardoor vanzelf ook op jouw pagina, zonder dat je iets opnieuw hoeft te plaatsen.</p>
+<h3>Instellingen via de link (voor gevorderden)</h3>
+<div class="tabel"><table><thead><tr><th>Parameter</th><th>Betekenis</th></tr></thead><tbody>
+<tr><td><code>kleur</code>, <code>kleur2</code></td><td>hoofdkleur en accentkleur (hex zonder #, bijvoorbeeld 0b5394)</td></tr>
+<tr><td><code>font</code>, <code>logo</code></td><td>lettertype en logo (https-link)</td></tr>
+<tr><td><code>kantoor</code>, <code>adviseur</code></td><td>vooraf ingevulde kantoornaam en adviseur</td></tr>
+<tr><td><code>rente</code>, <code>aflos</code></td><td>standaardrente (bijvoorbeeld 6.5) en aflosvorm (<code>af</code>, <code>an</code> of <code>li</code>)</td></tr>
+<tr><td><code>kop=1</code>, <code>crit=0</code></td><td>kop met logo en titel tonen; criteriapaneel verbergen</td></tr>
+</tbody></table></div>
+<p class="note">De voortoets is gemaakt voor adviseurs. Wil je ondernemers zelf laten toetsen, gebruik dan een klantversie met eenvoudige vragen en zonder harde score. Vraag ernaar via Marketingbieb.</p>
+</section>
+
+<section class="card" id="privacy"><h2>12. Privacy en compliance</h2>
+<ul>
+  <li>Alles draait in de browser. Er wordt niets verstuurd of opgeslagen, ook niet naar Jens.</li>
+  <li>Gebruik geen namen of andere herleidbare gegevens van je klant.</li>
+</ul>
+<p class="note afm"><strong>Let op, AFM/compliance:</strong> de voortoets is een indicatie, geen kredietbeoordeling, toezegging of advies. Ook bij Jens gelden voor hypothecair krediet aan consumenten de leennormen (Tijdelijke regeling hypothecair krediet) en je zorgplicht. Wijk je af van de norm, onderbouw en leg dat vast (explain). Controleer de kostenindicatie en de rente bij Jens voordat je bedragen met je klant deelt.</p>
+</section>
+</main>
+<script>
+document.getElementById('print').addEventListener('click',function(){var w=window.open(location.href.split('#')[0],'_blank');if(!w){alert('Sta pop-ups toe om te printen.');return}w.addEventListener('load',function(){setTimeout(function(){w.print()},300)})});
+</script>
+</body>
+</html>

@@ -121,6 +121,14 @@ ul.toetsen li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 0
 footer.voet{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:.85rem;color:var(--muted)}
 .in-frame footer.voet{display:none}
 .chk-rij{display:flex;gap:8px;align-items:center;font-weight:600}
+.btn.groot{font-size:1.08rem;padding:14px 24px;width:100%}
+.resultaat-stap{box-shadow:inset 0 0 0 3px var(--y)}
+#bekijk-mis{margin:10px 0 0;color:var(--rood);font-weight:600}
+[aria-invalid=true]{border-color:var(--rood)!important;box-shadow:0 0 0 1px var(--rood)}
+fieldset[aria-invalid=true]{box-shadow:none}fieldset[aria-invalid=true] legend{color:var(--rood)}
+.note.zo{margin:0 0 16px}
+.maandlast{background:var(--soft);padding:12px 14px;margin:0 0 10px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.maandlast span{font-weight:700}.maandlast strong{font-size:1.35rem}.maandlast small{grid-column:1/-1;color:var(--muted);font-size:.84rem}
 .signaal{background:var(--soft);padding:10px 12px;font-size:.88rem;margin:0 0 12px}
 .oordeel .grond{margin-top:8px;font-size:.85rem;color:var(--muted)}
 .ko-tag{display:inline-block;background:var(--rood);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:1px 6px;margin-left:4px}
@@ -132,7 +140,7 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
 </style>
 </head>
 <body>
-<nav class="balk" aria-label="Terug naar Marketingbieb"><div class="in"><a href="https://marketingbieb.nl/#/item/voortoets-zelfstandig">← Marketingbieb.nl</a><span>Gratis tool voor adviseurs · niets wordt opgeslagen</span></div></nav>
+<nav class="balk" aria-label="Terug naar Marketingbieb"><div class="in"><a href="https://marketingbieb.nl/#/item/voortoets-zelfstandig">← Marketingbieb.nl</a><span><a href="handleiding.html">Handleiding</a> · gratis tool voor adviseurs · niets wordt opgeslagen</span></div></nav>
 <header class="kop"><div class="in">
   <img class="logo" id="kop-logo" alt="" hidden>
   <h1>Voortoets zelfstandig inkomen</h1>
@@ -142,6 +150,7 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
 
 <main>
 <p class="note jens" role="note"><strong>Let op:</strong> deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken. Gemaakt in afstemming met Jens. De criteria volgen de testversie van de voortoets op jens.nl (december 2026) en kunnen wijzigen. Jens beoordeelt de aanvraag zelf.</p>
+<p class="note zo"><strong>Zo werkt het:</strong> vul de vijf stappen in en klik onderaan op <strong>Bekijk het resultaat</strong>. Je krijgt dan het eindoordeel, alle toetsen, plussen en minnen, verbeterpunten, een kostenindicatie en een uitdraai voor je dossier.</p>
 <div class="grid">
 <form id="f" novalidate onsubmit="return false">
 
@@ -168,8 +177,6 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
         <div class="veld"><label for="c_prov">Afsluitprovisie (%)</label><input id="c_prov" type="number" step="0.1" min="0" value="1"></div>
         <div class="veld"><label for="c_prov_min">Afsluitprovisie minimaal (€)</label><input id="c_prov_min" type="text" inputmode="numeric" data-eur value="3.300"></div>
         <div class="veld"><label for="c_dossier">Dossierkosten (€)</label><input id="c_dossier" type="text" inputmode="numeric" data-eur value="395"></div>
-        <div class="veld"><label for="c_r_min">Rente-indicatie vanaf (%)</label><input id="c_r_min" type="number" step="0.1" min="0" value="6.5"></div>
-        <div class="veld"><label for="c_r_max">Rente-indicatie tot (%)</label><input id="c_r_max" type="number" step="0.1" min="0" value="7"></div>
       </div>
     </div>
   </details>
@@ -216,10 +223,16 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
   <section class="card" aria-labelledby="h3">
     <h2 id="h3"><span class="nr">3</span>Inkomen en draagkracht</h2>
     <div class="rij">
-      <div class="veld"><label for="last">Bruto maandlast bij Jens *</label><div class="eur"><input id="last" type="text" inputmode="numeric" data-eur autocomplete="off"></div></div>
-      <div class="veld"><label for="ink">Geschat inkomen uit onderneming (per jaar) *</label><div class="eur"><input id="ink" type="text" inputmode="numeric" data-eur autocomplete="off"></div><small>Je eigen inschatting; ondersteunend bij de beoordeling.</small></div>
+      <div class="veld"><label for="rente">Rente bij Jens (% per jaar)</label><input id="rente" type="number" step="0.05" min="0" max="20" value="6.5"><small>Standaard 6,5%. Pas aan als Jens een andere rente noemt.</small></div>
+      <div class="veld"><label for="aflos">Aflosvorm</label><select id="aflos"><option value="af">Aflossingsvrij (alleen rente)</option><option value="an">Annuïtair (30 jaar)</option><option value="li">Lineair (30 jaar, eerste maand)</option></select></div>
     </div>
-    <div class="veld"><label for="partner">Inkomen partner (per jaar) *</label><div class="eur"><input id="partner" type="text" inputmode="numeric" data-eur autocomplete="off"></div><small>Vul 0 in als er geen partnerinkomen is.</small></div>
+    <div class="maandlast" aria-live="polite"><span>Bruto maandlast bij Jens</span><strong id="last-uit">–</strong><small id="last-uitleg">Vul de gevraagde hypotheek in.</small></div>
+    <label class="chk-rij"><input type="checkbox" id="last-zelf"> Bruto maandlast zelf invullen</label>
+    <div class="veld hidden" id="last-veld"><label for="last">Bruto maandlast bij Jens (zelf ingevuld) *</label><div class="eur"><input id="last" type="text" inputmode="numeric" data-eur autocomplete="off"></div></div>
+    <div class="rij" style="margin-top:14px">
+      <div class="veld"><label for="ink">Geschat inkomen uit onderneming (per jaar) *</label><div class="eur"><input id="ink" type="text" inputmode="numeric" data-eur autocomplete="off"></div><small>Je eigen inschatting; ondersteunend bij de beoordeling.</small></div>
+      <div class="veld"><label for="partner">Inkomen partner (per jaar) *</label><div class="eur"><input id="partner" type="text" inputmode="numeric" data-eur autocomplete="off"></div><small>Vul 0 in als er geen partnerinkomen is.</small></div>
+    </div>
     <div class="veld"><span class="lbl">Overige inkomstenbronnen (optioneel, maximaal 5)</span>
       <div id="regels"></div>
       <button type="button" class="btn ghost sm" id="regel-plus">+ Inkomstenbron toevoegen</button>
@@ -261,11 +274,18 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
     <div class="veld" id="hf-veld"><label for="hftekst">Motivatie *</label><textarea id="hftekst" placeholder="Bijvoorbeeld: na welke jaarcijfers is het inkomen weer vast te stellen, bij welke geldverstrekker, en wat is het alternatief?"></textarea></div>
     <label class="chk-rij"><input type="checkbox" id="hfgeen"> Ik heb geen idee</label>
   </section>
+
+  <section class="card resultaat-stap" aria-labelledby="h6">
+    <h2 id="h6"><span class="nr">6</span>Resultaat</h2>
+    <p class="sub">Alles ingevuld? Bekijk het eindoordeel. Pas je daarna nog iets aan, dan rekent het resultaat direct mee.</p>
+    <button type="button" class="btn y groot" id="bekijk">Bekijk het resultaat →</button>
+    <p class="ontbreekt hidden" id="bekijk-mis" role="alert"></p>
+  </section>
 </form>
 
 <aside class="uit" aria-labelledby="uit-h">
   <section class="card" aria-live="polite">
-    <h2 id="uit-h">Uitslag</h2>
+    <h2 id="uit-h" tabindex="-1">Resultaat</h2>
     <div id="oordeel" class="oordeel leeg"><b>Onvolledig</b><p class="ontbreekt" id="ontbreekt"></p></div>
     <p class="signaal hidden" id="signaal"></p>
     <div class="kern" id="kern"></div>
@@ -293,6 +313,7 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
       <button type="button" class="btn y" id="print">Uitdraai / PDF</button>
       <button type="button" class="btn ghost" id="wis">Opnieuw beginnen</button>
     </div>
+    <p style="margin:12px 0 0"><a href="https://marketingbieb.nl/tools/voortoets-zelfstandig/handleiding.html" target="_blank" rel="noopener">Handleiding: invullen, berekeningen en toetsen</a></p>
     <p class="note afm"><strong>Let op, AFM/compliance:</strong> alleen voor aanvragen bij Jens Onderlinge Hypotheken; gemaakt in afstemming met Jens. Indicatieve voortoets: geen kredietbeoordeling, toezegging of advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen (Trhk) en je zorgplicht. Een afwijking van de norm moet je kunnen onderbouwen en vastleggen (explain).</p>
   </div>
 </aside>
@@ -327,7 +348,7 @@ var setRadio=function(n,v){var r=document.querySelector('input[name="'+n+'"][val
 // huisstijl en vooraf ingestelde criteria uit de URL
 if(HSX.logo){var lg=$('kop-logo');lg.src=HSX.logo;lg.alt=HSX.kantoor||'Logo';lg.hidden=false}
 if(HSX.kantoor)$('kantoor').value=HSX.kantoor; if(HSX.adviseur)$('adviseur').value=HSX.adviseur;
-['ltv_g','ltv_o','ltv2','lti_dg','lti_g','lti_o','dek_g','dek_o','lt_g','lt_max','dagen','max','add','ek_ltv','ek_pct','prov','prov_min','dossier','r_min','r_max'].forEach(function(k){
+['ltv_g','ltv_o','ltv2','lti_dg','lti_g','lti_o','dek_g','dek_o','lt_g','lt_max','dagen','max','add','ek_ltv','ek_pct','prov','prov_min','dossier'].forEach(function(k){
   var v=HSX.q.get(k),el=$('c_'+k);if(v===null||!el||!/^[\d.,]+$/.test(v))return;
   el.value=el.hasAttribute('data-eur')?nf(0).format(parseFloat(v.replace(/\./g,'').replace(',','.'))||0):v.replace(',','.')});
 
@@ -336,6 +357,8 @@ function vulLooptijd(){var s=$('looptijd'),cur=s.value,max=Math.max(1,Math.round
   s.innerHTML='<option value="">Kies…</option>'+Array.from({length:max},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+' jaar</option>'}).join('');
   if(cur&&+cur<=max)s.value=cur}
 vulLooptijd(); $('c_lt_max').addEventListener('change',vulLooptijd);
+if(/^[\d.,]+$/.test(HSX.q.get('rente')||''))$('rente').value=HSX.q.get('rente').replace(',','.');
+if(/^(af|an|li)$/.test(HSX.q.get('aflos')||''))$('aflos').value=HSX.q.get('aflos');
 
 var vandaag=new Date();vandaag.setHours(0,0,0,0);
 var dagNr=function(d){return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -363,9 +386,9 @@ $('sch-plus').addEventListener('click',function(){maakRegel('schregels','sch')})
 function crit(){var p=function(id,def){var v=num(id);return v==null||isNaN(v)?def:v};
   return {ltvG:p('c_ltv_g',50)/100,ltvO:p('c_ltv_o',80)/100,ltv2:p('c_ltv2',50)/100,ltiDG:p('c_lti_dg',3.5),ltiG:p('c_lti_g',4.5),ltiO:p('c_lti_o',5),
     dekG:p('c_dek_g',1),dekO:p('c_dek_o',0.5),ltG:p('c_lt_g',5),ltMax:p('c_lt_max',10),dagen:p('c_dagen',42),max:p('c_max',2000000),add:p('c_add',75)/100,
-    ekLtv:p('c_ek_ltv',50)/100,ekPct:p('c_ek_pct',20)/100,prov:p('c_prov',1)/100,provMin:p('c_prov_min',3300),dossier:p('c_dossier',395),rMin:p('c_r_min',6.5)/100,rMax:p('c_r_max',7)/100}}
+    ekLtv:p('c_ek_ltv',50)/100,ekPct:p('c_ek_pct',20)/100,prov:p('c_prov',1)/100,provMin:p('c_prov_min',3300),dossier:p('c_dossier',395)}}
 
-var laatste=null, LBL={dg:'Donkergroen',groen:'Groen',oranje:'Oranje',rood:'Rood',nvt:'N.v.t.'};
+var getoond=false, R0=null, laatste=null, LBL={dg:'Donkergroen',groen:'Groen',oranje:'Oranje',rood:'Rood',nvt:'N.v.t.'};
 function reken(){
   var C=crit(), tweede=radio('rang')==='2e in rang';
   $('eerste-veld').classList.toggle('hidden',!tweede);
@@ -373,10 +396,16 @@ function reken(){
   $('bkrh-veld').classList.toggle('hidden',radio('bkr')!=='Ja');
   $('hf-veld').classList.toggle('hidden',$('hfgeen').checked);
   var lt=+$('looptijd').value||null;
+  // bruto maandlast: berekend uit hypotheek, rente en aflosvorm, tenzij zelf ingevuld
+  var zelf=$('last-zelf').checked; $('last-veld').classList.toggle('hidden',!zelf);
+  var rente=num('rente'), rj=(rente==null||isNaN(rente)?6.5:rente)/100, rm=rj/12, H=num('hyp')||0, vorm=$('aflos').value, lastBer=null;
+  if(H>0){ lastBer = vorm==='an' ? (rm>0 ? H*rm/(1-Math.pow(1+rm,-360)) : H/360) : vorm==='li' ? H/360+H*rm : H*rm; lastBer=Math.round(lastBer*100)/100; }
+  $('last-uit').textContent=zelf?(num('last')?euro(num('last')):'–'):(lastBer?'€\u00a0'+nf(2).format(lastBer):'–');
+  $('last-uitleg').textContent=zelf?'Zelf ingevuld; de berekening hieronder is uitgeschakeld.':H>0?({af:'Aflossingsvrij: ',an:'Annuïtair over 30 jaar: ',li:'Lineair over 30 jaar, eerste maand: '}[vorm])+euro(H)+' tegen '+nf(2).format(rj*100).replace(/,?0+$/,'')+'% rente.':'Vul de gevraagde hypotheek in.';
   $('hf-vraag').textContent='Aan het eind van de looptijd moet je klant een concreet perspectief hebben op aflossen of herfinancieren. Hoe ziet dat eruit'+(lt?' na '+lt+' jaar':'')+'?';
   var I={kantoor:$('kantoor').value.trim(),adviseur:$('adviseur').value.trim(),email:$('email').value.trim(),dossier:$('dossier').value.trim(),
     type:radio('type'),eigen:radio('eigen'),waarde:num('waarde'),hyp:num('hyp'),rang:radio('rang'),eerste:num('eerste'),looptijd:lt,passeer:$('passeer').value,
-    last:num('last'),ink:num('ink'),partner:num('partner'),dra:radio('dra'),dratekst:$('dratekst').value.trim(),em:num('em'),ek:num('ek'),
+    last:zelf?num('last'):lastBer,rente:rj,aflos:vorm,lastZelf:zelf,ink:num('ink'),partner:num('partner'),dra:radio('dra'),dratekst:$('dratekst').value.trim(),em:num('em'),ek:num('ek'),
     sch:radio('sch'),bkr:radio('bkr'),bkrh:radio('bkrh'),hfgeen:$('hfgeen').checked,hftekst:$('hftekst').value.trim(),adds:[],schulden:[]};
   document.querySelectorAll('#regels .regel').forEach(function(r){I.adds.push({oms:r.querySelector('[data-oms]').value.trim(),bedrag:parseEur(r.querySelector('[data-bedrag]').value),onderb:r.querySelector('[data-onderb]').value.trim()})});
   document.querySelectorAll('#schregels .regel').forEach(function(r){I.schulden.push({oms:r.querySelector('[data-oms]').value.trim(),bedrag:parseEur(r.querySelector('[data-bedrag]').value)})});
@@ -400,6 +429,7 @@ function reken(){
 
   // controle invoer
   var mis=[],eis=function(ok,t){if(!ok)mis.push(t)};
+  R0={};
   eis(I.kantoor,'kantoornaam');eis(I.adviseur,'naam adviseur');eis(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(I.email),'e-mailadres');
   eis(I.dossier&&I.dossier.length<=20,'dossierreferentie');eis(I.type,'soort aanvraag');eis(passeerNr!=null&&passeerNr>=vNr,'passeerdatum');
   eis(I.eigen,'woning voor eigen gebruik');eis(N(I.waarde)>0,'woningwaarde');eis(N(I.hyp)>0,'gevraagde hypotheek');eis(I.rang,'rangorde');
@@ -407,7 +437,7 @@ function reken(){
   eis(addOnvolledig===0,'overige inkomstenbron (regel onvolledig)');eis(R.inkTot>0,'totaal inkomen boven 0');eis(I.dra,'oordeel draagkracht');eis(I.dratekst,'toelichting draagkracht');
   eis(isN(I.em),'saldo eigen middelen');eis(isN(I.ek),'bedrag eigen kring');eis(I.sch,'schulden ja of nee');eis(I.sch!=='Ja'||(schOk>0&&schOnv===0),'schulden (minimaal één volledige regel)');
   eis(I.bkr,'BKR ja of nee');eis(I.bkr!=='Ja'||I.bkrh,'BKR hersteld ja of nee');eis(I.looptijd&&I.looptijd<=C.ltMax,'looptijd');eis(I.hfgeen||I.hftekst,'motivatie herfinanciering');
-  R.mis=mis; laatste=R;
+  R.mis=mis; laatste=R; markeer(mis);
   if(mis.length){toon(R);return}
 
   // toetsen
@@ -497,6 +527,7 @@ function reken(){
 function toon(R){
   var o=$('oordeel');
   ['pm-kaart','tips-kaart','kosten-kaart','signaal','lti-noot'].forEach(function(id){$(id).classList.add('hidden')});
+  if(!getoond){o.className='oordeel leeg';o.innerHTML='<b>Nog geen resultaat</b><p class="ontbreekt">Vul de vijf stappen in en klik onderaan op <strong>Bekijk het resultaat</strong>.</p>';$('kern').innerHTML='';$('toetsen').innerHTML='';return}
   if(R.mis.length){o.className='oordeel leeg';o.innerHTML='<b>Onvolledig</b><p class="ontbreekt">Vul alle verplichte velden (*) in. Nog in te vullen: '+esc(R.mis.join(', '))+'.</p>';$('kern').innerHTML='';$('toetsen').innerHTML='';return}
   var kl={Kansrijk:'groen',Uitdagend:'oranje','Niet kansrijk':'rood'}[R.oordeel];
   var uitleg={Kansrijk:'Op basis van deze voortoets is het zinvol om het inkomen van je klant te laten berekenen.',Uitdagend:'Het kan zinvol zijn om het inkomen te laten berekenen. Er is één rood aandachtspunt dat Jens nader beoordeelt.','Niet kansrijk':'De kans is klein dat Jens een passende oplossing kan bieden. Een inkomensberekening is nu waarschijnlijk niet zinvol; bekijk de verbeterpunten.'}[R.oordeel];
@@ -512,20 +543,39 @@ function toon(R){
   if(R.tips.length){$('tip-oordeel').textContent=R.tipOordeel;$('tips').innerHTML=R.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');$('tips-kaart').classList.remove('hidden')}
   var C=R.C;
   $('kosten').innerHTML=['Afsluitprovisie: '+dec(C.prov*100,1).replace(',0','')+'%, minimaal '+euro(C.provMin)+'. Voor deze hypotheek: '+euro(R.provisie),
-    'Dossierkosten: '+euro(C.dossier)+' (particulier tarief)','Rente: veelal tussen '+dec(C.rMin*100,1)+'% en '+dec(C.rMax*100,1)+'% (afgelopen 6 maanden)',
+    'Dossierkosten: '+euro(C.dossier)+' (particulier tarief)','Rente: gerekend met '+nf(2).format(R.I.rente*100).replace(/,?0+$/,'')+'% (aan te passen in de tool)',
     'Notariskosten: afhankelijk van de notaris (let op Wwft-kosten per financier)','Taxatiekosten: afhankelijk van de taxateur','Inkomensverklaring of -rapport: zie de tarieven van de rekenpartij'].map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
   $('kosten-kaart').classList.remove('hidden');
 }
 
 $('f').addEventListener('input',reken);$('f').addEventListener('change',reken);
 
+// resultaatknop: toont het resultaat, of wijst de ontbrekende velden aan
+var VELD={'kantoornaam':'kantoor','naam adviseur':'adviseur','e-mailadres':'email','dossierreferentie':'dossier','soort aanvraag':'type','passeerdatum':'passeer',
+  'woning voor eigen gebruik':'eigen','woningwaarde':'waarde','gevraagde hypotheek':'hyp','rangorde':'rang','bedrag 1e hypotheek':'eerste','bruto maandlast':'hyp',
+  'inkomen uit onderneming':'ink','inkomen partner':'partner','oordeel draagkracht':'dra','toelichting draagkracht':'dratekst','saldo eigen middelen':'em',
+  'bedrag eigen kring':'ek','schulden ja of nee':'sch','BKR ja of nee':'bkr','BKR hersteld ja of nee':'bkrh','looptijd':'looptijd','motivatie herfinanciering':'hftekst',
+  'totaal inkomen boven 0':'ink','overige inkomstenbron (regel onvolledig)':'regels','schulden (minimaal één volledige regel)':'schregels'};
+function veldEl(t){var id=VELD[t];if(!id)return null;return $(id)||document.querySelector('input[name="'+id+'"]')}
+function markeer(mis){
+  document.querySelectorAll('[aria-invalid]').forEach(function(e){e.removeAttribute('aria-invalid')});
+  if(!getoond){$('bekijk-mis').classList.add('hidden');return}
+  mis.forEach(function(t){var e=veldEl(t);if(!e)return;var doel=e.type==='radio'?e.closest('fieldset'):e;if(doel)doel.setAttribute('aria-invalid','true')});
+  $('bekijk-mis').textContent=mis.length?'Nog niet alles is ingevuld: '+mis.join(', ')+'.':'';$('bekijk-mis').classList.toggle('hidden',!mis.length);
+}
+$('bekijk').addEventListener('click',function(){
+  getoond=true; reken(); var R=laatste;
+  if(R.mis.length){var e=veldEl(R.mis[0]);if(e){(e.closest('.veld,fieldset')||e).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{e.focus({preventScroll:true})}catch(x){}},350)}return}
+  $('uit-h').closest('section').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){$('uit-h').focus({preventScroll:true})},350);
+});
+
 $('wis').addEventListener('click',function(){
   if(!confirm('Alle ingevulde gegevens wissen?'))return;
   document.querySelectorAll('#f section input[type=text],#f section textarea,#passeer').forEach(function(e){e.value=''});
   if(HSX.kantoor)$('kantoor').value=HSX.kantoor; if(HSX.adviseur)$('adviseur').value=HSX.adviseur;
-  $('looptijd').value='';$('hfgeen').checked=false;$('regels').innerHTML='';$('schregels').innerHTML='';
+  $('looptijd').value='';$('hfgeen').checked=false;$('last-zelf').checked=false;$('regels').innerHTML='';$('schregels').innerHTML='';
   document.querySelectorAll('#f input[type=radio]').forEach(function(e){e.checked=false});
-  reken();$('kantoor').focus();
+  getoond=false; reken();$('kantoor').focus();
 });
 
 // uitdraai via window.open (window.print() wordt in een Google Sites-iframe geblokkeerd)
@@ -545,7 +595,7 @@ $('print').addEventListener('click',function(){
     (R.signaal?'<p>'+esc(R.signaal)+'</p>':'')+
     '<h2>Je klant in het kort</h2><table>'+rij('Soort aanvraag',I.type)+rij('Woning voor eigen gebruik',I.eigen)+rij('Woningwaarde',euro(I.waarde))+rij('Gevraagde hypotheek bij Jens',euro(I.hyp))+rij('Rangorde',I.rang)+
     (I.rang==='2e in rang'?rij('Bestaande 1e hypotheek',euro(I.eerste)):'')+rij('Looptijd',I.looptijd+' jaar')+rij('Passeerdatum',datumTekst(dagNr(new Date(I.passeer+'T00:00:00'))))+
-    rij('Bruto maandlast',euro(I.last))+rij('Inkomen uit onderneming (inschatting)',euro(I.ink))+rij('Inkomen partner',euro(I.partner))+
+    rij('Rente en aflosvorm',nf(2).format(I.rente*100).replace(/,?0+$/,'')+'%, '+{af:'aflossingsvrij',an:'annuïtair (30 jaar)',li:'lineair (30 jaar)'}[I.aflos])+rij('Bruto maandlast'+(I.lastZelf?' (zelf ingevuld)':' (berekend)'),'€\u00a0'+nf(2).format(I.last))+rij('Inkomen uit onderneming (inschatting)',euro(I.ink))+rij('Inkomen partner',euro(I.partner))+
     I.adds.map(function(a){return rij('Overig: '+a.oms,euro(a.bedrag||0)+(a.onderb?' (onderbouwing: '+a.onderb+')':''))}).join('')+
     rij('Hypotheek verantwoord volgens adviseur',I.dra+'. '+I.dratekst)+rij('Saldo eigen middelen',euro(I.em))+rij('Eigen kring',euro(I.ek))+
     rij('Andere schulden',I.sch==='Ja'?I.schulden.map(function(s){return s.oms+' '+euro(s.bedrag||0)}).join('; '):'Nee')+
