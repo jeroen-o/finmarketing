@@ -141,7 +141,7 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
 </div></header>
 
 <main>
-<p class="note jens" role="note"><strong>Let op:</strong> deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken. Het is geen officiële tool van Jens: de criteria volgen de testversie van de voortoets op jens.nl (december 2026) en kunnen wijzigen. Jens beoordeelt de aanvraag zelf.</p>
+<p class="note jens" role="note"><strong>Let op:</strong> deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken. Gemaakt in afstemming met Jens. De criteria volgen de testversie van de voortoets op jens.nl (december 2026) en kunnen wijzigen. Jens beoordeelt de aanvraag zelf.</p>
 <div class="grid">
 <form id="f" novalidate onsubmit="return false">
 
@@ -293,12 +293,12 @@ ul.kosten{margin:0;padding-left:18px;font-size:.92rem}ul.kosten li{margin-bottom
       <button type="button" class="btn y" id="print">Uitdraai / PDF</button>
       <button type="button" class="btn ghost" id="wis">Opnieuw beginnen</button>
     </div>
-    <p class="note afm"><strong>Let op, AFM/compliance:</strong> alleen voor aanvragen bij Jens Onderlinge Hypotheken; geen officiële tool van Jens. Indicatieve voortoets: geen kredietbeoordeling, toezegging of advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen (Trhk) en je zorgplicht. Een afwijking van de norm moet je kunnen onderbouwen en vastleggen (explain).</p>
+    <p class="note afm"><strong>Let op, AFM/compliance:</strong> alleen voor aanvragen bij Jens Onderlinge Hypotheken; gemaakt in afstemming met Jens. Indicatieve voortoets: geen kredietbeoordeling, toezegging of advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen (Trhk) en je zorgplicht. Een afwijking van de norm moet je kunnen onderbouwen en vastleggen (explain).</p>
   </div>
 </aside>
 </div>
 </main>
-<footer class="voet">Marketingbieb.nl · Blinqx Verzekering &amp; Hypotheek · Deze voortoets draait volledig in je browser. Er worden geen gegevens verstuurd of bewaard. Geen officiële tool van Jens Onderlinge Hypotheken.</footer>
+<footer class="voet">Marketingbieb.nl · Blinqx Verzekering &amp; Hypotheek · Deze voortoets draait volledig in je browser. Er worden geen gegevens verstuurd of bewaard. In afstemming met Jens Onderlinge Hypotheken.</footer>
 
 <script>
 (function(){
@@ -556,7 +556,7 @@ $('print').addEventListener('click',function(){
     '<h2>Plussen en minnen</h2><p>'+esc(R.pmSam)+'</p><table>'+rij('Plussen',R.plus.map(function(x){return x.naam.replace('*','')}).join('; ')||'-')+rij('Minnen',R.min.map(function(x){return x.naam.replace('*','')+(x.ko?' (knock-out)':'')}).join('; ')||'-')+'</table>'+
     (R.tips.length?'<h2>Verbeterpunten</h2>'+(R.tipOordeel?'<p>'+esc(R.tipOordeel)+'</p>':'')+'<ol>'+R.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>':'')+
     '<h2>Kostenindicatie voor de consument</h2>'+$('kosten').outerHTML.replace('<ul','<ul style="margin:0;padding-left:18px"')+'<p class="m">Bron: testversie van de voortoets op jens.nl (december 2026). Controleer actuele tarieven bij Jens.</p>'+
-    '<p class="d"><strong>Disclaimer.</strong> Deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken en is geen officiële tool van Jens. De criteria volgen de testversie van de voortoets op jens.nl (december 2026) of zijn door de adviseur aangepast; Jens kan ze wijzigen en beoordeelt de aanvraag zelf, nadat het inkomen is berekend en de aanvraag is ingediend. Aan deze uitdraai kunnen geen rechten worden ontleend en er wordt geen financiering toegezegd; het is geen advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen en de zorgplicht van de adviseur. Gebaseerd op de invoer van '+esc(I.adviseur)+', '+esc(I.kantoor)+' over dossier '+esc(I.dossier)+' op '+datumTekst(dagNr(vandaag))+'. Er zijn geen gegevens opgeslagen of verstuurd.</p>'+
+    '<p class="d"><strong>Disclaimer.</strong> Deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken en is gemaakt in afstemming met Jens. De criteria volgen de testversie van de voortoets op jens.nl (december 2026) of zijn door de adviseur aangepast; Jens kan ze wijzigen en beoordeelt de aanvraag zelf, nadat het inkomen is berekend en de aanvraag is ingediend. Aan deze uitdraai kunnen geen rechten worden ontleend en er wordt geen financiering toegezegd; het is geen advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen en de zorgplicht van de adviseur. Gebaseerd op de invoer van '+esc(I.adviseur)+', '+esc(I.kantoor)+' over dossier '+esc(I.dossier)+' op '+datumTekst(dagNr(vandaag))+'. Er zijn geen gegevens opgeslagen of verstuurd.</p>'+
     '<script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script></body></html>';
   var w=window.open('','_blank');if(!w){alert('Sta pop-ups toe om de uitdraai te openen.');return}
   w.document.open();w.document.write(h);w.document.close();
