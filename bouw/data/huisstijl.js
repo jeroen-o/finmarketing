@@ -357,6 +357,9 @@ const INSLUIT_EXTERN = {
   "dossier-vertalen":{ naam:"Dossier vertalen: adviesrapport naar het Engels", titel:"Adviesrapport vertalen", hoogte:1400,
     url:() => "https://marketingbieb.nl/tools/dossier-vertalen/",
     info:"Een Nederlands adviesrapport (PDF) uploaden en een Engelse versie met dezelfde opmaak downloaden. Alles gebeurt lokaal in de browser van de gebruiker; er wordt niets geüpload. Handig op een intranet of een eigen pagina voor collega's. Het Nederlandse rapport blijft juridisch bindend; controleer de vertaling voordat je hem aan een klant geeft." },
+  "voortoets-zelfstandig":{ naam:"Voortoets zelfstandig inkomen (alleen Jens Onderlinge Hypotheken)", titel:"Voortoets zelfstandig inkomen", hoogte:2100, gegevens:true, hs:true, autoHoogte:true,
+    url:o => LIVE_URL + "tools/voortoets-zelfstandig/?embed=1&kop=1" + [["kleur",HS.kleur?HS.kleur.replace("#",""):""],["kleur2",HS.kleur2?HS.kleur2.replace("#",""):""],["font",fontNaamOk(HS.fontEigen)||HS.font],["logo",/^https:\/\//i.test(o.logo)?o.logo:""],["kantoor",o.kantoor],["adviseur",o.adviseur]].filter(x=>x[1]).map(([k,v])=>`&${k}=${encodeURIComponent(v)}`).join(""),
+    info:"Voor je eigen website of intranet: check of een aanvraag van een zelfstandige kansrijk is. Werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken; het is geen officiële tool van Jens. Met je logo, kleuren en lettertype. De tool laadt live van marketingbieb.nl: verbeteringen komen automatisch op je site, ook in de gedownloade pagina." },
   duurzaamheidsprofiel:{ naam:"Duurzaamheidsprofiel", titel:"Duurzaamheidsprofiel", hoogte:1200,
     url:() => "https://duurzaamheidsprofiel.hypotheekbond.nl/",
     info:"Klanten zien op postcode en huisnummer hoe hun woning scoort en welke maatregelen mogelijk zijn, met kosten en besparing." }
@@ -402,7 +405,8 @@ function viewInsluiten(item, params){
     <section>
       <div class="panel cut"><h2>Jouw code</h2>
         <textarea class="i" id="in-code" rows="7" readonly aria-label="Insluitcode" style="font-family:ui-monospace,Consolas,monospace;font-size:.8rem;min-height:150px"></textarea>
-        <div class="actions" style="flex-direction:row;flex-wrap:wrap"><button class="btn btn-y btn-sm" id="in-copy" type="button">${icon("copy",16)} Kopieer code</button><button class="btn btn-o btn-sm" id="in-copyurl" type="button">${icon("link",16)} Kopieer alleen de link</button><a class="btn btn-o btn-sm" id="in-open" target="_blank" rel="noopener">Open los ↗</a></div></div>
+        <div class="actions" style="flex-direction:row;flex-wrap:wrap"><button class="btn btn-y btn-sm" id="in-copy" type="button">${icon("copy",16)} Kopieer code</button><button class="btn btn-o btn-sm" id="in-copyurl" type="button">${icon("link",16)} Kopieer alleen de link</button><a class="btn btn-o btn-sm" id="in-open" target="_blank" rel="noopener">Open los ↗</a><button class="btn btn-o btn-sm" id="in-dl" type="button">${icon("download",16)} Download als HTML-pagina</button></div>
+        <p class="hint">Code en gedownloade pagina laden de tool live van marketingbieb.nl. Verbeteringen en updates staan daardoor automatisch ook op jouw website; je hoeft niets opnieuw te plaatsen.</p></div>
       <div class="panel cut"><h2>Zo plaats je de code</h2>
         <div class="tabs" role="tablist">${["Google Sites","WordPress","Wix","Overige sites"].map((l,i)=>`<button class="tab" role="tab" data-intab="${i}" aria-selected="${i===0}">${l}</button>`).join("")}</div>
         <div id="in-uitleg"></div></div>
@@ -423,12 +427,12 @@ function viewInsluiten(item, params){
     const vormSel = $("#in-vorm"); vormSel.querySelector('option[value="iframe"]').disabled = !!t.noFrame;
     if (t.noFrame && ins.vorm === "iframe"){ ins.vorm = "knop"; vormSel.value = "knop"; }
     const url = t.url({ adviseur:HS.adviseur, kantoor:HS.kantoor, logo:HS.logoUrl, adres:ins.adres.trim(), kleur:HS.kleur ? hsKleur() : "", web:HS.web, email:HS.email, tel:HS.tel });
-    $("#in-info").textContent = t.info || ""; $("#in-adresblok").hidden = !t.adres; $("#in-contactblok").hidden = !t.contact; $("#in-hs").hidden = !t.eigen; $("#in-gegevens").hidden = !t.gegevens; $("#in-n3").textContent = t.gegevens ? "3" : "2";
+    $("#in-info").textContent = t.info || ""; $("#in-adresblok").hidden = !t.adres; $("#in-contactblok").hidden = !t.contact; $("#in-hs").hidden = !(t.eigen || t.hs); $("#in-dl").hidden = ins.vorm !== "iframe" || !!t.noFrame; $("#in-gegevens").hidden = !t.gegevens; $("#in-n3").textContent = t.gegevens ? "3" : "2";
     $("#in-h").placeholder = String(t.hoogte);
     const wie = HS.kantoor ? ` · ${HS.kantoor}` : "", a = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
     const kleur = hsKleur(), ink = textColorOn(kleur);
     const code = ins.vorm === "iframe"
-      ? `<!-- ${t.titel}${wie} -->\n<iframe src="${a(url)}" title="${a(t.titel)}" width="100%" height="${h}" style="border:0;width:100%;max-width:1200px;display:block;margin:0 auto" loading="lazy" allow="clipboard-write; web-share"></iframe>`
+      ? `<!-- ${t.titel}${wie} -->\n<iframe ${t.autoHoogte?`id="mb-${t.id}" `:""}src="${a(url)}" title="${a(t.titel)}" width="100%" height="${h}" style="border:0;width:100%;max-width:1200px;display:block;margin:0 auto" loading="lazy" allow="clipboard-write; web-share"></iframe>` + (t.autoHoogte ? `\n<script>addEventListener("message",function(e){var f=document.getElementById("mb-${t.id}");if(f&&e.origin==="https://marketingbieb.nl"&&e.source===f.contentWindow&&e.data&&e.data.mbHoogte)f.style.height=e.data.mbHoogte+"px"});<\/script>` : "")
       : ins.vorm === "knop"
       ? `<!-- ${t.titel}${wie} -->\n<a href="${a(url)}" target="_blank" rel="noopener" style="display:inline-block;background:${kleur};color:${ink};font-family:${hsFont().replace(/"/g,"'")};font-weight:bold;text-decoration:none;padding:12px 20px">${esc(t.titel)} →</a>`
       : url;
@@ -443,6 +447,9 @@ function viewInsluiten(item, params){
   $("#in-adres").onchange = e => { ins.adres = e.target.value; gen(); };
   $$("[data-in]").forEach(el=>el.addEventListener("change", ()=>{ const k = el.dataset.in, v = el.value.trim(); if (k==="logoUrl" && v && !/^https:\/\//i.test(v)){ toast("Logo-URL moet met https:// beginnen"); return; } if (k==="web" && v && !/^https?:\/\//i.test(v)){ toast("Website moet met https:// beginnen"); return; } HS[k] = v; hsSync(); gen(); }));
   $("#in-copy").onclick = async () => toast(await copyText($("#in-code").value) ? "Code gekopieerd" : "Kopiëren lukte niet");
+  $("#in-dl").onclick = () => { const t = tools.find(x=>x.id===ins.tool), e = s => esc(s);
+    const html = `<!doctype html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${e(t.titel)}${HS.kantoor?" | "+e(HS.kantoor):""}</title>\n<!-- Deze pagina laadt de tool live van marketingbieb.nl: updates komen automatisch mee. Zet dit bestand op je eigen website. -->\n<style>html,body{margin:0;padding:0;background:#fff}</style>\n</head>\n<body>\n${$("#in-code").value}\n</body>\n</html>\n`;
+    download(`${slug(t.titel)}${HS.kantoor?"-"+slug(HS.kantoor):""}.html`, html, "text/html"); toast("Pagina gedownload"); };
   $("#in-copyurl").onclick = async () => toast(await copyText($("#in-open").href) ? "Link gekopieerd" : "Kopiëren lukte niet");
   gen();
 }

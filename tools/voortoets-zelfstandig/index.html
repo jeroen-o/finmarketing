@@ -3,15 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voortoets zelfstandig inkomen | Marketingbieb.nl</title>
-<meta name="description" content="Snelle, indicatieve voortoets voor hypotheekadviseurs: is een alternatieve financier kansrijk voor je zelfstandige klant, voordat je kosten maakt voor een inkomensverklaring? Met stoplicht, tips en PDF-uitdraai.">
+<title>Voortoets zelfstandig inkomen voor Jens Onderlinge Hypotheken | Marketingbieb.nl</title>
+<meta name="description" content="Alleen voor aanvragen bij Jens Onderlinge Hypotheken. Snelle, indicatieve voortoets voor hypotheekadviseurs: is Jens kansrijk voor je zelfstandige klant, voordat je kosten maakt voor een inkomensverklaring? Met stoplicht, tips en PDF-uitdraai.">
 <link rel="canonical" href="https://marketingbieb.nl/tools/voortoets-zelfstandig/">
 <meta property="og:title" content="Voortoets zelfstandig inkomen">
 <meta property="og:description" content="Indicatieve voortoets voor adviseurs: is alternatieve financiering kansrijk voor je zelfstandige klant?">
 <meta property="og:image" content="https://marketingbieb.nl/assets/og.png">
-<script>(function(){var h=document.documentElement;if(window.self!==window.top)h.classList.add('in-frame')})();</script>
+<script>
+/* Huisstijl van het advieskantoor via de URL (insluitcode op de eigen website):
+   ?embed=1&kop=1&kleur=0055aa&kleur2=003366&font=Arial&logo=https://…&kantoor=…&adviseur=…
+   Criteria vooraf instellen kan met ltv_g, ltv_o, lti_g, lti_o, dek_g, dek_o, lt_g, lt_max, dagen, max, add, ek_ltv, ek_pct; crit=0 verbergt het criteriapaneel. */
+(function(){var h=document.documentElement,q=new URLSearchParams(location.search),hex=function(v){return /^#?[0-9a-f]{6}$/i.test(v||'')?'#'+v.replace('#',''):''};
+if(window.self!==window.top||q.get('embed')==='1')h.classList.add('in-frame');
+if(q.get('kop')==='1')h.classList.add('met-kop');
+if(q.get('crit')==='0')h.classList.add('zonder-crit');
+var lum=function(c){var r=[1,3,5].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]};
+var k=hex(q.get('kleur')),k2=hex(q.get('kleur2')),f=(q.get('font')||'').replace(/[^\w \-]/g,'').slice(0,40);
+if(k){h.style.setProperty('--y',k);h.style.setProperty('--y-ink',lum(k)>.4?'#000':'#fff');h.style.setProperty('--y2',k+'22');}
+if(k2){h.style.setProperty('--k',k2);h.style.setProperty('--k-ink',lum(k2)>.4?'#000':'#fff');}
+if(f)h.style.setProperty('--font',"'"+f+"',Arial,Helvetica,sans-serif");
+window.MB_HS={logo:/^https:\/\//i.test(q.get('logo')||'')?q.get('logo'):'',kantoor:(q.get('kantoor')||'').slice(0,60),adviseur:(q.get('adviseur')||'').slice(0,60),kleur:k||'#FFCD00',q:q};
+})();</script>
 <style>
-:root{--y:#FFCD00;--y2:#FFF0B3;--k:#000;--ink:#001023;--muted:#4f6075;--bg:#E4EAF1;--soft:#F4F7F9;--line:#CAD5E3;
+:root{--y:#FFCD00;--y-ink:#000;--y2:#FFF0B3;--k:#000;--k-ink:#fff;--ink:#001023;--muted:#4f6075;--bg:#E4EAF1;--soft:#F4F7F9;--line:#CAD5E3;
   --groen:#1d7a3a;--groen-bg:#E3F4E8;--oranje:#8a4b00;--oranje-bg:#FFEBD1;--rood:#a3161b;--rood-bg:#FBE1E2;
   --font:"Metropolis","Montserrat","Segoe UI",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -22,11 +36,16 @@ a{color:var(--k)}
 .balk .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 .balk a{color:var(--y);font-weight:800;text-decoration:none}.balk a:hover{text-decoration:underline}
 .balk span{color:#dbe3ec}
-header.kop{background:var(--y)}
+header.kop{background:var(--y);color:var(--y-ink)}
+header.kop .logo{display:block;max-height:56px;max-width:240px;margin-bottom:12px}
 header.kop .in{max-width:1180px;margin:0 auto;padding:28px 16px 30px}
 header.kop h1{margin:0 0 6px;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;font-weight:800;letter-spacing:-.01em}
-header.kop p{margin:0;max-width:760px;color:#26364a}
+header.kop p{margin:0;max-width:760px;color:inherit;opacity:.85}
 .in-frame .balk,.in-frame header.kop{display:none}
+.in-frame.met-kop header.kop{display:block}
+.in-frame.met-kop header.kop .in{padding:20px 16px 22px}
+.in-frame.met-kop main{padding-top:16px}
+.zonder-crit details.crit{display:none}
 .in-frame body{background:transparent}
 main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
 .in-frame main{padding:0}
@@ -34,7 +53,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
 @media (max-width:960px){.grid{grid-template-columns:1fr}}
 .card{background:#fff;padding:22px;margin-bottom:16px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
 .card h2{margin:0 0 4px;font-size:1.15rem;font-weight:800;display:flex;gap:10px;align-items:center}
-.card h2 .nr{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--y);font-size:.9rem;flex:none}
+.card h2 .nr{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--y);color:var(--y-ink);font-size:.9rem;flex:none}
 .card .sub{margin:0 0 14px;color:var(--muted);font-size:.93rem}
 .rij{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:620px){.rij{grid-template-columns:1fr}}
@@ -51,13 +70,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.keus input:focus-v
 .keus{position:relative}
 .keus input{position:absolute;opacity:0;width:1px;height:1px}
 .keus span{display:inline-block;padding:9px 14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:600;font-size:.94rem}
-.keus input:checked+span{background:var(--k);color:#fff;box-shadow:none}
+.keus input:checked+span{background:var(--k);color:var(--k-ink);box-shadow:none}
 .regel{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
 @media (max-width:620px){.regel{grid-template-columns:1fr 1fr}}
 .regel label.chk{display:flex;gap:6px;align-items:center;font-size:.88rem;white-space:nowrap}
-.btn{font:inherit;font-weight:800;border:0;border-radius:0;padding:11px 18px;cursor:pointer;background:var(--k);color:#fff}
-.btn:hover{background:#222}
-.btn.y{background:var(--y);color:var(--k)}.btn.y:hover{background:#FFD633}
+.btn{font:inherit;font-weight:800;border:0;border-radius:0;padding:11px 18px;cursor:pointer;background:var(--k);color:var(--k-ink)}
+.btn:hover{filter:brightness(1.15)}
+.btn.y{background:var(--y);color:var(--y-ink)}.btn.y:hover{filter:brightness(1.06)}
 .btn.ghost{background:#fff;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
 .btn.sm{padding:7px 12px;font-size:.88rem}
 .btn.x{background:transparent;color:var(--muted);padding:6px 8px;font-size:1.1rem}
@@ -92,6 +111,8 @@ ul.toetsen li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 0
 .lamp.nvt{background:var(--soft);color:var(--muted)}
 .tips{margin:0;padding-left:20px}.tips li{margin-bottom:8px;font-size:.93rem}
 .note{border-left:4px solid var(--y);background:var(--y2);padding:12px 14px;font-size:.9rem;margin:12px 0}
+.note.jens{margin:0 0 16px;font-size:.95rem}
+.in-frame:not(.met-kop) .note.jens{display:block}
 .note.afm{border-left-color:var(--rood);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .knoppen{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ontbreekt{font-size:.88rem;color:var(--muted)}
@@ -104,18 +125,21 @@ footer.voet{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:.85rem;
 <body>
 <div class="balk"><div class="in"><a href="https://marketingbieb.nl/#/item/voortoets-zelfstandig">← Marketingbieb.nl</a><span>Gratis tool voor adviseurs · niets wordt opgeslagen</span></div></div>
 <header class="kop"><div class="in">
+  <img class="logo" id="kop-logo" alt="" hidden>
   <h1>Voortoets zelfstandig inkomen</h1>
-  <p>Je klant is zelfstandige en de bank kan (nog) geen bestendig inkomen vaststellen. Check in twee minuten of een alternatieve financier kansrijk is, voordat je kosten maakt voor een inkomensverklaring of rapport.</p>
+  <p class="jens-kop"><strong>Alleen voor aanvragen bij Jens Onderlinge Hypotheken.</strong></p>
+  <p>Je klant is zelfstandige en de bank kan (nog) geen bestendig inkomen vaststellen. Check in twee minuten of een aanvraag bij Jens Onderlinge Hypotheken kansrijk is, voordat je kosten maakt voor een inkomensverklaring of rapport.</p>
 </div></header>
 
 <main>
+<p class="note jens" role="note"><strong>Let op:</strong> deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken. Het is geen officiële tool van Jens: de criteria zijn voorbeeldwaarden en Jens beoordeelt de aanvraag zelf.</p>
 <div class="grid">
 <form id="f" novalidate onsubmit="return false">
 
   <details class="crit card" style="padding:0">
     <summary>Criteria van de financier (instelbaar)</summary>
     <div class="body">
-      <p class="sub">Voorbeeldwaarden. Stem ze af op de acceptatiecriteria van de financier die je op het oog hebt. Wijzigingen gelden direct.</p>
+      <p class="sub">Voorbeeldwaarden, geen acceptatiecriteria van Jens Onderlinge Hypotheken. Wijzigingen gelden direct.</p>
       <div class="crit-grid">
         <div class="veld"><label for="c_ltv_g">LTV groen tot en met (%)</label><input id="c_ltv_g" type="number" step="1" min="0" value="50"></div>
         <div class="veld"><label for="c_ltv_o">LTV oranje tot en met (%)</label><input id="c_ltv_o" type="number" step="1" min="0" value="75"></div>
@@ -218,7 +242,7 @@ footer.voet{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:.85rem;
       <button type="button" class="btn y" id="print">Uitdraai / PDF</button>
       <button type="button" class="btn ghost" id="wis">Opnieuw beginnen</button>
     </div>
-    <p class="note afm"><strong>Let op, AFM/compliance:</strong> indicatieve voortoets, geen kredietbeoordeling, toezegging of advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen (Trhk) en je zorgplicht. Een afwijking van de norm moet je kunnen onderbouwen en vastleggen (explain).</p>
+    <p class="note afm"><strong>Let op, AFM/compliance:</strong> alleen voor aanvragen bij Jens Onderlinge Hypotheken; geen officiële tool van Jens. Indicatieve voortoets, geen kredietbeoordeling, toezegging of advies. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen (Trhk) en je zorgplicht. Een afwijking van de norm moet je kunnen onderbouwen en vastleggen (explain).</p>
   </div>
 </aside>
 </div>
@@ -229,6 +253,12 @@ footer.voet{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:.85rem;
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
+var HSX=window.MB_HS||{q:new URLSearchParams()};
+if(HSX.logo){var lg=$('kop-logo');lg.src=HSX.logo;lg.alt=HSX.kantoor||'Logo';lg.hidden=false;}
+if(HSX.kantoor)$('kantoor').value=HSX.kantoor; if(HSX.adviseur)$('adviseur').value=HSX.adviseur;
+['ltv_g','ltv_o','lti_g','lti_o','dek_g','dek_o','lt_g','lt_max','dagen','max','add','ek_ltv','ek_pct'].forEach(function(k){var v=HSX.q.get(k);if(v!==null&&/^[\d.,]*$/.test(v))$('c_'+k).value=k==='max'?new Intl.NumberFormat('nl-NL').format(parseFloat(v.replace(/\./g,'').replace(',','.'))||0):v.replace(',','.');});
+// hoogte doorgeven aan de pagina waarop de tool is ingesloten (automatische hoogte)
+if(window.parent!==window&&'ResizeObserver' in window){var meld=function(){try{window.parent.postMessage({mbHoogte:Math.ceil(document.documentElement.scrollHeight),mbTool:'voortoets-zelfstandig'},'*')}catch(e){}};new ResizeObserver(meld).observe(document.body);addEventListener('load',meld);}
 var nf0=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:0});
 var euro=function(x){return '€\u00a0'+nf0.format(Math.round(x))};
 var pct=function(x,d){return new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(x*100)+'%'};
@@ -386,11 +416,11 @@ $('print').addEventListener('click',function(){
   var rij=function(a,b){return '<tr><th>'+esc(a)+'</th><td>'+esc(b)+'</td></tr>'};
   var meta=[$('kantoor').value,$('adviseur').value,$('dossier').value?'dossier '+$('dossier').value:''].filter(Boolean).map(esc).join(' · ');
   var h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Voortoets zelfstandig inkomen</title><style>'+
-    'body{font:13px/1.5 "Segoe UI",Helvetica,Arial,sans-serif;color:#001023;margin:28px;max-width:760px}h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:22px 0 6px;border-bottom:3px solid #FFCD00;padding-bottom:3px}'+
+    'body{font:13px/1.5 '+getComputedStyle(document.body).fontFamily.replace(/"/g,"'")+';color:#001023;margin:28px;max-width:760px}h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:22px 0 6px;border-bottom:3px solid '+(HSX.kleur||'#FFCD00')+';padding-bottom:3px}.lg{max-height:60px;max-width:240px;display:block;margin-bottom:12px}'+
     'table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #dde4ec;vertical-align:top}th{width:45%;font-weight:600}'+
     '.o{padding:12px 14px;margin:14px 0;font-weight:700}.o b{font-size:18px;display:block}.l{display:inline-block;min-width:74px;text-align:center;font-size:11px;font-weight:800;text-transform:uppercase;padding:2px 6px}'+
     '.d{font-size:11px;color:#4f6075;margin-top:22px}.m{color:#4f6075}@media print{body{margin:12mm}}</style></head><body>'+
-    '<h1>Voortoets zelfstandig inkomen</h1><div class="m">'+(meta?meta+' · ':'')+new Date().toLocaleDateString('nl-NL')+'</div>'+
+    (HSX.logo?'<img class="lg" src="'+esc(HSX.logo)+'" alt="'+esc(HSX.kantoor||'Logo')+'">':'')+'<h1>Voortoets zelfstandig inkomen</h1><div><strong>Alleen voor aanvragen bij Jens Onderlinge Hypotheken</strong></div><div class="m">'+(meta?meta+' · ':'')+new Date().toLocaleDateString('nl-NL')+'</div>'+
     '<div class="o" style="background:'+kl[r.oordeel.k][0]+';color:'+kl[r.oordeel.k][1]+'"><b>'+esc(r.oordeel.t)+'</b><span style="font-weight:500;color:#001023">'+esc(r.oordeel.p)+'</span></div>'+
     '<h2>Ingevulde gegevens</h2><table>'+
     rij('Soort aanvraag',{aankoop:'Aankoop',oversluiten:'Oversluiten',tweede:'Tweede hypotheek'}[I.type])+rij('Eigen bewoning',I.eigen==='ja'?'Ja':'Nee')+
@@ -408,7 +438,7 @@ $('print').addEventListener('click',function(){
     '<h2>Gebruikte criteria</h2><table>'+rij('LTV groen / oranje tot en met',pct(C.ltvG)+' / '+pct(C.ltvO))+rij('Lening/inkomen groen / oranje tot en met',dec(C.ltiG,1)+' / '+dec(C.ltiO,1))+
     rij('Buffer groen / oranje vanaf',pct(C.dekG)+' / '+pct(C.dekO))+rij('Looptijd groen / maximaal',C.ltG+' / '+C.ltMax+' jaar')+rij('Minimale tijd tot passeren',C.dagen+' dagen')+
     rij('Maximale lening',euro(C.max))+rij('Overige inkomsten tellen mee voor',pct(C.add))+(C.ekLtv!=null?rij('Eigen kring vereist boven LTV',pct(C.ekLtv)+', minimaal '+pct(C.ekPct)+' van de lening'):'')+'</table>'+
-    '<p class="d"><strong>Disclaimer.</strong> Deze voortoets is indicatief en bedoeld om in te schatten of het zinvol is het inkomen te laten berekenen en een aanvraag voor te bereiden. Het is geen kredietbeoordeling, geen financieringstoezegging en geen advies. De criteria zijn door de adviseur ingesteld en hoeven niet overeen te komen met die van een specifieke financier. Aan deze uitdraai kunnen geen rechten worden ontleend. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen en de zorgplicht van de adviseur. Gemaakt met de gratis voortoets op marketingbieb.nl; er zijn geen gegevens opgeslagen of verstuurd.</p>'+
+    '<p class="d"><strong>Disclaimer.</strong> Deze voortoets werkt alleen voor aanvragen bij Jens Onderlinge Hypotheken en is geen officiële tool van Jens; Jens beoordeelt de aanvraag zelf. Hij is indicatief en bedoeld om in te schatten of het zinvol is het inkomen te laten berekenen en een aanvraag voor te bereiden. Het is geen kredietbeoordeling, geen financieringstoezegging en geen advies. De criteria zijn voorbeeldwaarden of door de adviseur ingesteld en zijn geen acceptatiecriteria van Jens. Aan deze uitdraai kunnen geen rechten worden ontleend. Ook bij een alternatieve financier gelden voor hypothecair krediet aan consumenten de leennormen en de zorgplicht van de adviseur. Er zijn geen gegevens opgeslagen of verstuurd.</p>'+
     '<script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script></body></html>';
   var w=window.open('','_blank'); if(!w){alert('Sta pop-ups toe om de uitdraai te openen.');return}
   w.document.open(); w.document.write(h); w.document.close();
